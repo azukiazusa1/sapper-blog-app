@@ -26,6 +26,11 @@ style: |
   .flow .arrow {
     font-size: 28px;
   }
+
+  /* 出典は投影時に読めるよう 18pt（24px）以上にする */
+  .small {
+    font-size: 24px;
+  }
 ---
 
 <div class="hero">
@@ -191,7 +196,7 @@ eve の発表ブログにこういう一文があります。"Agents today are w
   - Mastra Code の開発から得られた教訓
 - **コンテキスト管理・永続化・承認**などをハーネスで担う
 
-<div class="small muted">出典: <a href="https://mastra.ai/blog/anatomy-of-a-coding-agent">Sam Bhagwat, "Anatomy of a harness: building a coding agent that can run for hours" (2026)</a></div>
+<div class="small muted">出典: <a href="https://mastra.ai/blog/anatomy-of-a-coding-agent">Sam Bhagwat, "Anatomy of a harness", Mastra Blog (2026)</a></div>
 
 <!--
 Mastra の作者も、コーディングエージェント Mastra Code の開発を通じて同じ結論に至っています。メッセージを配列に積んでいくだけの単純なエージェントループは、デモでは動いても、何時間も動かすとコンテキストが劣化し、再起動すると状態も失われます。そこでコンテキスト管理、セッションの永続化、ツール実行の承認をハーネスとして切り出し、今は Agent Controller というクラスとして提供しています。
@@ -448,24 +453,12 @@ Flue 1.0 Beta を実際の開発で使ったところ、複雑なエージェン
 
 ## 参考資料
 
-<div class="small">
-
-<div class="label">記事</div>
-
 - Vercel, [&quot;Introducing eve&quot;](https://vercel.com/blog/introducing-eve) (2026)
 - Vivek Trivedy, [&quot;The Anatomy of an Agent Harness&quot;](https://langchain.com/blog/the-anatomy-of-an-agent-harness), LangChain Blog (2026)
 - Sam Bhagwat, [&quot;Anatomy of a harness: building a coding agent that can run for hours&quot;](https://mastra.ai/blog/anatomy-of-a-coding-agent), Mastra Blog (2026)
 - Sam Bhagwat, [&quot;Announcing Agent Controller&quot;](https://mastra.ai/blog/announcing-agent-harness), Mastra Blog (2026)
 - Flue, [&quot;Flue 2.0&quot;](https://flueframework.com/blog/flue-2/)
 - Anthropic, [&quot;Effective context engineering for AI agents&quot;](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025)
-
-<div class="label">フレームワーク</div>
-
-- eve: [github.com/vercel/eve](https://github.com/vercel/eve)
-- Flue: [flueframework.com](https://flueframework.com)
-- Mastra: [mastra.ai](https://mastra.ai)
-
-</div>
 
 <!--
 参考資料です。今日紹介したフレームワークは、それぞれブログで詳しく試しているので、気になった方はぜひ読んでみてください。
