@@ -123,7 +123,7 @@ Web フレームワークの作者たちは、認証やルーティング、状�
 - 開発者はみな、同じ土台を手作りしている
 - 手作りした土台は、次のプロジェクトに持ち越されない
 
-<div class="small muted">出典: Vercel, "Introducing eve" (2026) https://vercel.com/blog/introducing-eve</div>
+<div class="small muted">出典: <a href="https://vercel.com/blog/introducing-eve">Vercel, "Introducing eve" (2026)</a></div>
 
 <!--
 eve の発表ブログにこういう一文があります。"Agents today are where the web was before frameworks"、つまり「今のエージェントは、フレームワーク以前の Web の段階にある」という意味です。
@@ -157,11 +157,9 @@ eve の発表ブログにこういう一文があります。"Agents today are w
 
 - 初期の LLM アプリでは、手順を開発者が明示する設計が有効だった
 - モデルに任せる範囲を限定し、**処理の流れ**を組み立てた
-- ワークフローは今も、再現性が必要な処理で重要
 
 <!--
-初期の LLM アプリケーションでは、開発者がプロンプトやツール呼び出しの順番を決める設計が自然でした。モデルだけで複雑なタスクを安定して進めるのは難しかったからです。
-ただし、ワークフローが古くなったわけではありません。今も決まった手順を確実に実行するには重要で、LangGraph のようにエージェントの状態管理や永続化も扱う基盤があります。ここで話したいのは置き換えではなく、開発者が意識する課題の重心の変化です。
+初期の LLM アプリケーションでは、開発者がプロンプトやツール呼び出しの順番を決める設計が自然でした。モデルだけで複雑なタスクを安定して進めるのは難しかったからです。ワークフローはグラウフのように、処理の流れを明示的に組み立てる設計です。決定的な手順はコードに任せることにより、安定した処理の流れを作ることができました。
 -->
 
 ---
@@ -178,39 +176,25 @@ eve の発表ブログにこういう一文があります。"Agents today are w
 - **処理の流れだけでなく、実行環境を支える抽象化が重要に**
 - 状態・権限・安全性・継続実行を支える足場 = **ハーネス**
 
-<div class="small muted">出典: Vivek Trivedy, "The Anatomy of an Agent Harness", LangChain Blog</div>
+<div class="small muted">出典: <a href="https://langchain.com/blog/the-anatomy-of-an-agent-harness">Vivek Trivedy, "The Anatomy of an Agent Harness", LangChain Blog (2026)</a></div>
 
 <!--
 モデルの進化によって、次にどのツールを呼ぶか、どう情報を集めるかなどをモデルが判断する場面が増えました。それに伴い、失敗からどう再開するか、どこまでの権限を与えるか、実行の様子をどう観測するかといった外側の設計が重要になります。
-これを支える仕組みをハーネスと呼びます。「Agent = Model + Harness」は、この役割分担を捉える表現です。ワークフローがハーネスに完全に置き換わったのではありません。実際、eve でも会話の永続化には Workflow SDK が使われています。抽象化の重心が外側にも広がったのです。
+これを支える仕組みをハーネスと呼びます。「Agent = Model + Harness」は、この役割分担を捉える表現が LangChain のブログにも登場しています。
 -->
-
----
-
 
 ---
 
 ## Mastra：エージェントループだけでは足りない
 
-- Mastra Code の開発から得られた教訓
 - 単純なエージェントループでは、長時間の実行に耐えられない
+  - Mastra Code の開発から得られた教訓
 - **コンテキスト管理・永続化・承認**などをハーネスで担う
 
-<div class="small muted">
-出典: Sam Bhagwat, "Anatomy of a harness" (2026)
-</div>
+<div class="small muted">出典: <a href="https://mastra.ai/blog/anatomy-of-a-coding-agent">Sam Bhagwat, "Anatomy of a harness: building a coding agent that can run for hours" (2026)</a></div>
 
 <!--
-Mastra の作者たちも、エージェントを開発する中で抽象化する対象を広げてきました。
-
-決められたワークフローだけでは、実行経路がわからない複雑なタスクに対応しきれないことを説明しています。
-
-そのため Mastra は、モデルの判断そのものではなく、モデルが継続して動くための実行環境もフレームワーク側で引き受けるようになりました。
-
-その知見を抽象化したのが Agent Controller です。
-
-これは、抽象化の重心が処理の流れから
-実行環境へ広がっていることを示す例だと思います。
+Mastra の作者も、コーディングエージェント Mastra Code の開発を通じて同じ結論に至っています。メッセージを配列に積んでいくだけの単純なエージェントループは、デモでは動いても、何時間も動かすとコンテキストが劣化し、再起動すると状態も失われます。そこでコンテキスト管理、セッションの永続化、ツール実行の承認をハーネスとして切り出し、今は Agent Controller というクラスとして提供しています。
 -->
 
 ---
@@ -257,7 +241,7 @@ Mastra の作者たちも、エージェントを開発する中で抽象化す�
 
 ---
 
-## Web の作者が得意なのは「複雑さを引き受ける」こと
+## 複雑さを引き受けること
 
 <div class="compare">
 
@@ -284,7 +268,9 @@ Mastra の作者たちも、エージェントを開発する中で抽象化す�
 <div class="statement" style="font-size: 30px; margin: 0.6em 0;">開発者は「どう動かすか」より、<strong>「何を作るか」</strong>に集中できる</div>
 
 <!--
-なぜ Web の作者たちなのか。抽象化をするだけなら他分野の開発者にもできます。しかし Web フレームワークの作者たちは、ルーティング、認証、ビルドやデプロイを一つの開発体験として統合してきました。複雑な配線をフレームワーク側で引き受け、開発者にはアプリの本質を記述してもらう。この姿勢が、ハーネスにも共通しています。例えば eve はツールの登録だけでなく、サンドボックス、承認、永続実行までまとめて扱います。次のファイルベース規約は、その設計思想が現れる具体例です。
+Web フレームワークの作者たちは、ルーティング、認証、ビルドやデプロイを一つの開発体験として統合してきました。複雑な場所ををフレームワーク側で引き受け、開発者にはアプリの本質を記述してもらうという設計が Agent フレームワークのハーネスにも共通しています。
+
+これによって、開発者は「どう動かすか」よりも、「何を作るか」に集中できるようになります。
 -->
 
 ---
@@ -326,15 +312,19 @@ agent/
 
 </div>
 
-<div class="quote">
+<div class="quote" style="font-size: 32px;">
 "Just as Next.js turns a folder into a route by owning the routing, eve turns a file into an ability by owning the agent loop."
 </div>
 
+<div class="small muted">出典: <a href="https://vercel.com/blog/introducing-eve">Vercel, "Introducing eve" (2026)</a></div>
+
 <!--
-例えばファイルベースの規約です。
+例として eve のファイルベースの規約を紹介します。
 Next.js では app ディレクトリにフォルダを置くとそれがルートになります。eve でも同じように、 tools ディレクトリに get_weather.ts を置くと、get_weather という名前のツールが自動で登録されます。
 
-eve のブログでは「Next.js がルーティングを引き受けてフォルダをルートに変えたように、eve はエージェントループを引き受けてファイルを能力に変える」と説明しています。Next.js で慣れ親しんだ形が、そのままエージェントの世界に持ち込まれています。ここで重要なのは見た目が似ていることよりも、登録や接続の仕組みをフレームワークが引き受け、開発者は「何ができるか」の定義に集中できることです。
+eve のブログには「Next.js がルーティングを引き受けてフォルダをルートに変えたように、eve はエージェントループを引き受けてファイルを能力に変える」という一文があります。
+
+Next.js でルーティングの登録処理を開発者が気にしなくて済むようになったよりに、eve でもツールの登録処理を開発者が気にしなくて済むようになった、ということです。
 -->
 
 ---
@@ -354,10 +344,14 @@ export function SupportAgent() {
 }
 ```
 
-<!--
-Flue 2.0 は、静的な設定オブジェクトから Hooks ベースの API に変更しました。ここでは公式記事にある永続状態と条件付きツール登録の仕組みを使い、サポートエージェントの例にしています。verified は会話をまたいで保持され、verify ツールの実行で true になります。すると次の実行から返金ツールを使用可能にできます。
+<div class="small muted">参考: <a href="https://flueframework.com/blog/flue-2/">Flue, "Flue 2.0"</a> の例をもとに作成</div>
 
-React に着想を得たのは、名前が use で始まることだけではありません。状態、ライフサイクル、能力を小さな部品として合成できることです。
+<!--
+Flue 2.0 では、エージェントの定義が設定オブジェクトから、Hooks を呼ぶ関数に変わりました。このコードは公式記事の例をもとにしたサポートエージェントです。
+
+React の Hooks が便利なのは、UI を状態の関数として書けることでした。Flue はこの着想を得て、エージェントの設定を関数として書けるようにしました。verified という状態は会話をまたいで保存され、本人確認のツールで true になると、その後は返金ツールが使えるようになります。このように現在の状態からエージェントがどのツールを使えるか？という能力の組み立てを hooks で表現したことにより、宣言的な方法でエージェントの設定ができるというのが特徴です。
+
+もう 1 つはカスタムフックです。React で useAuth のように状態とロジックをまとめて使い回すように、Flue でも useLinear のように「Linear につなぐ能力」を 1 つのフックにまとめて、npm で配ることもできます。
 -->
 
 ---
@@ -368,7 +362,7 @@ React に着想を得たのは、名前が use で始まることだけではあ
 - 破壊的変更をしてでも、直す価値があると判断した
 - これは Web フレームワークの世界でも何度も見てきた光景
 
-<div class="small muted">出典: Flue, "Flue 2.0" https://flueframework.com/blog/flue-2/</div>
+<div class="small muted">出典: <a href="https://flueframework.com/blog/flue-2/">Flue, "Flue 2.0"</a></div>
 
 <!--
 Flue 1.0 Beta を実際の開発で使ったところ、複雑なエージェントや複数ステップのワークフローでは静的な定義に限界が見えてきたそうです。他の人気フレームワークにも同じ問題があるのではと考え、破壊的変更をしてでも直す価値があると判断しました。
@@ -393,30 +387,31 @@ Flue 1.0 Beta を実際の開発で使ったところ、複雑なエージェン
 <div class="compare">
 
 <div class="side weak">
-  <div class="label">モデル・データに近い領域</div>
+  <div class="label">これまで: モデルの中を補う</div>
   <h3>Python が強い</h3>
 
-- ML・データ処理・実験
-- モデルや評価のエコシステム
+- RAG（埋め込み・ベクトル DB）
+- ファインチューニング
+- 評価・実験
 
 </div>
 
 <div class="side">
-  <div class="label">プロダクトに近い領域</div>
+  <div class="label">いま: モデルの外を整える</div>
   <h3 class="accent">TypeScript が活きる</h3>
 
-- サーバー・ツール・Web UI
-- npm 資産・デプロイとの統合
+- ツール・権限・承認
+- Web UI・Slack などとの対話
+- 既存の API・サーバーとの統合
 
 </div>
 
 </div>
 
-<div class="statement" style="font-size: 32px; margin: 0.7em 0;">エージェントがプロダクトに近づいた</div>
+<div class="statement" style="font-size: 32px; margin: 0.7em 0;">差がつく場所が、モデルの外に移った</div>
 
 <!--
-なぜ TypeScript のエージェントフレームワークが増えているのでしょうか。
-エージェントを実際のプロダクトに組み込む仕事が増え、既存の Web サーバー、業務 API、npm パッケージ、UI と一体で作る場面が重要になったということです。そこで TypeScript のエコシステムという強みが生きるのです。
+なぜ TypeScript なのか。エージェントの出来を決める場所が変わったからです。以前は、RAG やファインチューニングでモデルに足りない知識を補う、データと機械学習の仕事が中心でした。ここは今も Python の領域です。でもモデルが賢くなり、エージェントは grep のようなツールで、必要な情報を自分で取りに行けるようになりました。残るのは、どんなツールを渡し、どこまで任せ、どの画面で人とやり取りするかという、プロダクト開発の仕事です。
 -->
 
 ---
@@ -438,15 +433,15 @@ Flue 1.0 Beta を実際の開発で使ったところ、複雑なエージェン
 
 ## まとめ
 
-- ワークフローは今も重要。モデルの進化により、**抽象化の重心がハーネスにも広がった**
-- Web の作者は、共通の複雑さを引き受ける**開発体験の設計**をしてきた
-- エージェントがプロダクトに近づき、**TypeScript の活躍する領域が広がった**
+- モデルの進化により、**抽象化の重心がハーネスにも広がった**
+- Web フレームワークの作者は、共通の複雑さを引き受ける**開発体験の設計**をしてきた
+- 差がつく場所がモデルの外に移り、**TypeScript の活躍する領域が広がった**
 
 <!--
 まとめです。
-1 つ目、ワークフローは今も必要ですが、モデルの進化で、抽象化の重心がハーネスにも広がりました。
-2 つ目、Web フレームワークの作り手は、認証や状態管理、デプロイなどの配線を引き受け、開発体験を設計してきました。その経験がエージェントの実行基盤にも活きています。
-3 つ目、Python を置き換えるという話ではなく、エージェントがプロダクトに近づいたことで TypeScript の強みが活きる場面が広がっていると考えています。
+1 つ目、モデルの進化で、抽象化の重心がハーネスにも広がりました。
+2 つ目、Web フレームワークの作り手は、認証や状態管理といった複雑さを引き受け、開発者が機能に集中できる環境を設計してきました。その経験がエージェントの実行基盤にも活きています。
+3 つ目、RAG やファインチューニングでモデルの中を補う時代から、ツールや UI といったモデルの外で差がつく時代になり、TypeScript の強みが活きる場面が広がっていると考えています。
 -->
 
 ---
@@ -455,13 +450,20 @@ Flue 1.0 Beta を実際の開発で使ったところ、複雑なエージェン
 
 <div class="small">
 
-- Vercel, "Introducing eve" https://vercel.com/blog/introducing-eve
-- vercel/eve https://github.com/vercel/eve
-- Flue https://flueframework.com
-- Flue, "Flue 2.0" https://flueframework.com/blog/flue-2/
-- Mastra Docs https://mastra.ai/docs
-- Mastra About https://mastra.ai/about
-- LangChain, "The Anatomy of an Agent Harness" https://langchain.com/blog/the-anatomy-of-an-agent-harness
+<div class="label">記事</div>
+
+- Vercel, [&quot;Introducing eve&quot;](https://vercel.com/blog/introducing-eve) (2026)
+- Vivek Trivedy, [&quot;The Anatomy of an Agent Harness&quot;](https://langchain.com/blog/the-anatomy-of-an-agent-harness), LangChain Blog (2026)
+- Sam Bhagwat, [&quot;Anatomy of a harness: building a coding agent that can run for hours&quot;](https://mastra.ai/blog/anatomy-of-a-coding-agent), Mastra Blog (2026)
+- Sam Bhagwat, [&quot;Announcing Agent Controller&quot;](https://mastra.ai/blog/announcing-agent-harness), Mastra Blog (2026)
+- Flue, [&quot;Flue 2.0&quot;](https://flueframework.com/blog/flue-2/)
+- Anthropic, [&quot;Effective context engineering for AI agents&quot;](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025)
+
+<div class="label">フレームワーク</div>
+
+- eve: [github.com/vercel/eve](https://github.com/vercel/eve)
+- Flue: [flueframework.com](https://flueframework.com)
+- Mastra: [mastra.ai](https://mastra.ai)
 
 </div>
 
