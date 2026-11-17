@@ -178,7 +178,7 @@ img {
 .eyebrow {
   font-family: 'JetBrains Mono', monospace;
   font-size: 17px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.08em;
   color: var(--stone-400);
   margin-bottom: 18px;
 }
@@ -248,7 +248,7 @@ img {
   display: inline-block;
   font-family: 'JetBrains Mono', monospace;
   font-size: 18px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
   color: var(--stone-400);
   margin-bottom: 10px;
 }
