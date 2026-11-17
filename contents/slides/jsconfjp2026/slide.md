@@ -197,7 +197,7 @@ eve の発表ブログにこういう一文があります。"Agents today are w
   - Mastra Code の開発から得られた教訓
 - **コンテキスト管理・永続化・承認**などをハーネスで担う
 
-<div class="small muted">出典: <a href="https://mastra.ai/blog/anatomy-of-a-coding-agent">Sam Bhagwat, "Anatomy of a harness", Mastra Blog (2026)</a></div>
+<div class="small muted">出典: <a href="https://mastra.ai/blog/the-next-million-ai-developers">Sam Bhagwat, "A framework for the next million AI developers", Mastra Blog (2024)</a><br /><a href="https://mastra.ai/blog/anatomy-of-a-coding-agent">Sam Bhagwat, "Anatomy of a harness", Mastra Blog (2026)</a></div>
 
 <!--
 Mastra の作者も、コーディングエージェント Mastra Code の開発を通じて同じ結論に至っています。メッセージを配列に積んでいくだけの単純なエージェントループは、デモでは動いても、何時間も動かすとコンテキストが劣化し、再起動すると状態も失われます。そこでコンテキスト管理、セッションの永続化、ツール実行の承認をハーネスとして切り出し、今は Agent Controller というクラスとして提供しています。
@@ -441,6 +441,7 @@ React の Hooks が便利なのは、UI を状態の関数として書けるこ�
 
 - Vercel, [&quot;Introducing eve&quot;](https://vercel.com/blog/introducing-eve) (2026)
 - Vivek Trivedy, [&quot;The Anatomy of an Agent Harness&quot;](https://langchain.com/blog/the-anatomy-of-an-agent-harness), LangChain Blog (2026)
+- Sam Bhagwat, [&quot;A framework for the next million AI developers&quot;](https://mastra.ai/blog/the-next-million-ai-developers), Mastra Blog (2024)
 - Sam Bhagwat, [&quot;Anatomy of a harness: building a coding agent that can run for hours&quot;](https://mastra.ai/blog/anatomy-of-a-coding-agent), Mastra Blog (2026)
 - Sam Bhagwat, [&quot;Announcing Agent Controller&quot;](https://mastra.ai/blog/announcing-agent-harness), Mastra Blog (2026)
 - Flue, [&quot;Flue 2.0&quot;](https://flueframework.com/blog/flue-2/)
