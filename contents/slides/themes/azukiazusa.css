@@ -179,7 +179,6 @@ img {
   font-family: 'JetBrains Mono', monospace;
   font-size: 17px;
   letter-spacing: 0.22em;
-  text-transform: uppercase;
   color: var(--stone-400);
   margin-bottom: 18px;
 }
@@ -250,7 +249,6 @@ img {
   font-family: 'JetBrains Mono', monospace;
   font-size: 18px;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--stone-400);
   margin-bottom: 10px;
 }
