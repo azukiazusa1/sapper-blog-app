@@ -70,7 +70,6 @@ selfAssessment:
           explanation: "The article does not add an E2E testing framework. Instead, AGENTS.md describes steps to start the dev server inside the sandbox and open the preview URL obtained from factory_sandbox_port_url with the browser tool."
 published: true
 ---
-
 The idea of a "software factory," which combines AI agents and workflows to turn the entire software development lifecycle into a pipeline, has been getting a lot of attention. In a software factory, developers no longer give interactive instructions from a terminal or editor for each task. Instead, everything from accepting a GitHub Issue through investigation, design, implementation, verification, and Pull Request review keeps running asynchronously as the team's continuous development process. Humans make only the key decisions, such as approving plans and merging, while agents move the rest of the work forward on their own. Because this looks like a production line in a factory, it is called a software factory.
 
 [Mastra Factory](https://mastra.ai/factory) is an open-source software factory environment published by the team behind [Mastra](/blog/typescript-ai-agent-framework-mastra), an AI agent framework written in TypeScript. In this article, I set up Mastra Factory, connect it to a Web application repository built for testing, and walk through the flow from filing a GitHub Issue to merging a PR.
