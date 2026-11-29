@@ -355,18 +355,18 @@ However, the agent doesn't start using tools on its own just because they were a
 ```markdown:AGENTS.md
 # AGENTS.md
 
-## 言語ルール
+## Language rules
 
-- 実装計画（Plan）、セッション内の応答・報告、Pull Request のタイトルと本文は日本語で記述すること。
+- Write implementation plans (Plan), responses and reports within sessions, and Pull Request titles and bodies in Japanese.
 
-## UI 変更時の検証ルール
+## Verification rules for UI changes
 
-- 新たな E2E テストフレームワークや E2E テストファイルは追加しないこと。
-- UI や画面挙動を変更した場合は、必ず次の手順で都度ブラウザ検証を行うこと:
-  1. サンドボックス内で開発サーバー（`npm run dev`）をバックグラウンドで起動する。
-  2. `factory_sandbox_port_url`（`port: 5173`）を呼び出してプレビュー URL を取得する。
-  3. ブラウザツールでそのプレビュー URL を開き、追加・変更した画面操作と表示を実際に確認する。
-  4. Pull Request の本文（Verification セクション）に、確認した操作内容とプレビュー URL を記載すること。
+- Do not add a new E2E testing framework or E2E test files.
+- Whenever you change the UI or screen behavior, always verify it in the browser with the following steps:
+  1. Start the development server (`npm run dev`) in the background inside the sandbox.
+  2. Call `factory_sandbox_port_url` (`port: 5173`) to get the preview URL.
+  3. Open that preview URL with the browser tool and check the screen interactions and display you added or changed.
+  4. In the Pull Request body (Verification section), describe what you checked and include the preview URL.
 ```
 
 When I filed a new Issue and had the agent create a PR, the PR body included a preview URL like `<session-id>-sandbox.us.mastra.cloud`. Opening this URL in a browser shows the task management Web app running from the branch of the PR the agent created.
