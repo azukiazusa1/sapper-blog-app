@@ -143,14 +143,21 @@ html:has(dialog[open]) {
 /*
  * prose-stone は本文を light: stone-700 / dark: stone-300、
  * prose-zinc（ショート）は light: zinc-700 / dark: zinc-300 にする。
- * 記事本文とショート投稿はサイト全体（layout の text-stone-800 / dark:text-stone-100）を継承する。
+ * 記事本文とショート投稿の本文（段落・リスト・引用）は、サイト全体
+ * （layout の text-stone-800 / dark:text-stone-100）より一段柔らかい
+ * stone-700 / dark:stone-300 にする。
  */
 :is(#contents, .short-thread-content) {
-  color: inherit;
+  @apply text-stone-700 dark:text-stone-300;
 }
 
-/* 強調も文字色は変えず、太さだけで区別する */
+/* 強調は本文より強い色（見出しと同じ stone-800 / dark:stone-100）にする */
 :is(#contents, .short-thread-content) strong {
+  @apply text-stone-800 dark:text-stone-100;
+}
+
+/* リンク内の強調はリンク色をそのまま継承する */
+:is(#contents, .short-thread-content) a strong {
   color: inherit;
 }
 
@@ -179,7 +186,7 @@ html:has(dialog[open]) {
   scroll-margin-top: 5rem;
 }
 
-/* 引用はボーダーで区別し、文字色は本文（サイト全体）に合わせる */
+/* 引用はボーダーで区別し、文字色は本文（stone-700 / dark:stone-300）に合わせる */
 :is(#contents, .short-thread-content) blockquote {
   color: inherit;
 }
