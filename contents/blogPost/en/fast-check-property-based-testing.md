@@ -70,7 +70,6 @@ selfAssessment:
           explanation: "As explained in the article, monotonicity is the property that when the input increases or decreases, the output moves in the same direction, or at least never moves the opposite way."
 published: true
 ---
-
 Now that AI coding agents can produce implementations and unit tests in a short amount of time, verifying that the code they write actually meets the specification has become more important than ever. In traditional unit testing, developers or AI agents pick a handful of concrete input and expected-output pairs and check them. This approach is called example-based testing, and it is effective for documenting representative cases of a specification.
 
 On the other hand, if you have asked an AI agent to write tests, you have probably seen it produce tests that simply trace the existing implementation. Because AI tends to focus on getting tests to pass, it often generates inputs that are chosen to pass verification, leaving the essential properties of the specification untested. And as the number of input combinations grows, there is a limit to how many edge cases a human can enumerate by hand.
