@@ -11,12 +11,19 @@
   import GoogleAnalytics from "../components/GoogleAnalytics.svelte";
   import { removeTrailingSlash } from "#lib/utils.js";
   import { onNavigate } from "$app/navigation";
+  import { deLocalizeUrl } from "$paraglide/runtime";
 
   interface Props {
     children?: import("svelte").Snippet;
   }
 
   let { children }: Props = $props();
+
+  const hideSiteChrome = $derived(
+    ["/recap/2024", "/recap/2025", "/recap/2026"].includes(
+      removeTrailingSlash(deLocalizeUrl(new URL(page.url.href)).pathname),
+    ),
+  );
 
   onNavigate((navigation) => {
     if (navigation.shallow) return;
@@ -78,7 +85,7 @@
 <div
   class="grain min-h-screen bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-100"
 >
-  {#if removeTrailingSlash(page.url.pathname) !== "/recap/2024" && removeTrailingSlash(page.url.pathname) !== "/recap/2025"}
+  {#if !hideSiteChrome}
     <Header segment={page.url.pathname} />
   {/if}
 
@@ -86,7 +93,7 @@
     {@render children?.()}
   </main>
 
-  {#if removeTrailingSlash(page.url.pathname) !== "/recap/2024" && removeTrailingSlash(page.url.pathname) !== "/recap/2025"}
+  {#if !hideSiteChrome}
     <Footer />
   {/if}
 </div>

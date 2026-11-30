@@ -13,6 +13,11 @@
 >
   <ul class="space-y-4">
     <li>
+      <a class="text-xl hover:underline" href={localizeHref("/recap/2026")}
+        >2026</a
+      >
+    </li>
+    <li>
       <a class="text-xl hover:underline" href={localizeHref("/recap/2025")}
         >2025</a
       >
