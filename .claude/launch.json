@@ -4,8 +4,88 @@
     {
       "name": "dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 5173
+    },
+    {
+      "name": "app-real-data",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "CF_ENV=production",
+        "npm",
+        "--prefix",
+        "app",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "slides",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "contents",
+        "run",
+        "dev"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "jev-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "examples/jev-generative-ui",
+        "run",
+        "dev"
+      ],
+      "port": 5190
+    },
+    {
+      "name": "markdown-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "contents/markdown-preview-app",
+        "run",
+        "dev"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "ui-sdk-transfer-list",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "examples/ui-sdk-agent-ready-behaviors",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5191",
+        "--strictPort"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "adaptive-dark-mode",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8787",
+        "-d",
+        "examples/safari-adaptive-dark-mode/public"
+      ],
+      "port": 8787
     }
   ]
 }
