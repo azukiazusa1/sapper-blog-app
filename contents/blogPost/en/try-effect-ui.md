@@ -8,7 +8,7 @@ updatedAt: "2026-12-01T19:29+09:00"
 tags: ["TypeScript", "Effect-TS"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/3hMLaJpnScanayfr0MphE/c62b4d95b965e75e98f0b6996fb933bf/monjayaki_24131-768x630.png"
-  title: "Illustration of monjayaki"
+  title: "もんじゃ焼きのイラスト"
 audio: null
 selfAssessment:
   quizzes:
@@ -54,9 +54,8 @@ selfAssessment:
         - text: "`Story` sends `Message`s directly to `update` to check state transitions and issued `Command`s as a pure function, and `HtmlPlay` checks a sequence of user interactions on `TestHost` with test `Layer`s"
           correct: true
           explanation: "As implemented in the testing section, `Story` unit-tests the logic without starting the view or the runtime, and `HtmlPlay` runs integration tests on `TestHost` with swapped `Layer`s."
-published: false
+published: true
 ---
-
 [Effect UI](https://ui.effect.website) is a UI library built on top of [Effect](https://effect.website/), a library that handles errors and asynchronous work through TypeScript's type system. It adopts the Elm Architecture per component, keeping state transitions inside pure functions while bringing side effects, dependency injection and the test environment into a single model.
 
 In this article, we build a small task management app to walk through the basic structure of Effect UI, asynchronous processing and error handling, and testing.

@@ -56,7 +56,6 @@ selfAssessment:
           explanation: "記事のテスト節で実装したとおり、`Story` はビューやランタイムを起動せずにロジックを単体検証し、`HtmlPlay` は `TestHost` 上で `Layer` を差し替えて結合テストを行います。"
 published: true
 ---
-
 [Effect UI](https://ui.effect.website) は、TypeScript の型システムでエラーや非同期処理を扱うライブラリである [Effect](https://effect.website/) の上に構築された UI ライブラリです。Elm Architecture をコンポーネント単位で採用し、状態遷移を純粋関数に閉じ込めつつ、副作用や依存性注入、テスト実行環境までを 1 つのモデルに統合しています。
 
 この記事ではタスク管理のミニアプリを実装しながら、Effect UI の基本構造から、非同期処理とエラーハンドリング、テストまでを紹介します。
