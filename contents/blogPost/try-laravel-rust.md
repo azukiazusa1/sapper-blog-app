@@ -40,10 +40,8 @@ selfAssessment:
         - text: "リレーションを遅延読み込み（Lazy Loading）で自動取得できるようにするため"
           correct: false
           explanation: "Laravel Rust では N+1 クエリを防ぐために暗黙の遅延読み込みを行わず、`with` による事前読み込みを必須としています。"
-
 published: true
 ---
-
 Rust で Web アプリケーションを構築する場合、これまでは Axum や Actix Web といった HTTP フレームワークをベースに ORM やルーティングを個別のクレートから選んで組み合わせるのが一般的でした。PHP の Laravel のように最初から一式が揃っていて規約に沿って書けるフルスタックな選択肢は限られていたのです。
 
 2026 年 12 月 1 日、Laravel チームから Rust 製の公式フルスタック Web フレームワークである [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust) のパブリックベータが公開されました。PHP 版の単純な移植ではなく、Axum と Tokio を土台に Laravel の規約と Rust のコンパイル時チェックを統合した設計になっています。

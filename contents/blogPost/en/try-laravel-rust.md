@@ -8,7 +8,7 @@ updatedAt: "2026-12-02T17:03+09:00"
 tags: ["Rust", "Laravel"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/6G3n5IVcOwZxMerD5oV4Np/0e4050f42eef64cbcc42706378a7b127/kanikama_16495-768x591.png"
-  title: "Illustration of kanikama (imitation crab)"
+  title: "カニカマのイラスト"
 audio: null
 selfAssessment:
   quizzes:
@@ -40,10 +40,8 @@ selfAssessment:
         - text: "To automatically fetch relationships via lazy loading"
           correct: false
           explanation: "To prevent N+1 queries, Laravel Rust does not lazy-load relationships implicitly and requires eager loading with `with`."
-
 published: true
 ---
-
 When building web applications in Rust, the common approach until now has been to start with an HTTP framework such as Axum or Actix Web and then pick separate crates for the ORM, routing, and so on. There were few full-stack options like PHP's Laravel, which comes with everything out of the box and lets you write code by following conventions.
 
 On December 1, 2026, the Laravel team released the public beta of [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust), an official full-stack web framework written in Rust. Rather than a simple port of the PHP version, it is built on top of Axum and Tokio and combines Laravel's conventions with Rust's compile-time checks.
