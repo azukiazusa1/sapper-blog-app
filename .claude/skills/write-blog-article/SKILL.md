@@ -102,7 +102,6 @@ npm run new:article
 コマンドが作成した日本語と英語のファイルを特定する。日本語側の `contents/blogPost/<id>.md` だけを編集し、英語側は変更しない。
 
 - `published: false` を維持する
-- サムネイルは設定しない。生成された空の `thumbnail` ブロックは、下書きのスキーマ検証を通すため日本語側から削除する
 - `title`、`slug`、`about`、`tags`、本文を埋める
 - `selfAssessment.quizzes` は本文確定まで空のままにする
 
