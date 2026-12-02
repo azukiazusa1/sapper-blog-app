@@ -102,7 +102,6 @@ npm run new:article
 コマンドが作成した日本語と英語のファイルを特定する。日本語側の `contents/blogPost/<id>.md` だけを編集し、英語側は変更しない。
 
 - `published: false` を維持する
-- サムネイルは設定しない。生成された空の `thumbnail` ブロックは、下書きのスキーマ検証を通すため日本語側から削除する
 - `title`、`slug`、`about`、`tags`、本文を埋める
 - `selfAssessment.quizzes` は本文確定まで空のままにする
 
@@ -147,6 +146,8 @@ npm run new:article
 - `## まとめ` は段落ではなく箇条書きにする。本文にない新情報を加えず、各項目を単独で意味が通る具体的な命題として書く
 
 見た目、操作、時間変化が中心的な主張では、静的な結果に画像、動きに動画、操作による変化に CodePen などのインタラクティブな例を使う。
+
+概念の関係や処理の流れを図で示す場合は、HTML と SVG で描いた図を `contents/embeds/<name>.html` に置き、本文に `html> <name>` の 1 行で埋め込める。図の作り方と確認方法は [`references/html-diagrams.md`](references/html-diagrams.md) に従う。
 
 ユーザーが提供したスクリーンショットや録画、ブラウザで実画面を撮影したスクリーンショットなど、媒体のファイルがある場合は、`npm run upload:media` が処理できる形で本文に配置する。このコマンドは本文中のローカルの画像・動画を Contentful へアップロードし、日本語・英語の記事の参照を URL に置き換える。
 
@@ -197,6 +198,7 @@ npx tsx .claude/skills/write-blog-article/scripts/validate-article.mts contents/
 - 主要な一次情報と設計理由
 - サンプルの場所、再現コマンド、検証環境、結果
 - 未保存の CodePen Prefill または launcher と、iframe コメントの位置
+- 追加した `contents/embeds/` の図と、記事と同じ PR に含める必要があること
 - 配置した媒体のファイル、`npm run upload:media -- <id> --dry-run` の結果、アップロードの実行コマンド、残っている `TODO(media)` と保存先
 - レビューと構造検証の結果
 - 未解決事項、ユーザーが行う作業

@@ -1,0 +1,330 @@
+<figure class="elm-arch">
+  <style>
+    .elm-arch {
+      --elm-fg: #292524;
+      --elm-muted: #78716c;
+      --elm-node: #fafaf9;
+      --elm-border: #d6d3d1;
+      --elm-pure: oklch(96% 0.03 182);
+      --elm-accent: var(--color-accent, oklch(52% 0.086 182));
+      margin: 2rem 0;
+      color: var(--elm-fg);
+      container-type: inline-size;
+    }
+    @container (max-width:420px) {
+      .elm-arch .sub {
+        display: none;
+      }
+    }
+    .elm-arch code {
+      white-space: nowrap;
+    }
+    html.dark .elm-arch {
+      --elm-fg: #e7e5e4;
+      --elm-muted: #a8a29e;
+      --elm-node: #292524;
+      --elm-border: #57534e;
+      --elm-pure: oklch(32% 0.04 182);
+      --elm-accent: var(--color-accent-light, oklch(78% 0.133 182));
+    }
+    .elm-arch svg {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .elm-arch .node rect {
+      fill: var(--elm-node);
+      stroke: var(--elm-border);
+      stroke-width: 1.5;
+    }
+    .elm-arch .node.pure rect {
+      fill: var(--elm-pure);
+      stroke: var(--elm-accent);
+    }
+    .elm-arch .name {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 18px;
+      font-weight: 700;
+      fill: var(--elm-fg);
+    }
+    .elm-arch .sub {
+      font-size: 13px;
+      fill: var(--elm-muted);
+    }
+    .elm-arch .edge {
+      fill: none;
+      stroke: var(--elm-muted);
+      stroke-width: 2;
+    }
+    .elm-arch .edge.effect {
+      stroke-dasharray: 6 4;
+    }
+    .elm-arch .badge circle {
+      fill: var(--elm-accent);
+    }
+    .elm-arch .badge text {
+      fill: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    html.dark .elm-arch .badge text {
+      fill: #1c1917;
+    }
+    .elm-arch .label {
+      font-size: 14px;
+      fill: var(--elm-fg);
+    }
+    .elm-arch figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--elm-muted);
+    }
+    .elm-arch-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .elm-arch-steps label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--elm-border);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .elm-arch-steps label:has(:checked) {
+      border-color: var(--elm-accent);
+      color: var(--elm-accent);
+      font-weight: 700;
+    }
+    .elm-arch-steps label:has(:focus-visible) {
+      outline: 2px solid var(--elm-accent);
+      outline-offset: 2px;
+    }
+    .elm-arch-steps input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .elm-arch-desc {
+      display: none;
+      min-height: 3em;
+      margin: 0.75rem auto 0;
+      max-width: 560px;
+      font-size: 0.9rem;
+    }
+    .elm-arch:has([value="0"]:checked) .elm-arch-desc.d0,
+    .elm-arch:has([value="1"]:checked) .elm-arch-desc.d1,
+    .elm-arch:has([value="2"]:checked) .elm-arch-desc.d2,
+    .elm-arch:has([value="3"]:checked) .elm-arch-desc.d3,
+    .elm-arch:has([value="4"]:checked) .elm-arch-desc.d4 {
+      display: block;
+    }
+    .elm-arch:has(
+        :is([value="1"], [value="2"], [value="3"], [value="4"]):checked
+      )
+      .step {
+      opacity: 0.2;
+    }
+    .elm-arch:has([value="1"]:checked) .s1,
+    .elm-arch:has([value="2"]:checked) .s2,
+    .elm-arch:has([value="3"]:checked) .s3,
+    .elm-arch:has([value="4"]:checked) .s4 {
+      opacity: 1;
+    }
+    .elm-arch:has([value="1"]:checked) .s1 .edge,
+    .elm-arch:has([value="2"]:checked) .s2 .edge,
+    .elm-arch:has([value="3"]:checked) .s3 .edge,
+    .elm-arch:has([value="4"]:checked) .s4 .edge {
+      stroke: var(--elm-accent);
+      stroke-width: 3;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .elm-arch .step {
+        transition: opacity 0.2s;
+      }
+    }
+  </style>
+  <div class="elm-arch-steps">
+    <label
+      ><input type="radio" name="elm-arch-step" value="0" checked />All</label
+    >
+    <label
+      ><input type="radio" name="elm-arch-step" value="1" />1. Render</label
+    >
+    <label
+      ><input type="radio" name="elm-arch-step" value="2" />2. Interact</label
+    >
+    <label
+      ><input type="radio" name="elm-arch-step" value="3" />3. update</label
+    >
+    <label
+      ><input type="radio" name="elm-arch-step" value="4" />4. Update &amp;
+      effects</label
+    >
+  </div>
+  <svg viewBox="0 0 560 360" role="img" aria-labelledby="elm-arch-title">
+    <title id="elm-arch-title">
+      A loop in which view renders the screen from the Model, update receives
+      the Message produced by an interaction and returns the next Model and a
+      Command, and the Command's result returns to update as a Message
+    </title>
+    <defs>
+      <marker
+        id="elm-arch-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+      </marker>
+    </defs>
+    <g class="step s1">
+      <line
+        class="edge"
+        x1="170"
+        y1="50"
+        x2="386"
+        y2="50"
+        marker-end="url(#elm-arch-arrow)"
+      />
+      <g class="badge">
+        <circle cx="278" cy="50" r="13" />
+        <text x="278" y="55" text-anchor="middle">1</text>
+      </g>
+      <text class="label" x="278" y="84" text-anchor="middle">Render</text>
+    </g>
+    <g class="step s2">
+      <line
+        class="edge"
+        x1="465"
+        y1="80"
+        x2="465"
+        y2="276"
+        marker-end="url(#elm-arch-arrow)"
+      />
+      <g class="badge">
+        <circle cx="465" cy="178" r="13" />
+        <text x="465" y="183" text-anchor="middle">2</text>
+      </g>
+      <text class="label" x="486" y="183">Interact</text>
+    </g>
+    <g class="step s3">
+      <line
+        class="edge"
+        x1="390"
+        y1="310"
+        x2="174"
+        y2="310"
+        marker-end="url(#elm-arch-arrow)"
+      />
+      <g class="badge">
+        <circle cx="282" cy="310" r="13" />
+        <text x="282" y="315" text-anchor="middle">3</text>
+      </g>
+      <text class="label" x="282" y="345" text-anchor="middle">
+        Passed with Model
+      </text>
+    </g>
+    <g class="step s4">
+      <line
+        class="edge"
+        x1="95"
+        y1="280"
+        x2="95"
+        y2="84"
+        marker-end="url(#elm-arch-arrow)"
+      />
+      <g class="badge">
+        <circle cx="95" cy="178" r="13" />
+        <text x="95" y="183" text-anchor="middle">4</text>
+      </g>
+      <text class="label" x="115" y="183">Next Model</text>
+      <line
+        class="edge effect"
+        x1="150"
+        y1="280"
+        x2="222"
+        y2="214"
+        marker-end="url(#elm-arch-arrow)"
+      />
+      <line
+        class="edge effect"
+        x1="338"
+        y1="214"
+        x2="408"
+        y2="277"
+        marker-end="url(#elm-arch-arrow)"
+      />
+      <text class="label" x="384" y="236">Result</text>
+    </g>
+    <g class="node step s1 s4">
+      <rect x="20" y="20" width="150" height="60" rx="10" />
+      <text class="name" x="95" y="47" text-anchor="middle">Model</text>
+      <text class="sub" x="95" y="67" text-anchor="middle">Current state</text>
+    </g>
+    <g class="node step s1 s2">
+      <rect x="390" y="20" width="150" height="60" rx="10" />
+      <text class="name" x="465" y="47" text-anchor="middle">view</text>
+      <text class="sub" x="465" y="67" text-anchor="middle">
+        Renders the screen
+      </text>
+    </g>
+    <g class="node step s2 s3 s4">
+      <rect x="390" y="280" width="150" height="60" rx="10" />
+      <text class="name" x="465" y="307" text-anchor="middle">Message</text>
+      <text class="sub" x="465" y="327" text-anchor="middle">
+        What happened
+      </text>
+    </g>
+    <g class="node pure step s3 s4">
+      <rect x="20" y="280" width="150" height="60" rx="10" />
+      <text class="name" x="95" y="307" text-anchor="middle">update</text>
+      <text class="sub" x="95" y="327" text-anchor="middle">Pure function</text>
+    </g>
+    <g class="node step s4">
+      <rect x="220" y="150" width="120" height="60" rx="10" />
+      <text class="name" x="280" y="177" text-anchor="middle">Command</text>
+      <text class="sub" x="280" y="197" text-anchor="middle">
+        Run by runtime
+      </text>
+    </g>
+  </svg>
+  <p class="elm-arch-desc d0">
+    Choose a step to highlight only the part that matches steps 1 to 4 above.
+  </p>
+  <p class="elm-arch-desc d1">
+    <code>view</code> receives the current <code>Model</code> and renders the
+    screen.
+  </p>
+  <p class="elm-arch-desc d2">
+    When an interaction such as a click happens, the <code>Message</code> mapped
+    to it in <code>view</code> is sent to the runtime.
+  </p>
+  <p class="elm-arch-desc d3">
+    The runtime passes the current <code>Model</code> and the
+    <code>Message</code> to <code>update</code>. <code>update</code> runs no
+    side effects and only returns values.
+  </p>
+  <p class="elm-arch-desc d4">
+    The screen re-renders with the next <code>Model</code> returned by
+    <code>update</code>. If there is a <code>Command</code>, the runtime runs
+    it, and its result also returns to <code>update</code> as a
+    <code>Message</code>.
+  </p>
+  <figcaption>
+    The one-way loop of the Elm Architecture (dashed lines are side effects run
+    by the runtime)
+  </figcaption>
+</figure>

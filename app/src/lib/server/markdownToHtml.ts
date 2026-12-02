@@ -13,6 +13,20 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutoLinkHeadings from "rehype-autolink-headings";
 import rehypeLinkFavicon from "rehype-link-favicon";
 import { extractToc } from "#lib/utils.js";
+import remarkHtmlEmbed from "#lib/server/remarkHtmlEmbed.js";
+
+const embeds = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>("../../../../contents/embeds/*.html", {
+      query: "?raw",
+      import: "default",
+      eager: true,
+    }),
+  ).map(([path, html]) => [
+    path.slice(path.lastIndexOf("/") + 1, -".html".length),
+    html.trim(),
+  ]),
+);
 
 export type TocItem = {
   id: string;
@@ -22,9 +36,11 @@ export type TocItem = {
 
 export const markdownToHtml = async (
   input: string,
+  { locale }: { locale?: string } = {},
 ): Promise<{ html: string; toc: TocItem[] }> => {
   let processor = unified()
     .use(markdown)
+    .use(remarkHtmlEmbed, { embeds, locale })
     .use(remarkVideo)
     .use(remarkLinkCard)
     .use(remarkGfm)
