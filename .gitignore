@@ -17,3 +17,4 @@ storybook-static/
 
 .serena/cache
 *.local.json
+examples/
