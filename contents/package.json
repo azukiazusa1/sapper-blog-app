@@ -3,8 +3,8 @@
   "scripts": {
     "lint": "npm run lint:textlint",
     "lint:fix": "npm run lint:textlint:fix",
-    "lint:textlint": "textlint blogPost/ --quiet",
-    "lint:textlint:fix": "textlint --fix blogPost/",
+    "lint:textlint": "textlint \"blogPost/*.md\" --quiet",
+    "lint:textlint:fix": "textlint --fix \"blogPost/*.md\"",
     "dev": "marp --engine ./slides/engine.mjs --theme-set ./slides/themes -s ./slides --html",
     "build:html": "marp --engine ./slides/engine.mjs --theme-set ./slides/themes --html --allow-local-files --notes",
     "build:pdf": "marp --engine ./slides/engine.mjs --theme-set ./slides/themes --html --pdf --allow-local-files"
