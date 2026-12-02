@@ -1,6 +1,8 @@
 #!/usr/bin/env -S npx tsx
 
+import { existsSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadBlogPost } from "../../../../packages/content-management/src/fileOperation.ts";
 
 const main = async () => {
@@ -9,6 +11,25 @@ const main = async () => {
   if (!articlePath) {
     console.error("Usage: validate-article.mts <contents/blogPost/article.md>");
     process.exit(2);
+  }
+
+  const embedsDir = fileURLToPath(
+    new URL("../../../../contents/embeds/", import.meta.url),
+  );
+  const missingEmbeds = [
+    ...readFileSync(articlePath, "utf8").matchAll(/^html>\s*([\w-]+)\s*$/gm),
+  ]
+    .map(([, name]) => name)
+    .filter((name) => !existsSync(`${embedsDir}${name}.html`));
+  if (missingEmbeds.length > 0) {
+    console.error(
+      missingEmbeds
+        .map(
+          (name) => `html> ${name}: contents/embeds/${name}.html がありません`,
+        )
+        .join("\n"),
+    );
+    process.exit(1);
   }
 
   const filename = basename(articlePath, ".md");

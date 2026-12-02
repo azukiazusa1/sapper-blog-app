@@ -22,7 +22,7 @@ jobs:
         uses: tj-actions/changed-files@4cd184a1dd542b79cca1d4d7938e4154a6520ca7 # v46.0.0
         with:
           files: |
-            contents/**
+            contents/blogPost/**/*.md
           since_last_remote_commit: true
     outputs:
       added_files: ${{ steps.changed-files-specific.outputs.added_files }}
