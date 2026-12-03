@@ -56,7 +56,6 @@ selfAssessment:
           explanation: "記事で確認したとおり、`next dev` はルート単位で自動再コンパイルし、`next build` は全 `route.go` を 1 つの実行バイナリへまとめて各ルートの `route.native.json` から参照します。"
 published: true
 ---
-
 Next.js はこれまで UI の描画からサーバーレンダリング、API エンドポイントまでを TypeScript / JavaScript と Node.js に統一する設計をとってきました。この単一言語・単一ランタイムの構成は多くのアプリケーションで開発効率が高い一方、高スループットな Webhook 受信やストリーミングプロキシ、CPU 負荷の高いデータ処理などをコンパイル言語で書きたい場合には、別のマイクロサービスと専用のビルド・デプロイパイプラインを用意する必要がありました。
 
 2026 年 12 月 2 日に公開された [Next.js 16.5](https://nextjs.org/blog/next-16-5) では、従来の単一言語の構成を拡張する実験的機能として、App Router の規約に沿って Go で API エンドポイントを記述できる Go Route Handlers が導入されました。

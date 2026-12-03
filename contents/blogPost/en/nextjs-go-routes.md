@@ -56,7 +56,6 @@ selfAssessment:
           explanation: "As verified in the article, `next dev` automatically recompiles per route, and `next build` combines all `route.go` files into one executable that each route's `route.native.json` references."
 published: true
 ---
-
 Until now, Next.js has been designed around a single stack: everything from UI rendering and server rendering to API endpoints is written in TypeScript / JavaScript and runs on Node.js. This single-language, single-runtime setup is highly productive for most applications. However, when you wanted to write things like high-throughput webhook receivers, streaming proxies, or CPU-intensive data processing in a compiled language, you had to set up a separate microservice along with its own build and deployment pipeline.
 
 [Next.js 16.5](https://nextjs.org/blog/next-16-5), released on December 2, 2026, introduces Go Route Handlers as an experimental feature that extends this single-language setup. It lets you write API endpoints in Go while following App Router conventions.
