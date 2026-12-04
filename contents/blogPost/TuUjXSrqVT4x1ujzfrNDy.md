@@ -270,7 +270,7 @@ export function createTopTasksBoard(limit = 3) {
 
 オラクルテストは、ファイル名に `oracle` を含めて配置します。ここでは `tests/top-tasks-oracle.property.test.ts` を作成します。
 
-まずはランダムな操作履歴の規則（`fast-check` の `Arbitrary`）と`model`・`driver`・`check` の各関数を定義します。それぞれの役割は次のとおりです。
+まずはランダムな操作履歴の規則（`fast-check` の `Arbitrary`）と `model`・`driver`・`check` の各関数を定義します。それぞれの役割は次のとおりです。
 
 - 操作履歴の規則: `upsert` と `remove` の操作を 1〜12 件ランダムに組み合わせた操作履歴を生成する定義
 - `model`（`expectedSnapshots`）: 本番のキャッシュを使わず、プレーンな `Map` から各ステップの期待する ID 一覧を毎回再計算する独立モデル
