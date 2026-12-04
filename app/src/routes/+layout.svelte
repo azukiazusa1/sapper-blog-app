@@ -7,10 +7,18 @@
   import { navigating } from "$app/state";
   import Header from "../components/Header/Header.svelte";
   import Footer from "../components/Footer/Footer.svelte";
+  import RecapNotificationBanner from "../components/RecapNotificationBanner/RecapNotificationBanner.svelte";
   import { page } from "$app/state";
   import GoogleAnalytics from "../components/GoogleAnalytics.svelte";
   import { removeTrailingSlash } from "#lib/utils.js";
   import { onNavigate } from "$app/navigation";
+  import { deLocalizeUrl } from "$paraglide/runtime";
+
+  // Recap はヘッダーとフッターを出さず、ページ全体を使う
+  const isFullBleedRecap = (href: string) =>
+    ["/recap/2024", "/recap/2025", "/recap/2026", "/recap/2026/cover"].includes(
+      removeTrailingSlash(deLocalizeUrl(href).pathname),
+    );
 
   interface Props {
     children?: import("svelte").Snippet;
@@ -78,7 +86,8 @@
 <div
   class="grain min-h-screen bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-100"
 >
-  {#if removeTrailingSlash(page.url.pathname) !== "/recap/2024" && removeTrailingSlash(page.url.pathname) !== "/recap/2025"}
+  {#if !isFullBleedRecap(page.url.href)}
+    <RecapNotificationBanner />
     <Header segment={page.url.pathname} />
   {/if}
 
@@ -86,7 +95,7 @@
     {@render children?.()}
   </main>
 
-  {#if removeTrailingSlash(page.url.pathname) !== "/recap/2024" && removeTrailingSlash(page.url.pathname) !== "/recap/2025"}
+  {#if !isFullBleedRecap(page.url.href)}
     <Footer />
   {/if}
 </div>

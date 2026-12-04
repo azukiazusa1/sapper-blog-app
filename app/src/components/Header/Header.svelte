@@ -12,6 +12,7 @@
   import Robot from "../Icons/Robot.svelte";
   import SearchDialog from "../SearchDialog/SearchDialog.svelte";
   import SearchBar from "../SearchDialog/SearchBar.svelte";
+  import { isRecap2026Announced } from "#lib/recapAnnouncement.js";
   import {
     localizeHref,
     deLocalizeHref,
@@ -21,11 +22,14 @@
   } from "$paraglide/runtime";
 
   let routes = ["/blog", "/about", "/talks", "/recap"];
+  // 2026 Recap の公開中は /recap に NEW を付ける（判定はブラウザで行う）
+  let newRoute = $state<string | null>(null);
   let html: HTMLElement;
   let lastScrollY = 0;
   let hideHeader = $state(false);
 
   onMount(() => {
+    newRoute = isRecap2026Announced() ? "/recap" : null;
     html = document.documentElement;
     if (window.screenY > 0) {
       hideHeader = true;
@@ -63,7 +67,7 @@
 
 <svelte:window onscroll={handleScroll} />
 
-<SideMenu {isOpen} {segment} {routes} on:close={closeSideMenu} />
+<SideMenu {isOpen} {segment} {routes} {newRoute} on:close={closeSideMenu} />
 <header
   class={`sticky left-0 z-50 w-full transition-all duration-300 ease-in-out bg-stone-50 dark:bg-stone-950 border-b border-stone-200 dark:border-stone-800
     ${hideHeader ? "-top-20" : "top-0"}
@@ -83,7 +87,7 @@
       </div>
 
       <div class="invisible hidden lg:visible lg:block">
-        <Nav {segment} {routes} />
+        <Nav {segment} {routes} {newRoute} />
       </div>
 
       <div class="flex items-center gap-1">
