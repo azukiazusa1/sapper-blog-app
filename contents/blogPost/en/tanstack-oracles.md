@@ -5,10 +5,10 @@ slug: "tanstack-oracles"
 about: "TanStack Oracles defines specifications as laws and checks the real implementation against a simple independent model over the same action history. This article covers its design and hands-on use of oracleProperty, calibration, and oracle-gaps."
 createdAt: "2026-12-04T13:56+09:00"
 updatedAt: "2026-12-04T20:05+09:00"
-tags: ["TanStack", "testing"]
+tags: ["TanStack", "テスト"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/3Spbya2dH1j4JYqfEd9TIq/fc75348694c680cfd08d1c70c85dbed1/the-statue-of-Liberty_6645.png"
-  title: "Illustration of the Statue of Liberty"
+  title: "自由の女神のイラスト"
 audio: null
 selfAssessment:
   quizzes:
@@ -56,7 +56,6 @@ selfAssessment:
           explanation: "As in the article, recording the exception as an observation in the driver and judging it as a law violation in check resolves crashed, and adding work: { ratio } to oracleProperty resolves extra-work."
 published: true
 ---
-
 AI coding agents can now generate large amounts of code and tests in a short time, and the bottleneck in software development is shifting from "writing the implementation" to "verifying that the code does what was intended." Keeping up with an ever-growing stream of changes through human review alone is not realistic. We need a way to turn the specifications that developers decide on into something that tools and agents can verify automatically.
 
 Traditional testing techniques have their own limits. Example-based tests, which list concrete input/output pairs, can only verify the cases someone already thought of. Property-based tests generate inputs automatically and check properties that must hold, which improves coverage. But for code whose state changes over a sequence of operations, two problems remain: how to compute the correct expected value, and whether the test's own checks are too lenient and let bugs slip through.
