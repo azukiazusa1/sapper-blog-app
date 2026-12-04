@@ -1,0 +1,212 @@
+<figure class="tanstack-oracles-flow">
+  <style>
+    .tanstack-oracles-flow {
+      --tof-fg: #292524;
+      --tof-muted: #78716c;
+      --tof-node: #fafaf9;
+      --tof-border: #d6d3d1;
+      --tof-accent: var(--color-accent, oklch(52% 0.086 182));
+      --tof-accent-bg: oklch(96% 0.03 182);
+      --tof-warn-bg: oklch(96% 0.03 70);
+      --tof-warn-border: oklch(68% 0.12 70);
+      margin: 2rem 0;
+      color: var(--tof-fg);
+      container-type: inline-size;
+    }
+    html.dark .tanstack-oracles-flow {
+      --tof-fg: #e7e5e4;
+      --tof-muted: #a8a29e;
+      --tof-node: #292524;
+      --tof-border: #57534e;
+      --tof-accent: var(--color-accent-light, oklch(78% 0.133 182));
+      --tof-accent-bg: oklch(30% 0.04 182);
+      --tof-warn-bg: oklch(30% 0.04 70);
+      --tof-warn-border: oklch(72% 0.12 70);
+    }
+    @container (max-width: 420px) {
+      .tanstack-oracles-flow .sub {
+        display: none;
+      }
+      .tanstack-oracles-flow .title {
+        dominant-baseline: central;
+      }
+    }
+    .tanstack-oracles-flow svg {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .tanstack-oracles-flow .box {
+      fill: var(--tof-node);
+      stroke: var(--tof-border);
+      stroke-width: 1.5;
+    }
+    .tanstack-oracles-flow .box.accent {
+      fill: var(--tof-accent-bg);
+      stroke: var(--tof-accent);
+    }
+    .tanstack-oracles-flow .box.meta {
+      fill: var(--tof-warn-bg);
+      stroke: var(--tof-warn-border);
+      stroke-dasharray: 5 3;
+    }
+    .tanstack-oracles-flow .title {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--tof-fg);
+    }
+    .tanstack-oracles-flow .sub {
+      font-size: 11px;
+      fill: var(--tof-muted);
+    }
+    .tanstack-oracles-flow .edge {
+      fill: none;
+      stroke: var(--tof-muted);
+      stroke-width: 1.8;
+    }
+    .tanstack-oracles-flow .edge.meta {
+      stroke: var(--tof-warn-border);
+      stroke-dasharray: 5 3;
+    }
+    .tanstack-oracles-flow .edge-label {
+      font-size: 11px;
+      fill: var(--tof-muted);
+    }
+    .tanstack-oracles-flow figcaption {
+      margin-top: 0.6rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--tof-muted);
+    }
+  </style>
+  <svg
+    viewBox="0 0 640 356"
+    role="img"
+    aria-labelledby="tanstack-oracles-flow-title"
+  >
+    <title id="tanstack-oracles-flow-title">
+      TanStack Oracles の検証フロー: law と histories を起点に、独立 model と本番コードを実行する driver の結果を check で照合し、calibration と oracle-gaps がオラクル自体の抜け漏れを検証する
+    </title>
+    <defs>
+      <marker
+        id="tanstack-oracles-flow-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tof-muted)" />
+      </marker>
+      <marker
+        id="tanstack-oracles-flow-arrow-meta"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tof-warn-border)" />
+      </marker>
+    </defs>
+
+    <!-- law -->
+    <rect x="16" y="16" width="164" height="60" rx="10" class="box accent" />
+    <text x="98" y="40" text-anchor="middle" class="title">law</text>
+    <text x="98" y="59" text-anchor="middle" class="sub">約束・根拠・限界</text>
+
+    <!-- histories -->
+    <rect x="218" y="16" width="204" height="60" rx="10" class="box" />
+    <text x="320" y="40" text-anchor="middle" class="title">histories</text>
+    <text x="320" y="59" text-anchor="middle" class="sub">自動生成・構築・固定履歴</text>
+
+    <!-- model -->
+    <rect x="45" y="144" width="240" height="64" rx="10" class="box accent" />
+    <text x="165" y="169" text-anchor="middle" class="title">model</text>
+    <text x="165" y="190" text-anchor="middle" class="sub">独立した単純計算で期待値を算出</text>
+
+    <!-- driver -->
+    <rect x="355" y="144" width="240" height="64" rx="10" class="box" />
+    <text x="475" y="169" text-anchor="middle" class="title">driver + 本番コード</text>
+    <text x="475" y="190" text-anchor="middle" class="sub">observe() で公開結果を記録</text>
+
+    <!-- calibration -->
+    <rect x="16" y="276" width="164" height="64" rx="10" class="box meta" />
+    <text x="98" y="301" text-anchor="middle" class="title">calibration</text>
+    <text x="98" y="322" text-anchor="middle" class="sub">誤答を混ぜて拒否を確認</text>
+
+    <!-- check -->
+    <rect x="210" y="276" width="220" height="64" rx="10" class="box accent" />
+    <text x="320" y="301" text-anchor="middle" class="title">check</text>
+    <text x="320" y="322" text-anchor="middle" class="sub">期待値と観測値を照合</text>
+
+    <!-- oracle-gaps -->
+    <rect x="460" y="276" width="164" height="64" rx="10" class="box meta" />
+    <text x="542" y="301" text-anchor="middle" class="title">oracle-gaps</text>
+    <text x="542" y="322" text-anchor="middle" class="sub">コード変異で抜け漏れ検出</text>
+
+    <!-- Edge: law -> histories -->
+    <line
+      x1="180"
+      y1="46"
+      x2="214"
+      y2="46"
+      class="edge"
+      marker-end="url(#tanstack-oracles-flow-arrow)"
+    />
+
+    <!-- Edges: histories -> model & driver -->
+    <path
+      d="M 320 76 L 320 112 L 165 112 L 165 140"
+      class="edge"
+      marker-end="url(#tanstack-oracles-flow-arrow)"
+    />
+    <path
+      d="M 320 112 L 475 112 L 475 140"
+      class="edge"
+      marker-end="url(#tanstack-oracles-flow-arrow)"
+    />
+    <text x="330" y="99" text-anchor="start" class="edge-label">同じ操作履歴</text>
+
+    <!-- Edges: model & driver -> check -->
+    <path
+      d="M 165 208 L 165 242 L 285 242 L 285 272"
+      class="edge"
+      marker-end="url(#tanstack-oracles-flow-arrow)"
+    />
+    <path
+      d="M 475 208 L 475 242 L 355 242 L 355 272"
+      class="edge"
+      marker-end="url(#tanstack-oracles-flow-arrow)"
+    />
+    <text x="175" y="232" text-anchor="start" class="edge-label">期待値</text>
+    <text x="465" y="232" text-anchor="end" class="edge-label">観測トレース</text>
+
+    <!-- Meta edges: calibration -> check, oracle-gaps -> driver -->
+    <line
+      x1="180"
+      y1="308"
+      x2="206"
+      y2="308"
+      class="edge meta"
+      marker-end="url(#tanstack-oracles-flow-arrow-meta)"
+    />
+    <line
+      x1="542"
+      y1="276"
+      x2="542"
+      y2="212"
+      class="edge meta"
+      marker-end="url(#tanstack-oracles-flow-arrow-meta)"
+    />
+  </svg>
+  <figcaption>
+    TanStack Oracles の構成: 同じ操作履歴を独立モデルと本番実装へ適用して照合し、calibration と oracle-gaps でオラクル自体の検証力を確かめる
+  </figcaption>
+</figure>
