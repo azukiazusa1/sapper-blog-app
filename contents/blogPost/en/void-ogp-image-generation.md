@@ -26,10 +26,8 @@ selfAssessment:
         - text: "When you want to write the template in Hono JSX (`void/jsx`) instead of `void/html`"
           correct: false
           explanation: "Hono JSX works with both `OgImageResponse` and `renderOgImage()`."
-
 published: true
 ---
-
 There are two main approaches to dynamically generating the OGP (Open Graph Protocol) images that appear when an article or page is shared on social media. The first is to render HTML in a headless browser such as Puppeteer or Playwright and take a screenshot. You get the browser's standard HTML, CSS, and fonts as-is, but managing Chromium binaries, startup costs, and operating it in a serverless environment tend to be a burden. The second is to use a custom layout engine like Vercel's [Satori](https://github.com/vercel/satori), which converts a subset of HTML and CSS to SVG and then to PNG. It runs fast without a browser, but on edge environments such as Cloudflare Workers, the Worker size bloat from Wasm (WebAssembly) and SVG rasterizers, font handling, and the HTML / CSS restrictions become design challenges.
 
 [Void](https://void.cloud), a Vite-based full-stack toolkit, added `void/image`, a module for dynamic image generation, in `void@1.13.0`, released in December 2026. Rather than bundling a custom engine like Satori into the Worker, `void/image` defaults to handing browser rendering off to local Chromium during development and to Cloudflare Browser Run, Cloudflare's managed execution platform, in production. The design offloads the operational burden of headless browsers to the platform while keeping the Worker lightweight.

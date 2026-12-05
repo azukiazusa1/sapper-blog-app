@@ -26,10 +26,8 @@ selfAssessment:
         - text: "`void/html` ではなく Hono JSX（`void/jsx`）でテンプレートを書きたい場合"
           correct: false
           explanation: "Hono JSX は `OgImageResponse` と `renderOgImage()` のどちらでも利用できます。"
-
 published: true
 ---
-
 SNS で記事やページを共有するときに表示される OGP（Open Graph Protocol）画像を動的に生成する方法には、大きく 2 つのアプローチがあります。1 つは Puppeteer や Playwright などのヘッドレスブラウザで HTML を描画してスクリーンショットを撮る方法です。ブラウザ標準の HTML / CSS やフォントをそのまま使える反面、Chromium バイナリの管理や起動コスト、サーバーレス環境での運用負荷が重くなりがちです。もう 1 つは Vercel の [Satori](https://github.com/vercel/satori) のように独自のレイアウトエンジンで HTML / CSS サブセットを SVG に変換して PNG 化する方法です。ブラウザ不要かつ高速に動く一方、Cloudflare Workers のようなエッジ環境では Wasm（WebAssembly）や SVG ラスタライザによる Worker サイズの肥大化、フォント、HTML / CSS の制約が設計上の課題になります。
 
 Vite ベースのフルスタックツールキットである [Void](https://void.cloud) は、2026 年 12 月公開の `void@1.13.0` で動的画像生成モジュール `void/image` を追加しました。`void/image` は、Satori のような独自エンジンを Worker に同梱するのではなく、開発時はローカルの Chromium、本番時は Cloudflare のマネージド実行基盤である Cloudflare Browser Run にブラウザ描画を委ねるアプローチをデフォルトにしています。ヘッドレスブラウザの運用負荷をプラットフォーム側へ逃がしつつ、Worker を軽く保つ設計となっています。
