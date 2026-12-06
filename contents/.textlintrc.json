@@ -18,6 +18,7 @@
         "allowPeriodMarks": [":"]
       },
       "max-comma": false,
+      "max-ten": false,
       "ja-no-weak-phrase": {
         "severity": "warning"
       },

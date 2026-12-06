@@ -13,12 +13,12 @@
   import SearchDialog from "../SearchDialog/SearchDialog.svelte";
   import SearchBar from "../SearchDialog/SearchBar.svelte";
   import {
-    localizeHref,
     deLocalizeHref,
     getLocale,
     locales,
     localStorageKey,
   } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
 
   let routes = ["/blog", "/about", "/talks", "/recap"];
   let html: HTMLElement;

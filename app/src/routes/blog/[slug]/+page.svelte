@@ -1,6 +1,7 @@
 <script lang="ts">
   import Card from "../../../components/Card/Card.svelte";
   import Ogp from "../../../components/Ogp.svelte";
+  import JsonLd from "../../../components/JsonLd.svelte";
   import PostList from "../../../components/PostList.svelte";
   import TwitterShareButton from "../../../components/TwitterShareButton.svelte";
   import HatenaShareButton from "../../../components/HatenaShareButton.svelte";
@@ -12,7 +13,8 @@
   import Contributors from "../../../components/Contributors/Contributors.svelte";
   import Prev from "../../../components/Icons/Prev.svelte";
   import SelfAssessment from "../../../components/SelfAssessment/SelfAssessment.svelte";
-  import { getLocale, localizeHref } from "$paraglide/runtime";
+  import { getLocale } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
   import { m } from "$paraglide/messages";
 
   interface Props {
@@ -34,23 +36,83 @@
   let originalJapaneseUrl = $derived(
     localizeHref(`/blog/${post.slug}`, { locale: "ja" }),
   );
+  let japaneseUrl = $derived(`${variables.baseURL}${originalJapaneseUrl}`);
+  let englishUrl = $derived(
+    `${variables.baseURL}${localizeHref(`/blog/${post.slug}`, { locale: "en" })}`,
+  );
+  let hasEnglish = $derived(Boolean(post.englishTitle));
+  // 英訳がない記事の /en/ ページは日本語本文のフォールバックなので、日本語版を正規 URL とする
+  let isEnglishContent = $derived(isEnglish && hasEnglish);
+  let contentLocale: "ja" | "en" = $derived(isEnglishContent ? "en" : "ja");
+  let canonicalUrl = $derived(isEnglish && !hasEnglish ? japaneseUrl : url);
+  let ogpImage = $derived(
+    isEnglishContent
+      ? `${variables.ogpBaseURL}/blog/ogp/en/${post.slug}.png`
+      : `${variables.ogpBaseURL}/blog/ogp/${post.slug}.png`,
+  );
+
+  let blogPosting = $derived({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.about,
+    image: [ogpImage],
+    datePublished: post.createdAt,
+    dateModified: post.updatedAt ?? post.createdAt,
+    inLanguage: contentLocale,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    keywords: post.tagsCollection?.items.map((tag) => tag?.name),
+    author: {
+      "@type": "Person",
+      name: "azukiazusa",
+      url: `${variables.baseURL}/about`,
+      sameAs: ["https://x.com/azukiazusa9", "https://github.com/azukiazusa1"],
+    },
+  });
+  let breadcrumbList = $derived({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        name: m.ogSiteName({}, { locale: contentLocale }),
+        item: `${variables.baseURL}${localizeHref("/", { locale: contentLocale })}`,
+      },
+      {
+        name: "Blog",
+        item: `${variables.baseURL}${localizeHref("/blog", { locale: contentLocale })}`,
+      },
+      { name: post.title, item: canonicalUrl },
+    ].map((element, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      ...element,
+    })),
+  });
 </script>
 
 <svelte:head>
   <title>{post.title}</title>
   <meta name="description" content={post.about} />
-  <link rel="canonical" href={url} />
+  <link rel="canonical" href={canonicalUrl} />
+  {#if hasEnglish}
+    <link rel="alternate" hreflang="ja" href={japaneseUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="x-default" href={japaneseUrl} />
+  {/if}
   <meta name="robots" content="max-image-preview:large" />
 </svelte:head>
 
 <Ogp
   title={post.title}
   description={post.about}
-  {url}
-  image={isEnglish
-    ? `${variables.ogpBaseURL}/blog/ogp/en/${post.slug}.png`
-    : `${variables.ogpBaseURL}/blog/ogp/${post.slug}.png`}
+  url={canonicalUrl}
+  locale={isEnglishContent ? "en_US" : "ja_JP"}
+  image={ogpImage}
 />
+
+<JsonLd data={blogPosting} />
+<JsonLd data={breadcrumbList} />
 
 <div class="mx-auto my-6 px-4 max-w-6xl">
   <a
@@ -148,8 +210,7 @@
           <div class="text-sm text-stone-500 dark:text-stone-400">
             <a
               href={localizeHref(`/blog/${post.slug}.md`)}
-              class="inline-flex items-center gap-1 hover:underline"
-              style="color: var(--color-accent)"
+              class="inline-flex items-center gap-1 text-stone-700 hover:underline dark:text-stone-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

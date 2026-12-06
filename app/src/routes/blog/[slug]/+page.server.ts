@@ -12,7 +12,8 @@ const toContentfulLocale = (locale: string): string | undefined =>
 
 export const load: PageServerLoad = async ({ params }) => {
   const { slug } = params;
-  const contentfulLocale = toContentfulLocale(getLocale());
+  const locale = getLocale();
+  const contentfulLocale = toContentfulLocale(locale);
 
   const data = await post.find(slug, contentfulLocale);
   const contributors = await github.getContributorsByFile(slug);
@@ -20,7 +21,7 @@ export const load: PageServerLoad = async ({ params }) => {
     error(404, "Not Found");
   }
   const input = data.blogPostCollection.items[0].article;
-  const { html: contents, toc } = await markdownToHtml(input);
+  const { html: contents, toc } = await markdownToHtml(input, { locale });
   return {
     contents,
     toc,
