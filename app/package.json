@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "mock": "NODE_MOCK=true vite dev",
-    "postbuild": "pagefind --site .svelte-kit/cloudflare && npx svelte-sitemap --domain $PUBLIC_BASE_URL --out-dir ./.svelte-kit/cloudflare",
+    "postbuild": "pagefind --site .svelte-kit/cloudflare && node scripts/generate-sitemap.js .svelte-kit/cloudflare",
     "build": "npm run paraglide:compile && vite build",
     "preview": "vite preview --port 3000",
     "serve": "npx serve ./.svelte-kit/cloudflare",
@@ -100,7 +100,6 @@
     "svelte": "^5.57.1",
     "svelte-check": "^4.7.5",
     "svelte-eslint-parser": "^0.42.0",
-    "svelte-sitemap": "^2.6.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^6.0.0",
     "typescript-eslint": "^7.6.0",

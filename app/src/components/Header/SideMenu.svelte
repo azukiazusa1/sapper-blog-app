@@ -3,12 +3,12 @@
 
   import { isMatchPath } from "#lib/utils.js";
   import {
-    localizeHref,
     deLocalizeHref,
     getLocale,
     locales,
     localStorageKey,
   } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
   import { createEventDispatcher } from "svelte";
   import Title from "./Title.svelte";
   import ToggleDarkMode from "./ToggleDarkMode.svelte";

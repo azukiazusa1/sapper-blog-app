@@ -1,6 +1,6 @@
 <script>
   import Section from "../Section.svelte";
-  import { localizeHref } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
 </script>
 
 <Section>
