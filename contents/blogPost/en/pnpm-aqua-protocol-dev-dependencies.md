@@ -8,7 +8,7 @@ updatedAt: "2026-12-06T11:27+09:00"
 tags: ["pnpm", "aqua"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/r1QOPFOQDiyFWd9EwojuC/ecad1c26fd0c990d9a41fa71eb8233b1/food_aqua-patsa_9785-768x542.png"
-  title: "Illustration of acqua pazza"
+  title: "アクアパッツァのイラスト"
 audio: null
 selfAssessment:
   quizzes:
@@ -54,8 +54,7 @@ selfAssessment:
         - text: "`required`"
           correct: true
           explanation: "If an `aqua:` tool is missing an asset for a platform listed in `required`, dependency resolution fails with an error."
-
-published: false
+published: true
 ---
 Even in Node.js and frontend projects, development scripts and CI jobs often rely on CLI tools that are not npm packages, such as `gh`, `jq`, and ripgrep. These tools tend to be managed twice: locally through a separate tool like Homebrew or mise, and in CI through a dedicated GitHub Action or shell script.
 

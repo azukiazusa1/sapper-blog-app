@@ -54,8 +54,7 @@ selfAssessment:
         - text: "`required`"
           correct: true
           explanation: "`required` に列挙したプラットフォーム向けのアセットが `aqua:` ツールに欠けている場合、依存解決の時点でエラーになります。"
-
-published: false
+published: true
 ---
 Node.js やフロントエンドのプロジェクトでも、開発スクリプトや CI の中で `gh` や `jq`、ripgrep のような npm パッケージではない CLI ツールを使う場面はよくあります。しかし、これらのツールはローカルでは Homebrew や mise などの別ツールで入れ、CI では専用の GitHub Action やシェルスクリプトで別途インストールするといった二重管理になりがちです。
 
