@@ -1,6 +1,6 @@
 <script lang="ts">
   import clsx from "clsx";
-  import { localizeHref } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
   interface Props {
     variant?: "primary" | "secondary" | "transparent";
     href: string;

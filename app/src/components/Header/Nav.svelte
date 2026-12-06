@@ -1,6 +1,6 @@
 <script lang="ts">
   import { isMatchPath } from "#lib/utils.js";
-  import { localizeHref } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
 
   interface Props {
     segment: string;
