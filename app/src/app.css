@@ -475,6 +475,17 @@ h6 .icon-link::before {
   @apply dark:bg-stone-800 font-normal;
 }
 
+/*
+ * @tailwindcss/typography はインライン code の前後に ` を付ける
+ * （code::before / code::after の content）。
+ * 記事本文とショートではコード文字列だけを表示する。
+ * pre 内のコードブロックは対象外。
+ */
+:is(#contents, .short-thread-content) :where(code):not(pre > *)::before,
+:is(#contents, .short-thread-content) :where(code):not(pre > *)::after {
+  content: none;
+}
+
 /* コードブロックのコンテナ */
 figure[data-rehype-pretty-code-figure] {
   position: relative;
