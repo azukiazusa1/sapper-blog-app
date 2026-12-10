@@ -163,7 +163,6 @@ html:has(dialog[open]) {
 
 /* palt・カーニング・auto-phrase は @layer base の見出し指定で適用済み */
 :is(#contents, .short-thread-content) :is(h1, h2, h3, h4, h5, h6) {
-  @apply text-stone-800 dark:text-stone-100;
   text-wrap: balance;
 }
 
