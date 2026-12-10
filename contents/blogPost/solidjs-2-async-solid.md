@@ -8,7 +8,7 @@ updatedAt: "2026-12-10T20:16+09:00"
 tags: ["SolidJS"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/6JDxbdL5RIb2BQzUapa3DM/be78b85d2cec1200e85fbfc380d29aef/oroshi-soba_24164-768x630.png"
-  title: "おろしそばのイラスト"
+  title: "おろし蕎麦のイラスト"
 audio: null
 selfAssessment:
   quizzes:
@@ -40,10 +40,8 @@ selfAssessment:
         - text: "アクションの完了時に一時的な仮の変更が自動的に破棄され、画面は確定データの状態へ戻る"
           correct: true
           explanation: "記事の実機検証でも確認したとおり、失敗すると仮の変更が自動で取り除かれて追加行が消え、ロールバック用のコードを書かずに元の状態へ戻ります。"
-
 published: true
 ---
-
 フロントエンドで API からデータを取得・更新するコードは、思った以上に複雑になりがちです。ローディング中を表すフラグ、未取得時の `undefined` チェック、競合状態（race condition）の対策、楽観的更新が失敗したときの巻き戻しなど、非同期処理を扱うコードはコンポーネント中に散らばりやすく、UI の状態遷移が複雑になりがちなためです。
 
 2026 年 11 月 16 日に安定版が公開された [Solid 2.0](https://www.solidjs.com/blog/solid-2-0-the-long-hold) では、非同期処理をリアクティブグラフへ組み込む「Async Solid」が導入されました。Promise を返す処理を通常のリアクティブな値と同じように扱い、ローディング表示・更新中の画面保持・楽観的更新をフレームワーク側で一貫して制御する仕組みです。

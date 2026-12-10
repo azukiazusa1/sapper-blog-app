@@ -8,7 +8,7 @@ updatedAt: "2026-12-10T20:16+09:00"
 tags: ["SolidJS"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/6JDxbdL5RIb2BQzUapa3DM/be78b85d2cec1200e85fbfc380d29aef/oroshi-soba_24164-768x630.png"
-  title: "おろしそばのイラスト"
+  title: "おろし蕎麦のイラスト"
 audio: null
 selfAssessment:
   quizzes:
@@ -40,10 +40,8 @@ selfAssessment:
         - text: "When the action completes, the temporary optimistic change is discarded automatically and the screen returns to the confirmed data"
           correct: true
           explanation: "As the hands-on demo in the article shows, a failure automatically removes the optimistic change and the added row disappears, returning to the original state without any rollback code."
-
 published: true
 ---
-
 Code that fetches and updates data from an API on the frontend tends to get more complicated than you expect. Loading flags, `undefined` checks for data that hasn't arrived yet, guards against race conditions, rolling back optimistic updates that failed: code that deals with async work easily ends up scattered across components, and the UI's state transitions become hard to follow.
 
 [Solid 2.0](https://www.solidjs.com/blog/solid-2-0-the-long-hold), whose stable release shipped on November 16, 2026, introduces "Async Solid", which builds async work into the reactive graph. It treats anything that returns a Promise just like an ordinary reactive value, and lets the framework consistently manage loading states, keeping the screen in place during updates, and optimistic updates.
