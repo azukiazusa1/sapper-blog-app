@@ -148,12 +148,12 @@ html:has(dialog[open]) {
  * stone-700 / dark:stone-200 にする。
  */
 :is(#contents, .short-thread-content) {
-  @apply text-stone-700 dark:text-stone-200;
+  @apply text-stone-800 dark:text-stone-200;
 }
 
 /* 強調は本文より強い色（見出しと同じ stone-800 / dark:stone-100）にする */
 :is(#contents, .short-thread-content) strong {
-  @apply text-stone-800 dark:text-stone-100;
+  @apply text-stone-900 dark:text-stone-100;
 }
 
 /* リンク内の強調はリンク色をそのまま継承する */
