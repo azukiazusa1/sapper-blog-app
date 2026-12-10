@@ -286,7 +286,7 @@ E2E テストを積極に取り入れていくという考えは、AI 以前の�
 
 <div class="hero">
   <div class="eyebrow">PART 2</div>
-  <div class="huge">AI が自分で<span class="accent">確かめられる</span>環境をつくる</div>
+  <div class="huge">フロントエンドの開発環境話題</div>
 </div>
 
 <!--
@@ -295,9 +295,21 @@ E2E テストを積極に取り入れていくという考えは、AI 以前の�
 
 ---
 
+<div class="hero">
+  <div class="huge">AI が書く速さに比べて<br><span class="accent">起動と CI の待ち時間</span>がボトルネックに</div>
+</div>
+
+<!--
+いま開発環境に求められていることを一言でいうと、これです。
+AI がコードを書く速さに比べて、開発サーバーの起動や CI の待ち時間のほうが遅くなっています。
+AI は書いて、動かして、確かめるというループを何度も回すので、そのたびに待ち時間がかかると全体のスピードは環境で決まってしまいます。
+-->
+
+---
+
 ## 前提: フロントエンドはマイクロサービスの一部として起動していた
 
-- Scala バックエンドが返すテンプレート上に構築
+- Scala バックエンドが返すテンプレート上に React を構築
 - API を叩くには各サービスの起動が必要
 - フロントエンド単独では起動できず、検証ループが遅い
 
@@ -318,7 +330,7 @@ E2E テストを積極に取り入れていくという考えは、AI 以前の�
 <!--
 そこで最初に取り組んだのが、開発環境だけでもフロントエンドをバックエンドから切り離して起動できるようにする施策です。
 まず開発環境用の HTML テンプレートを用意し、できる限りバックエンドが返すデータを再現しつつ、Vite でフロントエンド単独で起動できるようにしました。
-さらに API や認証のモックを用意して、AI が自律的に検証できる環境を整えました。これで、マイクロサービスを毎回すべて起動しなくても、フロントエンド単独で検証ループを回せるようになりました。
+さらに API や認証のモックを用意して、AI が自律的に検証できる環境を整えました。
 -->
 
 ---
@@ -407,7 +419,7 @@ AI に実装を任せる時代だからこそ、自分が専門性を持つ分�
 </div>
 
 <!--
-人と AI がそれぞれ何を担うのか、そしてエンジニアと非エンジニアの境界をどう引き直すのかをお話しします。
+最後のパートとして、チーム全体が AI と作れる土台をつくる話をします。
 -->
 
 ---
@@ -430,11 +442,12 @@ PR ごとにプレビュー環境も自動で作れるようになりました�
 
 - プロトタイプなのでコードの品質はある程度妥協してもよい
 - デザインシステムの基盤があったので、そこまで外れた UI にはならない
-- 手元で環境を起動できなくても良い
+- `/prototype` スキルで画面を作り、そのまま共有できる
 
 <!--
 最近やった仕事の中でも、モック環境とデザインシステム、スキルを整え、デザイナーや PM などの非エンジニアが AI を使って動くプロトタイプを直接作れるようにしたのが良かったと思っています。
 プロトタイプを作るだけならコードの品質はある程度妥協してもよいですし、本番のコード上のコンポーネントを使用して画面を構築できるので、そこまで外れた UI にはなりません。
+`/prototype` スキルを呼ぶだけで画面を作れて、先ほどのプレビュー環境でそのまま共有できます。
 -->
 
 ---
@@ -515,7 +528,7 @@ AI が作る UI は、もっともらしいけれどどこかで見たような�
 
 ## 知らない言葉では AI に頼めない
 
-<div class="columns" style="align-items: start; margin-top: 20px;">
+<div class="columns" style="grid-template-columns: 1fr auto; gap: 56px; align-items: start; margin-top: 12px;">
 
 <div>
 
@@ -526,11 +539,12 @@ AI が作る UI は、もっともらしいけれどどこかで見たような�
 - Empty state
 - Async React
 
+<div class="small muted source" style="margin-top: 48px;"><a href="https://x.com/poteto/status/2128224903812006072">lauren (@poteto) のポスト<br />(2026-12-03)</a></div>
+
 </div>
 
 <div>
-  <img src="images/poteto-learn-new-words.png" alt="poteto さんのポスト「learn new words. you can only ask for what you can imagine」と、coyote time や optimistic UI などの言葉の一覧" style="width: auto; max-width: 100%; max-height: 430px; border: 1px solid var(--stone-700);" />
-  <div class="small muted source"><a href="https://x.com/poteto/status/2128224903812006072">lauren (@poteto) のポスト (2026-12-03)</a></div>
+  <img src="images/poteto-learn-new-words.png" alt="poteto さんのポスト「learn new words. you can only ask for what you can imagine」と、coyote time や optimistic UI などの言葉の一覧" style="display: block; width: auto; max-width: 100%; max-height: 500px; border: 1px solid var(--stone-700);" />
 </div>
 
 </div>
