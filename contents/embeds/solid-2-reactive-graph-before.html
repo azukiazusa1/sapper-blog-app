@@ -1,0 +1,121 @@
+<figure class="solid-2-reactive-graph-before">
+  <style>
+    .solid-2-reactive-graph-before {
+      --rg-fg: #171717;
+      --rg-muted: #525252;
+      --rg-card-bg: #fafafa;
+      --rg-card-border: #e5e5e5;
+      --rg-node-bg: #f5f5f5;
+      --rg-node-border: #d4d4d4;
+      --rg-edge: #737373;
+      margin: 1.5rem 0;
+      color: var(--rg-fg);
+      container-type: inline-size;
+    }
+    html.dark .solid-2-reactive-graph-before {
+      --rg-fg: #f5f5f5;
+      --rg-muted: #a3a3a3;
+      --rg-card-bg: #171717;
+      --rg-card-border: #262626;
+      --rg-node-bg: #262626;
+      --rg-node-border: #404040;
+      --rg-edge: #737373;
+    }
+    .solid-2-reactive-graph-before svg {
+      display: block;
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .solid-2-reactive-graph-before .card {
+      fill: var(--rg-card-bg);
+      stroke: var(--rg-card-border);
+      stroke-width: 1;
+    }
+    .solid-2-reactive-graph-before .node rect {
+      fill: var(--rg-node-bg);
+      stroke: var(--rg-node-border);
+      stroke-width: 1;
+    }
+    .solid-2-reactive-graph-before .text {
+      font-size: 11.5px;
+      font-weight: 500;
+      fill: var(--rg-fg);
+    }
+    .solid-2-reactive-graph-before .edge {
+      fill: none;
+      stroke: var(--rg-edge);
+      stroke-width: 1.2;
+    }
+    .solid-2-reactive-graph-before figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--rg-muted);
+    }
+  </style>
+  <svg
+    viewBox="0 0 680 144"
+    role="img"
+    aria-labelledby="solid-2-reactive-graph-before-title"
+  >
+    <title id="solid-2-reactive-graph-before-title">
+      これまでの同期専用リアクティブグラフと外部の非同期処理。Signal からグラフの外で非同期処理を行い、loading フラグ・error 状態・data | undefined を手動で JSX へ戻す構造
+    </title>
+    <defs>
+      <marker
+        id="solid-2-reactive-graph-before-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+      </marker>
+    </defs>
+
+    <rect class="card" x="4" y="4" width="672" height="136" rx="8" />
+
+    <g class="node">
+      <rect x="24" y="56" width="82" height="32" rx="2" />
+      <text class="text" x="65" y="76" text-anchor="middle">Signal: id</text>
+    </g>
+    <line class="edge" x1="106" y1="72" x2="132" y2="72" marker-end="url(#solid-2-reactive-graph-before-arrow)" />
+
+    <g class="node">
+      <rect x="136" y="56" width="166" height="32" rx="2" />
+      <text class="text" x="219" y="76" text-anchor="middle">非同期処理（グラフの外）</text>
+    </g>
+
+    <path class="edge" d="M302 72 H324 V32 H344" marker-end="url(#solid-2-reactive-graph-before-arrow)" />
+    <line class="edge" x1="302" y1="72" x2="344" y2="72" marker-end="url(#solid-2-reactive-graph-before-arrow)" />
+    <path class="edge" d="M302 72 H324 V112 H344" marker-end="url(#solid-2-reactive-graph-before-arrow)" />
+
+    <g class="node">
+      <rect x="348" y="16" width="118" height="32" rx="2" />
+      <text class="text" x="407" y="36" text-anchor="middle">loading フラグ</text>
+    </g>
+    <g class="node">
+      <rect x="348" y="56" width="118" height="32" rx="2" />
+      <text class="text" x="407" y="76" text-anchor="middle">error 状態</text>
+    </g>
+    <g class="node">
+      <rect x="348" y="96" width="118" height="32" rx="2" />
+      <text class="text" x="407" y="116" text-anchor="middle">data | undefined</text>
+    </g>
+
+    <path class="edge" d="M466 32 H482 V72 H498" marker-end="url(#solid-2-reactive-graph-before-arrow)" />
+    <line class="edge" x1="466" y1="72" x2="498" y2="72" marker-end="url(#solid-2-reactive-graph-before-arrow)" />
+    <path class="edge" d="M466 112 H482 V72 H498" />
+
+    <g class="node">
+      <rect x="502" y="56" width="154" height="32" rx="2" />
+      <text class="text" x="579" y="76" text-anchor="middle">JSX（分岐と ?. チェック）</text>
+    </g>
+  </svg>
+  <figcaption>これまで（同期専用のリアクティブグラフ＋外部の非同期）</figcaption>
+</figure>

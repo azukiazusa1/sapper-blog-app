@@ -1,0 +1,288 @@
+<figure class="solid-2-async-hold">
+  <style>
+    .solid-2-async-hold {
+      --s2-fg: #292524;
+      --s2-muted: #78716c;
+      --s2-surface: #fafaf9;
+      --s2-border: #d6d3d1;
+      --s2-accent: var(--color-accent, oklch(52% 0.086 182));
+      --s2-accent-bg: oklch(95% 0.03 182);
+      --s2-hold-bg: #fef3c7;
+      --s2-hold-border: #d97706;
+      --s2-hold-fg: #92400e;
+      margin: 2rem 0;
+      color: var(--s2-fg);
+      container-type: inline-size;
+    }
+    html.dark .solid-2-async-hold {
+      --s2-fg: #e7e5e4;
+      --s2-muted: #a8a29e;
+      --s2-surface: #292524;
+      --s2-border: #57534e;
+      --s2-accent: var(--color-accent-light, oklch(78% 0.133 182));
+      --s2-accent-bg: oklch(30% 0.04 182);
+      --s2-hold-bg: #451a03;
+      --s2-hold-border: #f59e0b;
+      --s2-hold-fg: #fde68a;
+    }
+    @container (max-width: 420px) {
+      .solid-2-async-hold .sub {
+        display: none;
+      }
+    }
+    .solid-2-async-hold-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .solid-2-async-hold-steps label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--s2-border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .solid-2-async-hold-steps label:has(:checked) {
+      border-color: var(--s2-accent);
+      color: var(--s2-accent);
+      font-weight: 700;
+    }
+    .solid-2-async-hold-steps label:has(:focus-visible) {
+      outline: 2px solid var(--s2-accent);
+      outline-offset: 2px;
+    }
+    .solid-2-async-hold-steps input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .solid-2-async-hold svg {
+      display: block;
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .solid-2-async-hold .lane-label {
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--s2-muted);
+    }
+    .solid-2-async-hold .lane-line {
+      stroke: var(--s2-border);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .solid-2-async-hold .screen rect {
+      fill: var(--s2-surface);
+      stroke: var(--s2-border);
+      stroke-width: 1.5;
+    }
+    .solid-2-async-hold .screen.ready rect {
+      fill: var(--s2-accent-bg);
+      stroke: var(--s2-accent);
+    }
+    .solid-2-async-hold .screen.hold rect {
+      fill: var(--s2-hold-bg);
+      stroke: var(--s2-hold-border);
+      stroke-dasharray: 6 3;
+    }
+    .solid-2-async-hold .net rect {
+      fill: var(--s2-surface);
+      stroke: var(--s2-accent);
+      stroke-width: 1.5;
+    }
+    .solid-2-async-hold .net.hold rect {
+      fill: var(--s2-hold-bg);
+      stroke: var(--s2-hold-border);
+    }
+    .solid-2-async-hold .label {
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--s2-fg);
+    }
+    .solid-2-async-hold .label.mono {
+      font-family: var(--font-mono, ui-monospace, monospace);
+    }
+    .solid-2-async-hold .screen.hold .label,
+    .solid-2-async-hold .screen.hold .sub,
+    .solid-2-async-hold .net.hold .net-text {
+      fill: var(--s2-hold-fg);
+    }
+    .solid-2-async-hold .sub {
+      font-size: 11px;
+      fill: var(--s2-muted);
+    }
+    .solid-2-async-hold .net-text {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 11.5px;
+      fill: var(--s2-fg);
+    }
+    .solid-2-async-hold .event-line {
+      stroke: var(--s2-hold-border);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .solid-2-async-hold .event-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: var(--s2-hold-fg);
+    }
+    .solid-2-async-hold .axis {
+      stroke: var(--s2-border);
+      stroke-width: 1.5;
+    }
+    .solid-2-async-hold .axis-label {
+      font-size: 12px;
+      fill: var(--s2-muted);
+    }
+    .solid-2-async-hold-desc {
+      display: none;
+      min-height: 3em;
+      margin: 0.75rem auto 0;
+      max-width: 600px;
+      font-size: 0.9rem;
+    }
+    .solid-2-async-hold:has([value="1"]:checked) .solid-2-async-hold-desc.d1,
+    .solid-2-async-hold:has([value="2"]:checked) .solid-2-async-hold-desc.d2,
+    .solid-2-async-hold:has([value="3"]:checked) .solid-2-async-hold-desc.d3,
+    .solid-2-async-hold:has([value="4"]:checked) .solid-2-async-hold-desc.d4 {
+      display: block;
+    }
+    .solid-2-async-hold .phase {
+      opacity: 0.25;
+    }
+    .solid-2-async-hold:has([value="1"]:checked) .p1,
+    .solid-2-async-hold:has([value="2"]:checked) .p2,
+    .solid-2-async-hold:has([value="3"]:checked) .p3,
+    .solid-2-async-hold:has([value="4"]:checked) .p4 {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .solid-2-async-hold .phase {
+        transition: opacity 0.2s;
+      }
+    }
+    .solid-2-async-hold figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--s2-muted);
+    }
+  </style>
+  <div class="solid-2-async-hold-steps">
+    <label>
+      <input type="radio" name="solid-2-async-hold-step" value="1" checked />
+      1. 初回読込
+    </label>
+    <label>
+      <input type="radio" name="solid-2-async-hold-step" value="2" />
+      2. 表示確定
+    </label>
+    <label>
+      <input type="radio" name="solid-2-async-hold-step" value="3" />
+      3. Hold 更新中
+    </label>
+    <label>
+      <input type="radio" name="solid-2-async-hold-step" value="4" />
+      4. 一括反映
+    </label>
+  </div>
+  <svg
+    viewBox="0 0 600 185"
+    role="img"
+    aria-labelledby="solid-2-async-hold-title"
+  >
+    <title id="solid-2-async-hold-title">
+      画面の表示とデータ取得の 2 段タイムライン。初回は Loading を表示し、商品 B への切替中は前の商品 A の画面を保持（Hold）したまま裏で商品 B を取得して、完了時に一括で切り替える
+    </title>
+    <defs>
+      <marker
+        id="solid-2-async-hold-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+      </marker>
+    </defs>
+
+    <text class="lane-label" x="14" y="58">画面</text>
+    <text class="lane-label" x="14" y="128">通信</text>
+    <line class="lane-line" x1="62" y1="92" x2="588" y2="92" />
+
+    <g class="phase p1">
+      <g class="screen">
+        <rect x="64" y="30" width="122" height="48" rx="8" />
+        <text class="label mono" x="125" y="59" text-anchor="middle">&lt;Loading&gt;</text>
+      </g>
+      <g class="net">
+        <rect x="64" y="108" width="122" height="30" rx="15" />
+        <text class="net-text" x="125" y="127" text-anchor="middle">fetch("商品 A")</text>
+      </g>
+    </g>
+
+    <g class="phase p2">
+      <g class="screen ready">
+        <rect x="198" y="30" width="96" height="48" rx="8" />
+        <text class="label" x="246" y="59" text-anchor="middle">商品 A</text>
+      </g>
+    </g>
+
+    <g class="phase p3">
+      <line class="event-line" x1="310" y1="22" x2="310" y2="148" />
+      <text class="event-label" x="310" y="14" text-anchor="middle">商品 B を選択</text>
+      <g class="screen hold">
+        <rect x="326" y="30" width="140" height="48" rx="8" />
+        <text class="label" x="396" y="52" text-anchor="middle">商品 A</text>
+        <text class="sub" x="396" y="69" text-anchor="middle">保持中（Hold）</text>
+      </g>
+      <g class="net hold">
+        <rect x="326" y="108" width="140" height="30" rx="15" />
+        <text class="net-text" x="396" y="127" text-anchor="middle">fetch("商品 B")</text>
+      </g>
+    </g>
+
+    <g class="phase p4">
+      <g class="screen ready">
+        <rect x="478" y="30" width="108" height="48" rx="8" />
+        <text class="label" x="532" y="59" text-anchor="middle">商品 B</text>
+      </g>
+    </g>
+
+    <line
+      class="axis"
+      x1="64"
+      y1="162"
+      x2="584"
+      y2="162"
+      marker-end="url(#solid-2-async-hold-arrow)"
+    />
+    <text class="axis-label" x="584" y="180" text-anchor="end">時間</text>
+  </svg>
+  <p class="solid-2-async-hold-desc d1">
+    初回はまだ表示できるデータがないため、最も近い <code>&lt;Loading&gt;</code>
+    境界がフォールバックを表示します。
+  </p>
+  <p class="solid-2-async-hold-desc d2">
+    初回の通信が完了すると商品 A が表示されます。以降は再読み込みが起きても
+    <code>&lt;Loading&gt;</code> へは戻りません。
+  </p>
+  <p class="solid-2-async-hold-desc d3">
+    商品 B へ切り替えても、通信が終わるまで画面は前の商品 A を保持（Hold）したまま裏で新しいデータを取得します。
+  </p>
+  <p class="solid-2-async-hold-desc d4">
+    依存する通信がすべて完了した時点で、画面全体が商品 A から商品 B へ一度に切り替わります。
+  </p>
+  <figcaption>
+    Solid 2.0 における初回読み込み（&lt;Loading&gt;）と再更新（Hold）のタイムライン
+  </figcaption>
+</figure>
