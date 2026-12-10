@@ -28,6 +28,14 @@ const remarkContentfulImage: Plugin<[], Root> = () => {
         return;
       }
 
+      // SVG はベクターのまま配信する。fm=webp は Contentful Images API が
+      // SVG をラスタライズし、Mermaid の foreignObject（htmlLabels）のうち
+      // 複数行のラベルを落とす。図形は残るので、iOS Safari でも他のブラウザでも
+      // 枠だけが空になる。
+      if (source.pathname.toLowerCase().endsWith(".svg")) {
+        return;
+      }
+
       node.url = optimizeUrl(source, 1024);
       node.data ??= {};
       node.data["hProperties"] = {
