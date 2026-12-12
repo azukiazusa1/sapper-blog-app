@@ -65,7 +65,7 @@ Compared with the PHP and Rust versions of Laravel, these are the design feature
 - Typed request input and pointer-based validation: the request body is bound to a dedicated Go struct with `r.Validate[T]()` or `r.Bind[T]()`, and the query string with `r.Query[T]()`. Rules take pointers to fields, as in `rule.Field(&f.Title, ...)`, so a wrong field name is a compile error
 - Plain Go struct models and N+1 query prevention: ordinary Go structs are handled through the generic `model.Query[T]()` builder. Column names are checked against the struct fields when a query is built, and a wrong column name panics at that point, so if your tests exercise that code path, you'll notice before any SQL runs. There is no implicit lazy loading of relations; eager loading with `With` is required
 - Forward-only migrations bundled into the binary: the Go functions in `database/migrations/` are compiled into the executable, so you can run migrations without putting the source code on the production server. Because Go can't discover functions in a directory at runtime, migrations are explicitly registered in the `All` slice in `database/migrations/migrations.go`
-- Encryption format compatibility with the PHP version: by sharing the same `APP_KEY` and cipher (`APP_CIPHER`), you can keep the formats of encrypted string and JSON payloads, encrypted and signed cookies, and signed URLs compatible with the PHP version
+- Encryption format compatibility with the PHP version: by sharing the same `APP_KEY` and cipher (`APP_CIPHER`), you can keep the formats of encrypted string and JSON payloads, encrypted and signed cookies, and signed URLs compatible with the PHP version. Even when running alongside an existing PHP app for a gradual migration or moving only high-traffic endpoints to Go, both apps can share cookies and signed URLs as-is
 
 ## Creating and Running a Project
 
@@ -210,7 +210,7 @@ laravel dev
 
 Once it's running, open `http://127.0.0.1:8000` in your browser to see the Laravel Go welcome page.
 
-![The Laravel Go v0.3.0 welcome page](try-laravel-go-welcome.png)
+![The Laravel Go v0.3.0 welcome page](https://images.ctfassets.net/in6v9lxmm5c8/6n3xa8WEKK3FdBG6hjEuZb/6914523628e16704343d405c25e32412/try-laravel-go-1.png)
 
 Under the hood, `air` (`.air.toml`) handles live reloading on the Go side. Editing a `.go` file or `.env` triggers an automatic rebuild and server restart, and the browser reloads to the latest state as well.
 
@@ -637,7 +637,7 @@ Start the server with `laravel dev`, open `http://127.0.0.1:8000/tasks` in your 
 4. Click "Delete" on a task you no longer need, and it is deleted via `DELETE /tasks/{task}` and disappears from the list
 5. Reload the browser, and the remaining tasks persisted in SQLite are still displayed
 
-![The task manager rendered with Inertia.js and React](try-laravel-go-tasks.png)
+![The task manager rendered with Inertia.js and React](https://images.ctfassets.net/in6v9lxmm5c8/w6Vl3zIlJWBEikNXTtFPL/7de4ec0610824ac21a852a926435b9c2/try-laravel-go-2.png)
 
 ### Writing Feature Tests with `go test`
 

@@ -210,7 +210,7 @@ laravel dev
 
 起動後にブラウザで `http://127.0.0.1:8000` へアクセスすると、Laravel Go の Welcome ページが表示されます。
 
-![Laravel Go v0.3.0 の Welcome ページ](try-laravel-go-welcome.png)
+![Laravel Go v0.3.0 の Welcome ページ](https://images.ctfassets.net/in6v9lxmm5c8/6n3xa8WEKK3FdBG6hjEuZb/6914523628e16704343d405c25e32412/try-laravel-go-1.png)
 
 内部では Go 側のライブリロードに `air`（`.air.toml`）が使われており、`.go` ファイルや `.env` を編集すると自動リビルドとサーバー再起動が走り、ブラウザ側も最新状態へ再読み込みされます。
 
@@ -637,7 +637,7 @@ npm run types:check
 4. 不要なタスクの「Delete」を押すと `DELETE /tasks/{task}` で削除され一覧から消える
 5. ブラウザをリロードすると、SQLite に永続化された残りのタスクがそのまま表示される
 
-![Inertia.js と React で描画したタスク管理画面の実行結果](try-laravel-go-tasks.png)
+![Inertia.js と React で描画したタスク管理画面の実行結果](https://images.ctfassets.net/in6v9lxmm5c8/w6Vl3zIlJWBEikNXTtFPL/7de4ec0610824ac21a852a926435b9c2/try-laravel-go-2.png)
 
 ### `go test` で機能テストを書く
 
