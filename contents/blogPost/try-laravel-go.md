@@ -40,10 +40,8 @@ selfAssessment:
         - text: "マイグレーションは実行バイナリに含まれないため、本番サーバーへソースコード一式を配置してから実行する"
           correct: false
           explanation: "マイグレーションは Go の関数として実行バイナリへ組み込まれるため、本番サーバーにソースコードを置かずに実行できます。"
-
 published: true
 ---
-
 2026 年 12 月 2 日、前日に公開された [Laravel Rust](/blog/try-laravel-rust) に続いて、Laravel チームから Go 製の公式フルスタック Web フレームワークである [Laravel Go](https://laravel.com/blog/introducing-laravel-for-go) のパブリックベータが公開されました。PHP 版や Rust 版の構文をそのまま持ち込むのではなく、Go 標準の `net/http` とプレーンな構造体を土台に、Laravel の規約と開発体験を再設計している点が特徴です。
 
 この記事では Laravel Go でタスク管理の CRUD と機能テストを実装し、試してみた要素を紹介します。

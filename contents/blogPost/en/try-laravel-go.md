@@ -40,10 +40,8 @@ selfAssessment:
         - text: "Migrations aren't included in the executable, so you deploy the full source code to the production server before running them"
           correct: false
           explanation: "Migrations are compiled into the executable as Go functions, so you can run them without putting the source code on the production server."
-
 published: true
 ---
-
 On December 2, 2026, one day after [Laravel Rust](/blog/try-laravel-rust) was released, the Laravel team published a public beta of [Laravel Go](https://laravel.com/blog/introducing-laravel-for-go), an official full-stack web framework written in Go. Rather than carrying over the syntax of the PHP or Rust versions as-is, it redesigns Laravel's conventions and developer experience on top of Go's standard `net/http` and plain structs.
 
 In this article, I build a task management CRUD app with feature tests in Laravel Go and walk through the parts I tried.
