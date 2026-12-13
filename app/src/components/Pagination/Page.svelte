@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { localizeHref } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
 
   interface Props {
     href?: string;

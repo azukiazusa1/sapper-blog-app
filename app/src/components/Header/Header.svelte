@@ -14,12 +14,12 @@
   import SearchBar from "../SearchDialog/SearchBar.svelte";
   import { isRecap2026Announced } from "#lib/recapAnnouncement.js";
   import {
-    localizeHref,
     deLocalizeHref,
     getLocale,
     locales,
     localStorageKey,
   } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
 
   let routes = ["/blog", "/about", "/talks", "/recap"];
   // 2026 Recap の公開中は /recap に NEW を付ける（判定はブラウザで行う）

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { localizeHref } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
 </script>
 
 <span class="font-mono text-base font-medium tracking-tight md:text-lg">

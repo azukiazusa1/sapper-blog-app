@@ -6,7 +6,7 @@
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import avatarImage from "../../../assets/images/azukiazusa.jpeg";
-  import { localizeHref } from "$paraglide/runtime";
+  import { localizeHref } from "#lib/localizeHref.js";
   import { m } from "$paraglide/messages";
   let inView = $state(false);
   let el = $state(null);

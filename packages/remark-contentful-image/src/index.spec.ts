@@ -45,6 +45,18 @@ describe("remark-contentful-image", () => {
     );
   });
 
+  test("SVG は webp に変換せず、元の URL のままにする", async () => {
+    const { value } = await processor.process(
+      `![diagram](https://images.ctfassets.net/in6v9lxmm5c8/abc/def/flow.svg)`,
+    );
+
+    expect(value.toString()).toBe(
+      '<p><img src="https://images.ctfassets.net/in6v9lxmm5c8/abc/def/flow.svg" alt="diagram"></p>',
+    );
+    expect(value.toString()).not.toContain("fm=webp");
+    expect(value.toString()).not.toContain("srcset");
+  });
+
   test("Contentful 以外の画像は変更しない", async () => {
     const { value } = await processor.process(
       `![test](https://example.com/123/456/789.jpg)`,
