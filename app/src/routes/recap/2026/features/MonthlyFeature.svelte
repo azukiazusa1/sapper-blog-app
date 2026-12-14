@@ -9,13 +9,6 @@
   const peak = monthly.indexOf(max);
   const monthName = (index: number, style: "short" | "long") =>
     new Date(2026, index, 1).toLocaleDateString(locale, { month: style });
-  const cutoff = new Date(
-    `${recap2026.cutoff}T00:00:00+09:00`,
-  ).toLocaleDateString(locale, {
-    month: "long",
-    day: "numeric",
-    timeZone: "Asia/Tokyo",
-  });
 </script>
 
 <!-- 本数の表は支援技術向け。見た目は下の棒グラフ -->
@@ -37,7 +30,8 @@
   </tbody>
 </table>
 
-<div aria-hidden="true" class="relative mt-auto">
+<!-- グラフの高さは固定し、見出しのすぐ下に置く -->
+<div aria-hidden="true" class="relative mt-6">
   <!-- 赤ペンの注釈。最多の月の棒を指す -->
   <div
     class="absolute -top-2 flex flex-col items-center"
@@ -59,7 +53,7 @@
     </svg>
   </div>
 
-  <div class="flex h-80 items-end gap-1.5 pt-24 sm:gap-2.5">
+  <div class="flex h-96 items-end gap-1.5 pt-24 sm:gap-2.5">
     {#each monthly as count, i (i)}
       <div class="flex h-full flex-1 flex-col items-center justify-end">
         <span
@@ -89,10 +83,3 @@
     {/each}
   </div>
 </div>
-
-<p class="r26-mincho mt-6 text-xl font-bold">
-  {m.recap2026MonthlyPeak({ month: monthName(peak, "long"), count: max })}
-</p>
-<p class="r26-muted mt-2 text-xs">
-  {m.recap2026MonthlyDecember({ date: cutoff })}
-</p>

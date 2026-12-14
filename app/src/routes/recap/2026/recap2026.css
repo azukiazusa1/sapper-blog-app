@@ -278,3 +278,22 @@
     ),
     var(--r26-pores), var(--r26-grain);
 }
+
+/* 遊び紙の下から、見出しの数字が最後に浮かび上がる。 */
+@media (prefers-reduced-motion: no-preference) {
+  .r26-reveal .r26-cover-number-value {
+    animation: r26-print 0.68s 1.1s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+    transform-origin: center bottom;
+  }
+
+  @keyframes r26-print {
+    from {
+      opacity: 0;
+      transform: translateY(0.09em) scale(0.92);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.015);
+    }
+  }
+}

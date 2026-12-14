@@ -1,9 +1,10 @@
+import { m } from "$paraglide/messages";
 import stats from "./stats.json";
 
 /**
  * 2026 Recap のデータ。
  * - stats.json は `node scripts/recap-2026-data.mjs <締め日>` で生成する
- * - 人気記事と登壇は手で書く。null の項目が残っていると OGP 撮影スクリプトが止まる
+ * - 登壇は /talks と同じ文言（talkTimeline のメッセージ）を使う。null の項目が残っていると OGP 撮影スクリプトが止まる
  */
 
 export type FeatureId =
@@ -41,15 +42,16 @@ export interface PopularPost {
   title: { ja: string; en: string };
   about: { ja: string; en: string };
   thumbnail: { url: string; title: string } | null;
-  /** GA の閲覧数。公開前に popular.json へ recap コマンドの結果を書く */
+  /** 公開から 30 日間の GA の閲覧数。`npm run recap:popular -w packages/content-management -- <締め日>` で popular.json に書く */
   views: number | null;
 }
 
 export interface Talk {
   /** YYYY-MM-DD。未確認なら null */
   date: string | null;
-  event: string;
-  title: string;
+  /** 表示時の言語で文言を返す */
+  event: () => string;
+  title: () => string;
   url: string | null;
 }
 
@@ -59,47 +61,70 @@ export const recap2026 = {
     ...tag,
     slug: tagSlugs[tag.name] ?? null,
   })),
-  // TODO(公開前): `npm run recap -w packages/content-management -- 2026` の GA の結果を
-  // popular.json に書き、scripts/recap-2026-data.mjs を実行し直す
+  // TODO(公開前): `npm run recap:popular -w packages/content-management -- <締め日>` で
+  // popular.json を書き、scripts/recap-2026-data.mjs を同じ締め日で実行し直す
   popularPosts: stats.popularPosts as PopularPost[],
-  // TODO(公開前): 日付・URL・7 月のイベント名を確認する
+  // /talks の 2026 年の登壇（components/TalkTimelines.svelte）と 12/14 の登壇
   talks: [
     {
-      date: null,
-      event: "the-night-before-the-presentation 5",
-      title: "習慣とAIと環境 — 技術探求を続ける3つの鍵",
-      url: null,
+      date: "2026-01-18",
+      event: m.talkTimeline08EventTitle,
+      title: m.talkTimeline08PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/xi-guan-toaitohuan-jing-ji-shu-tan-qiu-wosok-keru3tunojian",
     },
     {
-      date: null,
-      event: "フロントエンドカンファレンス名古屋 2026",
-      title:
-        "フロントエンドの相手が変わった - AIが加わったWebの新しいインターフェース設計",
-      url: null,
+      date: "2026-01-22",
+      event: m.talkTimeline07EventTitle,
+      title: m.talkTimeline07PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/ai-niyoruinsidentochu-dong-diao-cha-nozi-dong-hua-woxing-u-ai-insidentokomandawozuo-tutahua",
     },
     {
-      date: null,
-      event: "（イベント名未確認）",
-      title: "ボーイスカウトルールでメモリやスキルを改善しよう",
-      url: null,
+      date: "2026-02-12",
+      event: m.talkTimeline06EventTitle,
+      title: m.talkTimeline06PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/tan-qiu-noji-shu",
     },
     {
-      date: null,
-      event: "JSConf JP 2026",
-      title: "TypeScript AI エージェントフレームワークの話（仮）",
-      url: null,
+      date: "2026-02-26",
+      event: m.talkTimeline05EventTitle,
+      title: m.talkTimeline05PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/xue-sheng-shi-dai-nire-zhong-sitakotoga-she-hui-ren-nojin-mosheng-kiteiruhua",
     },
     {
-      date: null,
-      event: "Jev活用の最前線",
-      title: "Jev で実現する Generative UI",
-      url: null,
+      date: "2026-02-28",
+      event: m.talkTimeline04EventTitle,
+      title: m.talkTimeline04PresentationTitle,
+      url: "https://azukiazusa.dev/slides/react-tokyo-fes-2025.pdf",
+    },
+    {
+      date: "2026-05-09",
+      event: m.talkTimeline03EventTitle,
+      title: m.talkTimeline03PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/hurontoendonoxiang-shou-gabian-watuta-aigajia-watutawebnoxin-siiintahuesushe-ji",
+    },
+    {
+      date: "2026-07-16",
+      event: m.talkTimeline02EventTitle,
+      title: m.talkTimeline02PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/boisukautorurudememoriyasukiruwogai-shan-siyou",
+    },
+    {
+      date: "2026-11-22",
+      event: m.talkTimeline01EventTitle,
+      title: m.talkTimeline01PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/slide-ca142a4a-9ec4-4750-91c1-07892c44a423",
+    },
+    {
+      date: "2026-11-26",
+      event: m.talkTimeline00EventTitle,
+      title: m.talkTimeline00PresentationTitle,
+      url: "https://speakerdeck.com/azukiazusa1/slide-efc59f7e-336f-4e6c-8919-27211ebc3d07",
     },
     {
       date: "2026-12-14",
-      event: "LayerX Web Frontend Night",
-      title: "AI 時代のフロントエンド開発を再定義する",
-      url: null,
+      event: m.recap2026TalkLayerXEvent,
+      title: m.recap2026TalkLayerXTitle,
+      url: "https://speakerdeck.com/azukiazusa1/slide-d6333a95-4249-47fb-846d-f5f7147c4460",
     },
   ] as Talk[],
 };

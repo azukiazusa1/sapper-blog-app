@@ -42,7 +42,7 @@
       </p>
     </header>
 
-    <!-- 巨大な本数。特集の見出しの列まではみ出して重なる。上の小見出しから「今年書いた記事 130」と読む -->
+    <!-- 巨大な本数。特集の見出しの列まではみ出して重なる。上の小見出しから「今年書いた記事 136」と読む -->
     <p class="r26-cover-number">
       <span class="r26-mincho r26-cover-number-unit"
         >{m.recap2026CoverPostsLabel()}</span
@@ -100,6 +100,7 @@
 
 <style>
   .r26-cover-frame {
+    isolation: isolate;
     container-type: inline-size;
     width: 100%;
   }
@@ -200,6 +201,22 @@
 
   .r26-cover-bars span {
     flex: 1;
+  }
+
+  @container (width < 760px) {
+    .r26-cover-title {
+      font-size: min(2.6rem, 11cqw);
+    }
+
+    .r26-cover-number {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .r26-cover-number-value {
+      font-size: min(11rem, 42cqw);
+      white-space: nowrap;
+    }
   }
 
   /*

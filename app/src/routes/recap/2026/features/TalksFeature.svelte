@@ -36,15 +36,15 @@
         {/if}
       </p>
       <p class="text-xs font-bold tracking-wide break-words">
-        {talk.event}
+        {talk.event()}
       </p>
       <p
         class="r26-mincho col-span-2 text-base leading-snug font-bold sm:col-span-1"
       >
         {#if talk.url}
-          <a class="r26-link" href={talk.url}>{talk.title}</a>
+          <a class="r26-link" href={talk.url}>{talk.title()}</a>
         {:else}
-          {talk.title}
+          {talk.title()}
         {/if}
       </p>
     </li>

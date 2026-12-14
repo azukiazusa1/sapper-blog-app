@@ -1,7 +1,7 @@
 // 2026 Recap の集計データとクイズデータを contents/blogPost から生成する。
 // 使い方: node scripts/recap-2026-data.mjs [締め日 YYYY-MM-DD] [--popular <file>]
 // 公開直前に締め日を指定して実行し直す。
-// 人気記事は popular.json（[{ "slug": "...", "views": 123 }]）に GA の結果を書いておくと、
+// 人気記事は popular.json（[{ "slug": "...", "views": 123 }]）を recap:popular コマンドで書いておくと、
 // タイトル・概要・サムネイルを記事から引いて stats.json に入れる。登壇は Data2026.ts に手で書く。
 import fs from "node:fs";
 import path from "node:path";

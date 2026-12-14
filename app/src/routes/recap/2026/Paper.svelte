@@ -16,6 +16,8 @@
     delay?: number;
     /** ラックの中でこの紙があった場所。そこから引き抜いて置く */
     source?: PullSource;
+    dealFrom?: HTMLElement;
+    onfinish: () => void;
     /** false のあいだは置く動きを待つ */
     start?: boolean;
     heading?: HTMLHeadingElement | null;
@@ -30,6 +32,8 @@
     order,
     delay = 0,
     source,
+    dealFrom,
+    onfinish,
     start = true,
     heading = $bindable(),
     children,
@@ -53,12 +57,14 @@
   <article
     {id}
     aria-labelledby="{id}-title"
-    class="r26-paper r26-sheet relative flex min-h-[calc(min(40rem,100vw-2rem)*1.414)] w-[min(40rem,100%)] flex-col overflow-hidden px-6 pt-5 pb-4 sm:px-10 sm:pt-7 lg:pb-20"
+    class="r26-paper r26-sheet relative flex w-[min(40rem,100%)] flex-col overflow-hidden px-6 pt-5 pb-4 sm:px-10 sm:pt-7 lg:pb-20"
     style:--r26-tilt="{tilt}deg"
     use:pageTurn={{
       motion: "place",
       delay,
       source,
+      dealFrom,
+      onfinish,
       start,
       from: side === "start" ? -1 : 1,
     }}

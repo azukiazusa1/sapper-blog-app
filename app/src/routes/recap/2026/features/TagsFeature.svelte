@@ -23,9 +23,7 @@
   #
 </div>
 
-<p class="r26-muted relative text-sm">{m.recap2026TagsLead()}</p>
-
-<ol class="relative my-auto flex flex-wrap items-baseline gap-x-6 gap-y-4 py-8">
+<ol class="relative flex flex-wrap items-baseline gap-x-6 gap-y-4 py-8">
   {#each tags as tag, i (tag.name)}
     <li
       class="leading-none"

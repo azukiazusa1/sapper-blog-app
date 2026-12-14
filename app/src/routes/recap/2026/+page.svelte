@@ -11,7 +11,14 @@
   import Cover from "./Cover.svelte";
   import LastPage from "./LastPage.svelte";
   import ShareRow from "./ShareRow.svelte";
-  import { pageTurn, pullSeconds, type PullSource } from "./pageTurn";
+  import {
+    pageTurn,
+    placeTouchSeconds,
+    touchSeconds,
+    dealSeconds,
+    dealInterval,
+    type PullSource,
+  } from "./pageTurn";
   import { features, type FeatureId } from "./Data2026";
   import { featureNumber, featurePage, featureQuestion } from "./featureText";
   import CountFeature from "./features/CountFeature.svelte";
@@ -59,10 +66,18 @@
   const reducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /** 紙がラックから抜け始めて、画面が紙を追い始めるまで（ms） */
-  const FOLLOW_AFTER = 250;
-  /** 画面が紙に追いつくまで（ms） */
-  const FOLLOW_FOR = 1500;
+  let dealFrom = $state<HTMLElement>();
+  let dealt = $state<FeatureId[]>([]);
+  let pending = 0;
+  let stopScroll: (() => void) | undefined;
+
+  // 最後の紙が落ち着いたらラックを片付けて、表紙を見せる。
+  const settled = async () => {
+    pending--;
+    if (pending || !complete) return;
+    if (!reducedMotion()) await rack?.putAway();
+    rackOpen = false;
+  };
 
   const easeInOutCubic = (u: number) =>
     u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
@@ -72,20 +87,26 @@
    * 画面が跳ねて見えるので、ゆっくり動き出してゆっくり止まる送り方を自前でする。
    * 読み手がスクロールしたら、そちらを優先して止める
    */
-  const glideTo = (y: number, duration: number) => {
+  const glideTo = (y: number, duration: number, delay: number) => {
     const from = window.scrollY;
-    const started = performance.now();
+    const started = performance.now() + delay;
     let frame = 0;
     const stop = () => {
+      stopScroll = undefined;
       cancelAnimationFrame(frame);
-      ["wheel", "touchstart", "keydown"].forEach((type) =>
+      ["wheel", "pointerdown", "keydown"].forEach((type) =>
         window.removeEventListener(type, stop),
       );
     };
-    ["wheel", "touchstart", "keydown"].forEach((type) =>
+    ["wheel", "pointerdown", "keydown"].forEach((type) =>
       window.addEventListener(type, stop, { passive: true }),
     );
+    stopScroll = stop;
     const step = (now: number) => {
+      if (now < started) {
+        frame = requestAnimationFrame(step);
+        return;
+      }
       const u = Math.min((now - started) / duration, 1);
       window.scrollTo({
         top: from + (y - from) * easeInOutCubic(u),
@@ -98,94 +119,100 @@
   };
 
   // 見出しへフォーカスを移し、紙が置かれる位置を画面に入れる
-  const focusHeading = (el: HTMLElement | null | undefined, follow = false) => {
+  const focusHeading = (
+    el: HTMLElement | null | undefined,
+    motion?: "pull" | "deal" | "contents",
+  ) => {
+    stopScroll?.();
     if (!el) return;
     el.focus({ preventScroll: true });
     // 動いている紙は transform でずれているので、動かない外枠を基準にする
     const anchor = el.closest<HTMLElement>("[data-r26-anchor]");
     if (!anchor) return;
-    if (!follow || reducedMotion()) {
+    if (!motion || reducedMotion()) {
       anchor.scrollIntoView({
-        behavior: reducedMotion() ? "auto" : "smooth",
+        behavior: reducedMotion() ? "instant" : "smooth",
         block: "start",
       });
       return;
     }
-    // 引き抜いた紙を、少し遅れて静かに追いかける
-    setTimeout(() => {
-      const margin = parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
-      const top = anchor.getBoundingClientRect().top + window.scrollY - margin;
-      glideTo(top, FOLLOW_FOR);
-    }, FOLLOW_AFTER);
+    const margin = parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - margin;
+    // 紙より少し遅れて追いかけ、中央が机に触れる前に止まる。
+    if (motion === "pull") glideTo(top, touchSeconds * 1000 - 280, 180);
+    else if (motion === "contents")
+      glideTo(top, placeTouchSeconds * 1000 - 100, 0);
+    else glideTo(top, dealSeconds * 1000 * 0.7, 0);
   };
 
-  /**
-   * ラックから 1 枚引き抜いて、いちばん下の紙の次に置く。
-   * ラックが画面に入っていたかを返す
-   */
+  // 目次からは紙を置く位置へ直接移動する。ラックの見切れ具合には依存しない。
+  const select = async (id: FeatureId) => {
+    if (landed.includes(id)) {
+      focusHeading(headings[id]);
+      return;
+    }
+    pending++;
+    ready[id] = true;
+    landed.push(id);
+    await tick();
+    focusHeading(headings[id], "contents");
+  };
+
+  // ラックを直接操作したときだけ、その段を起点に引き抜く。
   const pull = async (id: FeatureId) => {
+    if (landed.includes(id)) return;
     const source = rack?.sourceOf(id);
     const before = rack?.box();
-    const inView =
-      !!before && before.bottom > 0 && before.top < window.innerHeight;
-    // ラックが画面の外なら、画面が着くのを待ってから動かす
-    delays[id] = inView ? 0 : 0.5;
+    pending++;
     landed.push(id);
-    if (complete) {
-      setTimeout(
-        () => (rackOpen = false),
-        reducedMotion() ? 0 : pullSeconds() * 1000,
-      );
-    }
     await tick();
     // 紙を差し込んだぶんラックは下にずれる。画面も同じだけ送り、ラックが止まって見えるようにする
     const after = rack?.box();
     const shift = before && after ? after.top - before.top : 0;
-    if (inView && shift) window.scrollBy({ top: shift, behavior: "instant" });
+    if (shift) window.scrollBy({ top: shift, behavior: "instant" });
     if (source) {
       sources = { ...sources, [id]: { ...source, top: source.top + shift } };
     }
     ready[id] = true;
-    return inView;
-  };
-
-  const select = async (id: FeatureId) => {
-    const inView = landed.includes(id) ? false : await pull(id);
     await tick();
-    // ラックが見えていたなら、画面は紙を追いかける
-    focusHeading(headings[id], inView);
+    focusHeading(headings[id], "pull");
   };
 
-  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
-
-  // 残りをラックの上の段から 1 枚ずつ引き抜く
+  // 一度に誌面の高さを確定し、画面は最初の一枚だけを追う。
   const showAll = async () => {
     const rest = features
-      .map((feature) => feature.id)
+      .map(({ id }) => id)
       .filter((id) => !landed.includes(id));
-    if (rest.length === 0) {
-      focusHeading(coverHeading);
-      return;
-    }
-    for (const [i, id] of rest.entries()) {
-      if (landed.includes(id)) continue;
-      const inView = await pull(id);
-      if (i === 0) focusHeading(headings[id], inView);
-      if (!reducedMotion()) await wait(450);
-    }
+    if (!rest.length) return;
+    pending += rest.length;
+    dealt = rest;
+    landed.push(...rest);
+    await tick();
+    dealFrom =
+      headings[rest[0]]?.closest<HTMLElement>("[data-r26-anchor]") ?? undefined;
+    rest.forEach((id, i) => {
+      delays[id] = i * dealInterval;
+      ready[id] = true;
+    });
+    await tick();
+    focusHeading(headings[rest[0]], "deal");
   };
 
   // 表紙は画面に入ってから遊び紙をめくる
   $effect(() => {
-    if (!coverEl) return;
+    if (!coverEl || rackOpen) return;
+    const threshold = Math.min(
+      0.55,
+      (window.innerHeight * 0.55) / coverEl.offsetHeight,
+    );
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.intersectionRatio >= threshold) {
           coverVisible = true;
           observer.disconnect();
         }
       },
-      { threshold: 0.35 },
+      { threshold },
     );
     observer.observe(coverEl);
     return () => observer.disconnect();
@@ -194,6 +221,7 @@
   onMount(() => {
     // このページを開いたら、サイトのお知らせはもう出さない
     localStorage.setItem(RECAP_2026_BANNER_KEY, "true");
+    return () => stopScroll?.();
   });
 </script>
 
@@ -262,7 +290,6 @@
     >
       {m.recap2026ContentsLabel()}
     </h2>
-    <p class="r26-muted mt-1 text-sm">{m.recap2026ContentsLead()}</p>
     <div class="r26-rule mt-4 border-t-2">
       <Contents shown={landed} onselect={select} />
     </div>
@@ -292,6 +319,8 @@
           title={featureQuestion(id)}
           delay={delays[id] ?? 0}
           source={sources[id]}
+          dealFrom={dealt.includes(id) ? dealFrom : undefined}
+          onfinish={settled}
           start={ready[id] ?? false}
           bind:heading={headings[id]}
         >
@@ -303,13 +332,13 @@
 
   <!-- まだ読んでいない特集を差したラック。選んだ紙はここから引き抜かれる -->
   {#if rackOpen}
-    <Rack bind:this={rack} shown={landed} onselect={select} />
+    <Rack bind:this={rack} shown={landed} onselect={pull} />
   {/if}
 
   <!-- 表紙とあとがき -->
   {#if complete}
     <div class="mx-auto mt-24 max-w-6xl" bind:this={coverEl} data-r26-anchor>
-      <div class="relative">
+      <div class="relative" class:r26-reveal={coverVisible}>
         <Cover bind:heading={coverHeading} />
         {#if !flapTurned}
           <!-- 表紙の上の遊び紙。表紙が画面に入ると、下端から持ち上がってめくれる -->
@@ -322,6 +351,7 @@
             use:pageTurn={{
               motion: "lift",
               start: coverVisible,
+              delay: 0.38,
               back: "var(--r26-vermilion)",
               strips: 28,
               onfinish: () => (flapTurned = true),

@@ -18,6 +18,29 @@
   /** ラックの画面上の位置 */
   export const box = () => nav?.getBoundingClientRect();
 
+  export const putAway = async () => {
+    if (!nav) return;
+    nav.style.overflow = "clip";
+    const animation = nav.animate(
+      [
+        {
+          height: `${nav.offsetHeight}px`,
+          marginTop: getComputedStyle(nav).marginTop,
+          opacity: 1,
+          transform: "none",
+        },
+        {
+          height: "0px",
+          marginTop: "0px",
+          opacity: 0,
+          transform: "translateY(-2rem) scale(0.94)",
+        },
+      ],
+      { duration: 420, easing: "ease-in-out", fill: "forwards" },
+    );
+    await animation.finished.catch(() => {});
+  };
+
   /** ラックの中で id の紙がある位置と、その見た目の複製 */
   export const sourceOf = (id: FeatureId): PullSource | undefined => {
     const row = nav?.querySelector<HTMLElement>(`[data-r26-rack="${id}"]`);

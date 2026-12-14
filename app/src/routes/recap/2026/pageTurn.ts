@@ -29,6 +29,8 @@ export interface PageTurnOptions {
   from?: -1 | 1;
   /** place で、紙を引き抜くラックの場所 */
   source?: PullSource;
+  /** 一括表示では最初の紙の位置から続けて配る */
+  dealFrom?: HTMLElement;
   /** lift で見える紙の裏面の色 */
   back?: string;
   /** 紙を切り分ける帯の数。多いほどなめらかにしなるが、要素の複製が増える */
@@ -88,8 +90,11 @@ const PULL = {
   fade: 0.15,
 };
 
-/** ラックから引き抜いて置き終わるまでの秒数 */
-export const pullSeconds = () => PULL.out + PLACE.duration;
+/** ラックから引き抜き、中央が机に着くまでの秒数 */
+export const placeTouchSeconds = PLACE.duration * PLACE.touch;
+export const touchSeconds = PULL.out + placeTouchSeconds;
+export const dealSeconds = 0.68;
+export const dealInterval = 0.125;
 
 /** 上下の端の持ち上がり。下りるあいだは空気に押されて反り、着いたあとは小さく波打って沈む */
 const edgeLift = (u: number) => {
@@ -109,9 +114,9 @@ const heightOf = (u: number) => {
 
 const LIFT = {
   /** 1 本の帯が回り切る秒数 */
-  turn: 1.2,
+  turn: 1.35,
   /** 下端と上端の帯の遅れ（秒）。大きいほど紙がしなる */
-  spread: 0.2,
+  spread: 0.32,
 };
 
 /** ゆっくり持ち上がり、勢いがついて向こうへ倒れる */
@@ -248,6 +253,48 @@ export const pageTurn: Action<HTMLElement, PageTurnOptions> = (
     return el;
   };
 
+  // 一括表示では帯に切り分けず、実物の紙を交互に振りながら配る。
+  // 同じ束から出たように見せつつ、遠い紙が画面を高速で横切るのを避ける。
+  const deal = (parent: HTMLElement, first: HTMLElement, delay: number) => {
+    const side = options.from ?? -1;
+    const distance = parent.offsetTop - first.offsetTop;
+    const y = Math.min(320, window.innerHeight * 0.4) - distance;
+    // 遠い紙も画面の下端までは同じ速さで配り、画面外で所定の位置へ送る。
+    const edge = window.innerHeight - distance;
+    animations.push(
+      node.animate(
+        [
+          {
+            translate: `${-side * 18}% ${y}px`,
+            rotate: `${-side * 9}deg`,
+            scale: "0.92",
+            opacity: 0,
+          },
+          { opacity: 1, offset: 0.12 },
+          {
+            translate: `${-side * 5}% ${edge < 0 ? edge : y * 0.15}px`,
+            rotate: `${-side * 2}deg`,
+            offset: 0.5,
+            easing: "ease-out",
+          },
+          {
+            translate: "0 -6px",
+            rotate: `${side * 0.6}deg`,
+            scale: "1.01",
+            offset: 0.72,
+          },
+          { translate: "0 0", rotate: "0deg", scale: "1", opacity: 1 },
+        ],
+        {
+          duration: dealSeconds * 1000,
+          delay: delay * 1000,
+          easing: "linear",
+          fill: "both",
+        },
+      ),
+    );
+  };
+
   const place = (parent: HTMLElement, delay: number) => {
     const count = options.strips ?? DEFAULT_STRIPS;
     const from = options.from ?? -1;
@@ -326,10 +373,11 @@ export const pageTurn: Action<HTMLElement, PageTurnOptions> = (
 
     // 真ん中から k 本目の帯の、紙の平面に対する角度。真ん中は平らで、端ほど大きく、少し遅れて沈む
     // ラックの中では平らで、持ち上げるにつれて端が反る
-    const bend = (k: number, half: number, u: number) => {
+    const bend = (k: number, half: number, u: number, sign: number) => {
       const { pull, v } = phase(u);
       return (
-        edgeLift(v - (k / half) * 0.08) *
+        edgeLift(v - (k / half) * (0.08 + sign * from * 0.04)) *
+        (1 + sign * from * 0.16) *
         easeInCubic(pull) *
         (k / (half - 1)) ** 1.6
       );
@@ -338,8 +386,8 @@ export const pageTurn: Action<HTMLElement, PageTurnOptions> = (
     const animateChain = (bands: ReturnType<typeof chain>, sign: 1 | -1) => {
       const half = bands.length;
       bands.forEach(({ band, shade }, k) => {
-        const angles = us.map((u) => bend(k, half, u));
-        const inner = us.map((u) => (k === 0 ? 0 : bend(k - 1, half, u)));
+        const angles = us.map((u) => bend(k, half, u, sign));
+        const inner = us.map((u) => (k === 0 ? 0 : bend(k - 1, half, u, sign)));
         animations.push(
           band.animate(
             angles.map((a, s) => ({
@@ -392,6 +440,8 @@ export const pageTurn: Action<HTMLElement, PageTurnOptions> = (
           return {
             translate: `${x}px ${y}px`,
             rotate: `${rotate}deg`,
+            // 中心を通る縦軸を傾け、左右の角が同時に着かないようにする。
+            transform: `rotateY(${from * 3.2 * heightAt(u)}deg)`,
             scale: `${1 + PLACE.scale * heightAt(u)}`,
           };
         }),
@@ -518,13 +568,13 @@ export const pageTurn: Action<HTMLElement, PageTurnOptions> = (
       }
     });
 
-    // めくれ上がった紙は、机に倒れる前に持ち去られる
+    // 下の文字が透けないよう、不透明なまま画面の上へ持ち去る。
     animations.push(
       overlay.animate(
         [
-          { translate: "0 0", opacity: 1 },
-          { translate: "0 0", opacity: 1, offset: 0.5 },
-          { translate: "0 -30%", opacity: 0 },
+          { translate: "0 0" },
+          { translate: "0 0", offset: 0.5, easing: "ease-in" },
+          { translate: "0 -100vh" },
         ],
         timing,
       ),
@@ -539,7 +589,8 @@ export const pageTurn: Action<HTMLElement, PageTurnOptions> = (
       return;
     }
     const delay = options.delay ?? 0;
-    if (options.motion === "place") place(parent, delay);
+    if (options.dealFrom) deal(parent, options.dealFrom, delay);
+    else if (options.motion === "place") place(parent, delay);
     else lift(parent, delay);
 
     animations[0].finished
