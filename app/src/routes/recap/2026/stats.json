@@ -1,0 +1,96 @@
+{
+  "cutoff": "2026-12-13",
+  "totalPosts": 136,
+  "totalChars": 1631559,
+  "topTags": [
+    {
+      "name": "AI",
+      "count": 27
+    },
+    {
+      "name": "claude-code",
+      "count": 22
+    },
+    {
+      "name": "CSS",
+      "count": 17
+    },
+    {
+      "name": "MCP",
+      "count": 17
+    },
+    {
+      "name": "HTML",
+      "count": 11
+    },
+    {
+      "name": "React",
+      "count": 10
+    },
+    {
+      "name": "アクセシビリティ",
+      "count": 9
+    },
+    {
+      "name": "agent skills",
+      "count": 8
+    }
+  ],
+  "monthly": [8, 12, 12, 12, 9, 9, 8, 18, 14, 14, 11, 9],
+  "quizPosts": 136,
+  "quizQuestions": {
+    "ja": 300,
+    "en": 254
+  },
+  "translatedPosts": 111,
+  "popularPosts": [
+    {
+      "slug": "recent-ai-coding-development-process-centered-on-design",
+      "views": 24049,
+      "title": {
+        "ja": "最近の AI コーディングで実践している、設計を中心とした開発の進め方",
+        "en": "How I Approach Design-Centered Development with Modern AI Coding Tools"
+      },
+      "about": {
+        "ja": "AI コーディングエージェントの自律性が向上し、複数のエージェントを並行して動かすことが日常になったことで、開発の中で最も時間を使う工程が実装から設計へ移りつつあります。この記事では、設計セッション、Git worktree を使った並列実行、自律的な検証、AI によるコードレビューなど、最近の私が実践している開発の進め方を紹介します。",
+        "en": "As AI coding agents grow more autonomous and parallel workflows become routine, design is replacing implementation as the most time-consuming phase. This article covers design sessions, Git worktrees, autonomous verification, and AI code review."
+      },
+      "thumbnail": {
+        "url": "https://images.ctfassets.net/in6v9lxmm5c8/6JgkDi4PDElMnwMeOn4K6B/9fdf55b98d9aee6ee3c69eca4b452de6/suisha_23850-768x571.png",
+        "title": "水車小屋のイラスト"
+      }
+    },
+    {
+      "slug": "new-design-tool-pencil",
+      "views": 23670,
+      "title": {
+        "ja": "新しいデザインツール Pencil を試してみた",
+        "en": "Trying Out Pencil, a New Design Tool"
+      },
+      "about": {
+        "ja": "Pencil は Figma のような使用感で UI デザインができるツールです。Pencil MCP サーバーを利用して双方向に AI コーディングツールと連携し、デザインからコードを書き出したり、プロンプトでデザインを生成したりすることができます。",
+        "en": "Pencil is a UI design tool with a Figma-like feel. By using the Pencil MCP server, it can work bidirectionally with AI coding tools to export code from designs and generate designs from prompts."
+      },
+      "thumbnail": {
+        "url": "https://images.ctfassets.net/in6v9lxmm5c8/24M87rJdt7ZyWWZYynxEDM/fc362ed03c3234a8b02d532527d95476/image.png",
+        "title": "ノートと鉛筆のイラスト"
+      }
+    },
+    {
+      "slug": "editor-zed",
+      "views": 21931,
+      "title": {
+        "ja": "エディタを Zed に乗り換えてみた",
+        "en": "Switching My Editor to Zed"
+      },
+      "about": {
+        "ja": "Zed は Rust で書かれたネイティブアプリケーションで、非常に高速な動作と軽量な設計が特徴の新しいエディタです。この記事では、Zed のインストール方法と、実際に使ってみて感じた主要な機能や特徴について紹介していきたいと思います。",
+        "en": "Zed is a native application written in Rust, known for its blazing-fast performance and lightweight design. In this article, I walk through how to install Zed and share the key features and impressions from my hands-on experience."
+      },
+      "thumbnail": {
+        "url": "https://images.ctfassets.net/in6v9lxmm5c8/1DDmqwLCQ9zLvAeD9L3TAS/67c62eb1f005b326521c428080c0d05d/kuma_sake_13180-768x610.png",
+        "title": "鮭を咥えるクマのイラスト"
+      }
+    }
+  ]
+}

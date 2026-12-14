@@ -645,6 +645,39 @@ export const getPopularPosts = async ({
   return popularPosts;
 };
 
+/** 記事ページの日ごとの閲覧数。date は YYYY-MM-DD */
+export const getPageViewsByDate = async ({
+  startDate,
+  endDate,
+}: {
+  startDate: string;
+  endDate: string;
+}): Promise<{ path: string; date: string; views: number }[]> => {
+  const response = await analyticsDataClient.runReport({
+    property: "properties/" + Env.propertyId,
+    dimensions: [{ name: "pagePath" }, { name: "date" }],
+    metrics: [{ name: "screenPageViews" }],
+    dateRanges: [{ startDate, endDate }],
+    dimensionFilter: {
+      filter: {
+        fieldName: "pagePath",
+        stringFilter: { value: "^/blog/.+$", matchType: "FULL_REGEXP" },
+      },
+    },
+    limit: 250000,
+  });
+
+  return (response[0].rows ?? []).map((row) => {
+    const [path, date] = row.dimensionValues!;
+    const ymd = date?.value ?? "";
+    return {
+      path: path?.value ?? "",
+      date: `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`,
+      views: Number(row.metricValues![0]?.value ?? 0),
+    };
+  });
+};
+
 export type UploadedAsset = {
   url: string;
   assetId: string;

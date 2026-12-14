@@ -1,0 +1,299 @@
+/*
+ * 2026 Recap: 雑誌の年末特大号
+ * - 紙はマットな再生紙。生成りの地に SVG ノイズで細かいザラつきだけを出す。木目と同じ筋やムラの模様は使わない
+ * - インクは墨と朱色の 1 色。#e0452b は大きな文字と飾りだけ、小さな文字には #b4301a を使う
+ * - 動きを抑える設定では紙を動かさない
+ */
+.recap26 {
+  --r26-paper: #f4efe4;
+  --r26-ink: #1f1c19;
+  --r26-ink-muted: #5c554d;
+  --r26-vermilion: #e0452b;
+  --r26-vermilion-text: #b4301a;
+  /* 天板の木の色。オーク */
+  --r26-desk: #b9966f;
+  --r26-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --r26-serif: "Playfair Display", "Shippori Mincho", Georgia, serif;
+  --r26-pen: "Zen Kurenaido", var(--r26-mincho);
+  --r26-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  background-color: var(--r26-desk);
+  color: var(--r26-ink);
+  /*
+   * 紙を差し込んでも、ブラウザに画面の位置を補正させない。
+   * 補正されると、束の位置に置いた紙が画面の上へ飛び、束も動かずに見える
+   */
+  overflow-anchor: none;
+}
+
+/* 夜の机。ウォルナット */
+.dark .recap26 {
+  --r26-desk: #3a2a20;
+}
+
+.r26-paper {
+  position: relative;
+  background-color: var(--r26-paper);
+  background-image: var(--r26-noise);
+  color: var(--r26-ink);
+  box-shadow:
+    0 1px 1px rgb(40 30 20 / 0.12),
+    0 10px 24px -6px rgb(40 30 20 / 0.28),
+    0 30px 60px -20px rgb(40 30 20 / 0.3);
+}
+
+.dark .recap26 .r26-paper {
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.4),
+    0 14px 30px -6px rgb(0 0 0 / 0.65),
+    0 40px 80px -20px rgb(0 0 0 / 0.7);
+}
+
+.r26-mincho {
+  font-family: var(--r26-mincho);
+}
+
+.r26-serif {
+  font-family: var(--r26-serif);
+  font-variant-numeric: lining-nums;
+}
+
+.r26-pen {
+  font-family: var(--r26-pen);
+  color: var(--r26-vermilion-text);
+}
+
+.r26-muted {
+  color: var(--r26-ink-muted);
+}
+
+.r26-vermilion {
+  color: var(--r26-vermilion);
+}
+
+.r26-vermilion-text {
+  color: var(--r26-vermilion-text);
+}
+
+.r26-rule {
+  border-color: var(--r26-ink);
+}
+
+.r26-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.r26-link:hover {
+  color: var(--r26-vermilion-text);
+}
+
+.recap26 :focus-visible {
+  outline: 3px solid var(--r26-vermilion-text);
+  outline-offset: 3px;
+}
+
+/* 追加した紙へスクロールしたとき、紙が置かれるまわりの机も見えるよう余白を残す */
+.recap26 [data-r26-anchor] {
+  scroll-margin-top: 10vh;
+}
+
+/* 着地した紙の傾き。めくりの動きは pageTurn.ts */
+.r26-sheet {
+  transform: rotateZ(var(--r26-tilt));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r26-flap {
+    display: none;
+  }
+}
+
+/* 最後の紙。裏返すと奥付が出てくる */
+
+/* 折れた角の大きさ。つまもうとすると少し大きく折れる */
+@property --r26-ear {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 2.75rem;
+}
+
+.r26-flip {
+  --r26-ear: 2.75rem;
+
+  position: relative;
+  perspective: 2200px;
+  /*
+   * 紙の影。角を切り落とした形に沿わせるため、box-shadow ではなく drop-shadow で落とす。
+   * .r26-paper の影に近づけている
+   */
+  filter: drop-shadow(0 1px 1px rgb(40 30 20 / 0.14))
+    drop-shadow(0 8px 10px rgb(40 30 20 / 0.18))
+    drop-shadow(0 22px 22px rgb(40 30 20 / 0.16));
+  transition: --r26-ear 0.25s ease;
+}
+
+.dark .recap26 .r26-flip {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.4))
+    drop-shadow(0 10px 14px rgb(0 0 0 / 0.45))
+    drop-shadow(0 28px 30px rgb(0 0 0 / 0.45));
+}
+
+.r26-flip:has(.r26-dogear:hover, .r26-dogear:focus-visible) {
+  --r26-ear: 4rem;
+}
+
+.r26-flip-sheet {
+  display: grid;
+  transform-style: preserve-3d;
+}
+
+.r26-flip-sheet.r26-flipped {
+  transform: rotateY(-180deg);
+}
+
+.recap26 .r26-flip .r26-flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  /* 右下の角は折れているので、紙をその形に切り落とす。切った所からは机が見える */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--r26-ear)),
+    calc(100% - var(--r26-ear)) 100%,
+    0 100%
+  );
+  box-shadow: none;
+}
+
+/* 裏面は面とめくりで二度反転するので、画面の上では表と同じく右下が切れる */
+.recap26 .r26-flip .r26-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* 折れた角。紙の右下は切り落としてあり、左上の三角に折り返った紙が重なっている */
+.r26-dogear {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--r26-ear);
+  height: var(--r26-ear);
+  cursor: grab;
+  /* 指で角を引くので、ページのスクロールに取られないようにする */
+  touch-action: none;
+}
+
+/* 角は小さいので、つまめる範囲を少し広げる */
+.r26-dogear::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+}
+
+.r26-dogear:active {
+  cursor: grabbing;
+}
+
+.r26-dogear-turning {
+  opacity: 0;
+}
+
+.r26-dogear-fold {
+  position: absolute;
+  inset: 0;
+  /* 折り返った紙は紙の上に平らに重なっているので、影はごく薄く短い */
+  filter: drop-shadow(-1px -1px 1px rgb(40 30 20 / 0.22));
+}
+
+.r26-dogear-fold > span {
+  position: absolute;
+  inset: 0;
+  /*
+   * 折り返った同じ紙。色もザラつきも表と同じにして、別の紙に見えないようにする。
+   * 先のほうは薄い紙を光が透けて少し明るく、折り目に近いほど影になる
+   */
+  background-color: var(--r26-paper);
+  background-image:
+    linear-gradient(
+      135deg,
+      rgb(255 252 245 / 0.4),
+      transparent 45%,
+      rgb(40 30 20 / 0.14)
+    ),
+    var(--r26-noise);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r26-flip {
+    transition: none;
+  }
+}
+
+/* 共有ボタン。墨の枠で囲んだ明朝の文字。押すと墨ベタに反転する */
+.r26-ink-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--r26-ink);
+  font-family: var(--r26-mincho);
+  font-weight: 800;
+  color: var(--r26-ink);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.r26-ink-button:hover,
+.r26-ink-solid {
+  background-color: var(--r26-ink);
+  color: var(--r26-paper);
+}
+
+.r26-ink-solid:hover {
+  background-color: var(--r26-vermilion-text);
+  border-color: var(--r26-vermilion-text);
+}
+
+/* 机。木目の天板。昼はオーク、ダークモードはウォルナット */
+.recap26 {
+  --r26-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='800'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0012 0.085' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.2 0 0 0 0 0.11 1.6 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --r26-pores: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.28 0 0 0 0 0.17 0 0 0 0 0.09 1.4 0 0 0 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+.r26-desk {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--r26-desk);
+  background-image:
+    /* 天板の板の継ぎ目 */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 359px,
+      rgb(50 30 15 / 0.28) 359px 360px,
+      rgb(255 240 220 / 0.12) 360px 361px,
+      transparent 361px 720px
+    ),
+    var(--r26-pores), var(--r26-grain);
+}
+
+/* 遊び紙の下から、見出しの数字が最後に浮かび上がる。 */
+@media (prefers-reduced-motion: no-preference) {
+  .r26-reveal .r26-cover-number-value {
+    animation: r26-print 0.68s 1.1s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+    transform-origin: center bottom;
+  }
+
+  @keyframes r26-print {
+    from {
+      opacity: 0;
+      transform: translateY(0.09em) scale(0.92);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.015);
+    }
+  }
+}

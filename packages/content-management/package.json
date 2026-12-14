@@ -18,7 +18,8 @@
     "new": "tsx src/commands/new.ts",
     "upload:media": "tsx src/commands/upload-media.ts",
     "validate": "tsx src/commands/validate.ts",
-    "recap": "tsx src/commands/recap.ts"
+    "recap": "tsx src/commands/recap.ts",
+    "recap:popular": "tsx src/commands/recap-popular.ts"
   },
   "repository": {
     "type": "git",

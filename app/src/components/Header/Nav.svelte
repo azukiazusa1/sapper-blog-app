@@ -5,9 +5,11 @@
   interface Props {
     segment: string;
     routes: string[];
+    /** NEW バッジを付けるルート */
+    newRoute?: string | null;
   }
 
-  let { segment, routes }: Props = $props();
+  let { segment, routes, newRoute = null }: Props = $props();
 </script>
 
 <nav class="px-1">
@@ -24,6 +26,12 @@
           }`}
         >
           {route.slice(1)}
+          {#if route === newRoute}
+            <span
+              class="ml-1.5 inline-flex items-center rounded-sm bg-[#b4301a] px-1.5 py-0.5 text-[0.65rem] leading-none font-bold tracking-wider text-[#f4efe4] normal-case"
+              >NEW</span
+            >
+          {/if}
         </a>
       </li>
     {/each}
