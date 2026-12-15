@@ -5,7 +5,7 @@ slug: "vitest-5-2-seeded-tests"
 about: "Tests that use random input are hard to reproduce when they fail. Vitest 5.2 introduces experimental Seeded Tests, which manage all randomness from one seed. This article covers context.random, repeats, --replay-seed, shrinking, and fakeRandom."
 createdAt: "2026-12-14T23:54+09:00"
 updatedAt: "2026-12-14T23:54+09:00"
-tags: ["Vitest", "testing"]
+tags: ["Vitest", "テスト"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/3ra0YZOKMcysBt6q7QLUVl/b8efccc994b591a45680a0726ffa424b/katsu-curry_24171-768x630.png"
   title: "カツカレーのイラスト"
