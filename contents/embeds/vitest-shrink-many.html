@@ -1,0 +1,492 @@
+<figure class="vitest-shrink-many">
+  <style>
+    .vitest-shrink-many {
+      --vsm-fg: #292524;
+      --vsm-muted: #78716c;
+      --vsm-surface: #fafaf9;
+      --vsm-card: #ffffff;
+      --vsm-border: #d6d3d1;
+      --vsm-accent: var(--color-accent, oklch(52% 0.086 182));
+      --vsm-accent-bg: oklch(95% 0.03 182);
+      --vsm-warn-bg: #fef3c7;
+      --vsm-warn-border: #d97706;
+      --vsm-warn-fg: #92400e;
+      --vsm-dropped-bg: #f5f5f4;
+      margin: 1.5rem 0;
+      color: var(--vsm-fg);
+    }
+    html.dark .vitest-shrink-many {
+      --vsm-fg: #e7e5e4;
+      --vsm-muted: #a8a29e;
+      --vsm-surface: #292524;
+      --vsm-card: #1c1917;
+      --vsm-border: #57534e;
+      --vsm-accent: var(--color-accent-light, oklch(78% 0.133 182));
+      --vsm-accent-bg: oklch(30% 0.04 182);
+      --vsm-warn-bg: #451a03;
+      --vsm-warn-border: #f59e0b;
+      --vsm-warn-fg: #fde68a;
+      --vsm-dropped-bg: #262220;
+    }
+    .vitest-shrink-many-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.875rem;
+    }
+    .vitest-shrink-many-steps label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--vsm-border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .vitest-shrink-many-steps label:has(:checked) {
+      border-color: var(--vsm-accent);
+      color: var(--vsm-accent);
+      font-weight: 700;
+    }
+    .vitest-shrink-many-steps label:has(:focus-visible) {
+      outline: 2px solid var(--vsm-accent);
+      outline-offset: 2px;
+    }
+    .vitest-shrink-many-steps input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vitest-shrink-many svg {
+      display: block;
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .vitest-shrink-many .panel {
+      fill: var(--vsm-card);
+      stroke: var(--vsm-border);
+      stroke-width: 1.5;
+    }
+    .vitest-shrink-many .panel.accent {
+      stroke: var(--vsm-accent);
+    }
+    .vitest-shrink-many .panel-title {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--vsm-fg);
+    }
+    .vitest-shrink-many .cell rect {
+      fill: var(--vsm-surface);
+      stroke: var(--vsm-border);
+      stroke-width: 1.5;
+    }
+    .vitest-shrink-many .cell.accent rect {
+      fill: var(--vsm-accent-bg);
+      stroke: var(--vsm-accent);
+    }
+    .vitest-shrink-many .cell.warn rect {
+      fill: var(--vsm-warn-bg);
+      stroke: var(--vsm-warn-border);
+    }
+    .vitest-shrink-many .cell.dropped rect {
+      fill: var(--vsm-dropped-bg);
+      stroke: var(--vsm-border);
+      stroke-dasharray: 4 3;
+      opacity: 0.65;
+    }
+    .vitest-shrink-many .cell-sub {
+      font-size: 11px;
+      fill: var(--vsm-muted);
+    }
+    .vitest-shrink-many .cell-val {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--vsm-fg);
+    }
+    .vitest-shrink-many .cell.dropped .cell-sub {
+      fill: var(--vsm-muted);
+    }
+    .vitest-shrink-many .cell.dropped .cell-val {
+      fill: var(--vsm-muted);
+      text-decoration: line-through;
+    }
+    .vitest-shrink-many .cell.warn .cell-val,
+    .vitest-shrink-many .cell.warn .cell-sub {
+      fill: var(--vsm-warn-fg);
+    }
+    .vitest-shrink-many .badge rect {
+      fill: var(--vsm-surface);
+      stroke: var(--vsm-border);
+      stroke-width: 1.2;
+    }
+    .vitest-shrink-many .badge.accent rect {
+      fill: var(--vsm-accent-bg);
+      stroke: var(--vsm-accent);
+    }
+    .vitest-shrink-many .badge.warn rect {
+      fill: var(--vsm-warn-bg);
+      stroke: var(--vsm-warn-border);
+    }
+    .vitest-shrink-many .badge text {
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: var(--vsm-fg);
+    }
+    .vitest-shrink-many .badge.accent text {
+      fill: var(--vsm-accent);
+    }
+    .vitest-shrink-many .badge.warn text {
+      fill: var(--vsm-warn-fg);
+    }
+    .vitest-shrink-many .arrow {
+      stroke: var(--vsm-muted);
+      stroke-width: 1.8;
+      fill: none;
+    }
+    .vitest-shrink-many .result rect {
+      fill: var(--vsm-surface);
+      stroke: var(--vsm-border);
+      stroke-width: 1.5;
+    }
+    .vitest-shrink-many .result.accent rect {
+      fill: var(--vsm-accent-bg);
+      stroke: var(--vsm-accent);
+    }
+    .vitest-shrink-many .result.warn rect {
+      fill: var(--vsm-warn-bg);
+      stroke: var(--vsm-warn-border);
+    }
+    .vitest-shrink-many .result-sub {
+      font-size: 11px;
+      fill: var(--vsm-muted);
+    }
+    .vitest-shrink-many .result-val {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: var(--vsm-fg);
+    }
+    .vitest-shrink-many .result.warn .result-val,
+    .vitest-shrink-many .result.warn .result-sub {
+      fill: var(--vsm-warn-fg);
+    }
+    .vitest-shrink-many .stage {
+      display: none;
+    }
+    .vitest-shrink-many:has([value="1"]:checked) .stage.s1,
+    .vitest-shrink-many:has([value="2"]:checked) .stage.s2,
+    .vitest-shrink-many:has([value="3"]:checked) .stage.s3 {
+      display: block;
+    }
+    .vitest-shrink-many-desc {
+      display: none;
+      min-height: 3.2em;
+      margin: 0.75rem auto 0;
+      max-width: 580px;
+      font-size: 0.9rem;
+    }
+    .vitest-shrink-many:has([value="1"]:checked) .vitest-shrink-many-desc.d1,
+    .vitest-shrink-many:has([value="2"]:checked) .vitest-shrink-many-desc.d2,
+    .vitest-shrink-many:has([value="3"]:checked) .vitest-shrink-many-desc.d3 {
+      display: block;
+    }
+    .vitest-shrink-many figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--vsm-muted);
+    }
+  </style>
+  <div class="vitest-shrink-many-steps">
+    <label>
+      <input type="radio" name="vitest-shrink-many-step" value="1" checked />
+      1. 失敗時
+    </label>
+    <label>
+      <input type="radio" name="vitest-shrink-many-step" value="2" />
+      2. 削除を試行
+    </label>
+    <label>
+      <input type="radio" name="vitest-shrink-many-step" value="3" />
+      3. 縮小の最終結果
+    </label>
+  </div>
+  <svg
+    viewBox="0 0 580 268"
+    role="img"
+    aria-labelledby="vitest-shrink-many-title"
+  >
+    <title id="vitest-shrink-many-title">
+      random.int とループで配列を作る場合と random.many を使う場合で、Shrinking の各ステップにおいてテープと生成される配列がどう変化するかの比較図
+    </title>
+    <defs>
+      <marker
+        id="vitest-shrink-many-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+      </marker>
+    </defs>
+
+    <!-- Step 1: Initial failure -->
+    <g class="stage s1">
+      <rect class="panel" x="10" y="10" width="560" height="116" rx="10" />
+      <text class="panel-title" x="24" y="34">random.int + Array.from</text>
+      <g class="badge">
+        <rect x="478" y="19" width="78" height="22" rx="11" />
+        <text x="517" y="34" text-anchor="middle">FAIL</text>
+      </g>
+      <g class="cell">
+        <rect x="24" y="52" width="72" height="54" rx="7" />
+        <text class="cell-sub" x="60" y="71" text-anchor="middle">length</text>
+        <text class="cell-val" x="60" y="94" text-anchor="middle">3</text>
+      </g>
+      <g class="cell">
+        <rect x="104" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="137" y="71" text-anchor="middle">[0]</text>
+        <text class="cell-val" x="137" y="94" text-anchor="middle">40</text>
+      </g>
+      <g class="cell">
+        <rect x="178" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="211" y="71" text-anchor="middle">[1]</text>
+        <text class="cell-val" x="211" y="94" text-anchor="middle">20</text>
+      </g>
+      <g class="cell">
+        <rect x="252" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="285" y="71" text-anchor="middle">[2]</text>
+        <text class="cell-val" x="285" y="94" text-anchor="middle">101</text>
+      </g>
+      <line
+        class="arrow"
+        x1="330"
+        y1="79"
+        x2="362"
+        y2="79"
+        marker-end="url(#vitest-shrink-many-arrow)"
+      />
+      <g class="result">
+        <rect x="374" y="52" width="182" height="54" rx="7" />
+        <text class="result-sub" x="465" y="71" text-anchor="middle">生成される sizes</text>
+        <text class="result-val" x="465" y="94" text-anchor="middle">[40, 20, 101]</text>
+      </g>
+
+      <rect class="panel accent" x="10" y="142" width="560" height="116" rx="10" />
+      <text class="panel-title" x="24" y="166">random.many('sizes', ...)</text>
+      <g class="badge">
+        <rect x="478" y="151" width="78" height="22" rx="11" />
+        <text x="517" y="166" text-anchor="middle">FAIL</text>
+      </g>
+      <g class="cell">
+        <rect x="24" y="184" width="92" height="54" rx="7" />
+        <text class="cell-sub" x="70" y="203" text-anchor="middle">要素 1</text>
+        <text class="cell-val" x="70" y="226" text-anchor="middle">40</text>
+      </g>
+      <g class="cell">
+        <rect x="124" y="184" width="92" height="54" rx="7" />
+        <text class="cell-sub" x="170" y="203" text-anchor="middle">要素 2</text>
+        <text class="cell-val" x="170" y="226" text-anchor="middle">20</text>
+      </g>
+      <g class="cell">
+        <rect x="224" y="184" width="94" height="54" rx="7" />
+        <text class="cell-sub" x="271" y="203" text-anchor="middle">要素 3</text>
+        <text class="cell-val" x="271" y="226" text-anchor="middle">101</text>
+      </g>
+      <line
+        class="arrow"
+        x1="330"
+        y1="211"
+        x2="362"
+        y2="211"
+        marker-end="url(#vitest-shrink-many-arrow)"
+      />
+      <g class="result">
+        <rect x="374" y="184" width="182" height="54" rx="7" />
+        <text class="result-sub" x="465" y="203" text-anchor="middle">生成される sizes</text>
+        <text class="result-val" x="465" y="226" text-anchor="middle">[40, 20, 101]</text>
+      </g>
+    </g>
+
+    <!-- Step 2: Try removing an element -->
+    <g class="stage s2">
+      <rect class="panel" x="10" y="10" width="560" height="116" rx="10" />
+      <text class="panel-title" x="24" y="34">random.int + Array.from</text>
+      <g class="badge warn">
+        <rect x="444" y="19" width="112" height="22" rx="11" />
+        <text x="500" y="34" text-anchor="middle">PASS（却下）</text>
+      </g>
+      <g class="cell warn">
+        <rect x="24" y="52" width="72" height="54" rx="7" />
+        <text class="cell-sub" x="60" y="71" text-anchor="middle">length</text>
+        <text class="cell-val" x="60" y="94" text-anchor="middle">3 → 2</text>
+      </g>
+      <g class="cell">
+        <rect x="104" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="137" y="71" text-anchor="middle">[0]</text>
+        <text class="cell-val" x="137" y="94" text-anchor="middle">40</text>
+      </g>
+      <g class="cell">
+        <rect x="178" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="211" y="71" text-anchor="middle">[1]</text>
+        <text class="cell-val" x="211" y="94" text-anchor="middle">20</text>
+      </g>
+      <g class="cell dropped">
+        <rect x="252" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="285" y="71" text-anchor="middle">末尾が消滅</text>
+        <text class="cell-val" x="285" y="94" text-anchor="middle">101</text>
+      </g>
+      <line
+        class="arrow"
+        x1="330"
+        y1="79"
+        x2="362"
+        y2="79"
+        marker-end="url(#vitest-shrink-many-arrow)"
+      />
+      <g class="result warn">
+        <rect x="374" y="52" width="182" height="54" rx="7" />
+        <text class="result-sub" x="465" y="71" text-anchor="middle">101 が消えてパス</text>
+        <text class="result-val" x="465" y="94" text-anchor="middle">[40, 20]</text>
+      </g>
+
+      <rect class="panel accent" x="10" y="142" width="560" height="116" rx="10" />
+      <text class="panel-title" x="24" y="166">random.many('sizes', ...)</text>
+      <g class="badge accent">
+        <rect x="444" y="151" width="112" height="22" rx="11" />
+        <text x="500" y="166" text-anchor="middle">FAIL（採用）</text>
+      </g>
+      <g class="cell dropped">
+        <rect x="24" y="184" width="92" height="54" rx="7" />
+        <text class="cell-sub" x="70" y="203" text-anchor="middle">要素 1 を削除</text>
+        <text class="cell-val" x="70" y="226" text-anchor="middle">40</text>
+      </g>
+      <g class="cell">
+        <rect x="124" y="184" width="92" height="54" rx="7" />
+        <text class="cell-sub" x="170" y="203" text-anchor="middle">要素 2</text>
+        <text class="cell-val" x="170" y="226" text-anchor="middle">20</text>
+      </g>
+      <g class="cell accent">
+        <rect x="224" y="184" width="94" height="54" rx="7" />
+        <text class="cell-sub" x="271" y="203" text-anchor="middle">要素 3</text>
+        <text class="cell-val" x="271" y="226" text-anchor="middle">101</text>
+      </g>
+      <line
+        class="arrow"
+        x1="330"
+        y1="211"
+        x2="362"
+        y2="211"
+        marker-end="url(#vitest-shrink-many-arrow)"
+      />
+      <g class="result accent">
+        <rect x="374" y="184" width="182" height="54" rx="7" />
+        <text class="result-sub" x="465" y="203" text-anchor="middle">先頭を削っても失敗</text>
+        <text class="result-val" x="465" y="226" text-anchor="middle">[20, 101]</text>
+      </g>
+    </g>
+
+    <!-- Step 3: Final shrunk result -->
+    <g class="stage s3">
+      <rect class="panel" x="10" y="10" width="560" height="116" rx="10" />
+      <text class="panel-title" x="24" y="34">random.int + Array.from</text>
+      <g class="badge warn">
+        <rect x="434" y="19" width="122" height="22" rx="11" />
+        <text x="495" y="34" text-anchor="middle">要素が残って停止</text>
+      </g>
+      <g class="cell">
+        <rect x="24" y="52" width="72" height="54" rx="7" />
+        <text class="cell-sub" x="60" y="71" text-anchor="middle">length</text>
+        <text class="cell-val" x="60" y="94" text-anchor="middle">3</text>
+      </g>
+      <g class="cell">
+        <rect x="104" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="137" y="71" text-anchor="middle">[0]</text>
+        <text class="cell-val" x="137" y="94" text-anchor="middle">1</text>
+      </g>
+      <g class="cell">
+        <rect x="178" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="211" y="71" text-anchor="middle">[1]</text>
+        <text class="cell-val" x="211" y="94" text-anchor="middle">1</text>
+      </g>
+      <g class="cell">
+        <rect x="252" y="52" width="66" height="54" rx="7" />
+        <text class="cell-sub" x="285" y="71" text-anchor="middle">[2]</text>
+        <text class="cell-val" x="285" y="94" text-anchor="middle">101</text>
+      </g>
+      <line
+        class="arrow"
+        x1="330"
+        y1="79"
+        x2="362"
+        y2="79"
+        marker-end="url(#vitest-shrink-many-arrow)"
+      />
+      <g class="result warn">
+        <rect x="374" y="52" width="182" height="54" rx="7" />
+        <text class="result-sub" x="465" y="71" text-anchor="middle">余分な 2 要素が残る</text>
+        <text class="result-val" x="465" y="94" text-anchor="middle">[1, 1, 101]</text>
+      </g>
+
+      <rect class="panel accent" x="10" y="142" width="560" height="116" rx="10" />
+      <text class="panel-title" x="24" y="166">random.many('sizes', ...)</text>
+      <g class="badge accent">
+        <rect x="434" y="151" width="122" height="22" rx="11" />
+        <text x="495" y="166" text-anchor="middle">最小ケース到達</text>
+      </g>
+      <g class="cell dropped">
+        <rect x="24" y="184" width="92" height="54" rx="7" />
+        <text class="cell-sub" x="70" y="203" text-anchor="middle">削除済み</text>
+        <text class="cell-val" x="70" y="226" text-anchor="middle">40</text>
+      </g>
+      <g class="cell dropped">
+        <rect x="124" y="184" width="92" height="54" rx="7" />
+        <text class="cell-sub" x="170" y="203" text-anchor="middle">削除済み</text>
+        <text class="cell-val" x="170" y="226" text-anchor="middle">20</text>
+      </g>
+      <g class="cell accent">
+        <rect x="224" y="184" width="94" height="54" rx="7" />
+        <text class="cell-sub" x="271" y="203" text-anchor="middle">要素 3</text>
+        <text class="cell-val" x="271" y="226" text-anchor="middle">101</text>
+      </g>
+      <line
+        class="arrow"
+        x1="330"
+        y1="211"
+        x2="362"
+        y2="211"
+        marker-end="url(#vitest-shrink-many-arrow)"
+      />
+      <g class="result accent">
+        <rect x="374" y="184" width="182" height="54" rx="7" />
+        <text class="result-sub" x="465" y="203" text-anchor="middle">Keep: examples 出力</text>
+        <text class="result-val" x="465" y="226" text-anchor="middle">[101]</text>
+      </g>
+    </g>
+  </svg>
+  <p class="vitest-shrink-many-desc d1">
+    どちらも同じ <code>[40, 20, 101]</code> で失敗した状態です。上は先頭の
+    <code>length</code> で個数を決めており、下は <code>many</code> が要素ごとの区切りを記録しています。
+  </p>
+  <p class="vitest-shrink-many-desc d2">
+    上は <code>length</code> を <code>3 → 2</code> に減らすと末尾の <code>101</code>
+    が消えてテストが通るため却下されます。下は先頭の <code>40</code>
+    だけを削って <code>[20, 101]</code> にでき、そのまま採用されます。
+  </p>
+  <p class="vitest-shrink-many-desc d3">
+    上は手前の値を小さくしても <code>[1, 1, 101]</code> で止まりますが、下は
+    <code>20</code> も削って最小の <code>[101]</code> まで絞り込めます。
+  </p>
+  <figcaption>
+    末尾の要素 101 で失敗する配列に対する Shrinking の比較（ステップを切り替えて確認）
+  </figcaption>
+</figure>

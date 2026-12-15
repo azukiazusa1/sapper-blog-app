@@ -1,0 +1,528 @@
+<figure class="vitest-shrink-span">
+  <style>
+    .vitest-shrink-span {
+      --vss-fg: #292524;
+      --vss-muted: #78716c;
+      --vss-surface: #fafaf9;
+      --vss-card: #ffffff;
+      --vss-border: #d6d3d1;
+      --vss-accent: var(--color-accent, oklch(52% 0.086 182));
+      --vss-accent-bg: oklch(95% 0.03 182);
+      --vss-warn-bg: #fef3c7;
+      --vss-warn-border: #d97706;
+      --vss-warn-fg: #92400e;
+      --vss-dropped-bg: #f5f5f4;
+      margin: 1.5rem 0;
+      color: var(--vss-fg);
+    }
+    html.dark .vitest-shrink-span {
+      --vss-fg: #e7e5e4;
+      --vss-muted: #a8a29e;
+      --vss-surface: #292524;
+      --vss-card: #1c1917;
+      --vss-border: #57534e;
+      --vss-accent: var(--color-accent-light, oklch(78% 0.133 182));
+      --vss-accent-bg: oklch(30% 0.04 182);
+      --vss-warn-bg: #451a03;
+      --vss-warn-border: #f59e0b;
+      --vss-warn-fg: #fde68a;
+      --vss-dropped-bg: #262220;
+    }
+    .vitest-shrink-span-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.875rem;
+    }
+    .vitest-shrink-span-steps label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--vss-border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .vitest-shrink-span-steps label:has(:checked) {
+      border-color: var(--vss-accent);
+      color: var(--vss-accent);
+      font-weight: 700;
+    }
+    .vitest-shrink-span-steps label:has(:focus-visible) {
+      outline: 2px solid var(--vss-accent);
+      outline-offset: 2px;
+    }
+    .vitest-shrink-span-steps input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vitest-shrink-span svg {
+      display: block;
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .vitest-shrink-span .panel {
+      fill: var(--vss-card);
+      stroke: var(--vss-border);
+      stroke-width: 1.5;
+    }
+    .vitest-shrink-span .panel.accent {
+      stroke: var(--vss-accent);
+    }
+    .vitest-shrink-span .panel-title {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--vss-fg);
+    }
+    .vitest-shrink-span .group-box {
+      fill: none;
+      stroke: var(--vss-border);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .vitest-shrink-span .group-box.accent {
+      stroke: var(--vss-accent);
+      stroke-dasharray: none;
+    }
+    .vitest-shrink-span .group-box.dropped {
+      stroke: var(--vss-border);
+      opacity: 0.5;
+    }
+    .vitest-shrink-span .group-label {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: var(--vss-muted);
+    }
+    .vitest-shrink-span .group-label.accent {
+      fill: var(--vss-accent);
+    }
+    .vitest-shrink-span .cell rect {
+      fill: var(--vss-surface);
+      stroke: var(--vss-border);
+      stroke-width: 1.4;
+    }
+    .vitest-shrink-span .cell.accent rect {
+      fill: var(--vss-accent-bg);
+      stroke: var(--vss-accent);
+    }
+    .vitest-shrink-span .cell.warn rect {
+      fill: var(--vss-warn-bg);
+      stroke: var(--vss-warn-border);
+    }
+    .vitest-shrink-span .cell.dropped rect {
+      fill: var(--vss-dropped-bg);
+      stroke: var(--vss-border);
+      stroke-dasharray: 4 3;
+      opacity: 0.6;
+    }
+    .vitest-shrink-span .cell-sub {
+      font-size: 10.5px;
+      fill: var(--vss-muted);
+    }
+    .vitest-shrink-span .cell-val {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--vss-fg);
+    }
+    .vitest-shrink-span .cell.dropped .cell-sub {
+      fill: var(--vss-muted);
+    }
+    .vitest-shrink-span .cell.dropped .cell-val {
+      fill: var(--vss-muted);
+      text-decoration: line-through;
+    }
+    .vitest-shrink-span .cell.warn .cell-val,
+    .vitest-shrink-span .cell.warn .cell-sub {
+      fill: var(--vss-warn-fg);
+    }
+    .vitest-shrink-span .badge rect {
+      fill: var(--vss-surface);
+      stroke: var(--vss-border);
+      stroke-width: 1.2;
+    }
+    .vitest-shrink-span .badge.accent rect {
+      fill: var(--vss-accent-bg);
+      stroke: var(--vss-accent);
+    }
+    .vitest-shrink-span .badge.warn rect {
+      fill: var(--vss-warn-bg);
+      stroke: var(--vss-warn-border);
+    }
+    .vitest-shrink-span .badge text {
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--vss-fg);
+    }
+    .vitest-shrink-span .badge.accent text {
+      fill: var(--vss-accent);
+    }
+    .vitest-shrink-span .badge.warn text {
+      fill: var(--vss-warn-fg);
+    }
+    .vitest-shrink-span .arrow {
+      stroke: var(--vss-muted);
+      stroke-width: 1.8;
+      fill: none;
+    }
+    .vitest-shrink-span .result rect {
+      fill: var(--vss-surface);
+      stroke: var(--vss-border);
+      stroke-width: 1.5;
+    }
+    .vitest-shrink-span .result.accent rect {
+      fill: var(--vss-accent-bg);
+      stroke: var(--vss-accent);
+    }
+    .vitest-shrink-span .result.warn rect {
+      fill: var(--vss-warn-bg);
+      stroke: var(--vss-warn-border);
+    }
+    .vitest-shrink-span .result-sub {
+      font-size: 10.5px;
+      fill: var(--vss-muted);
+    }
+    .vitest-shrink-span .result-val {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 12px;
+      font-weight: 700;
+      fill: var(--vss-fg);
+    }
+    .vitest-shrink-span .result.warn .result-val,
+    .vitest-shrink-span .result.warn .result-sub {
+      fill: var(--vss-warn-fg);
+    }
+    .vitest-shrink-span .stage {
+      display: none;
+    }
+    .vitest-shrink-span:has([value="1"]:checked) .stage.s1,
+    .vitest-shrink-span:has([value="2"]:checked) .stage.s2,
+    .vitest-shrink-span:has([value="3"]:checked) .stage.s3 {
+      display: block;
+    }
+    .vitest-shrink-span-desc {
+      display: none;
+      min-height: 3.4em;
+      margin: 0.75rem auto 0;
+      max-width: 580px;
+      font-size: 0.9rem;
+    }
+    .vitest-shrink-span:has([value="1"]:checked) .vitest-shrink-span-desc.d1,
+    .vitest-shrink-span:has([value="2"]:checked) .vitest-shrink-span-desc.d2,
+    .vitest-shrink-span:has([value="3"]:checked) .vitest-shrink-span-desc.d3 {
+      display: block;
+    }
+    .vitest-shrink-span figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--vss-muted);
+    }
+  </style>
+  <div class="vitest-shrink-span-steps">
+    <label>
+      <input type="radio" name="vitest-shrink-span-step" value="1" checked />
+      1. Failure
+    </label>
+    <label>
+      <input type="radio" name="vitest-shrink-span-step" value="2" />
+      2. Try removing values
+    </label>
+    <label>
+      <input type="radio" name="vitest-shrink-span-step" value="3" />
+      3. Shrunk output
+    </label>
+  </div>
+  <svg
+    viewBox="0 0 580 292"
+    role="img"
+    aria-labelledby="vitest-shrink-span-title"
+  >
+    <title id="vitest-shrink-span-title">
+      Comparison of how the random tape for two users and the generated objects change during shrinking, without and with random.span
+    </title>
+    <defs>
+      <marker
+        id="vitest-shrink-span-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+      </marker>
+    </defs>
+
+    <!-- Step 1: Initial failure -->
+    <g class="stage s1">
+      <rect class="panel" x="10" y="10" width="560" height="122" rx="10" />
+      <text class="panel-title" x="24" y="34">No span (createUser)</text>
+      <g class="badge">
+        <rect x="460" y="19" width="96" height="22" rx="11" />
+        <text x="508" y="34" text-anchor="middle">no grouping</text>
+      </g>
+      <g class="cell">
+        <rect x="24" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="58" y="75" text-anchor="middle">name 1</text>
+        <text class="cell-val" x="58" y="98" text-anchor="middle">Alice</text>
+      </g>
+      <g class="cell">
+        <rect x="98" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="132" y="75" text-anchor="middle">age 1</text>
+        <text class="cell-val" x="132" y="98" text-anchor="middle">35</text>
+      </g>
+      <g class="cell">
+        <rect x="172" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="206" y="75" text-anchor="middle">name 2</text>
+        <text class="cell-val" x="206" y="98" text-anchor="middle">Carol</text>
+      </g>
+      <g class="cell">
+        <rect x="246" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="280" y="75" text-anchor="middle">age 2</text>
+        <text class="cell-val" x="280" y="98" text-anchor="middle">51</text>
+      </g>
+      <line
+        class="arrow"
+        x1="326"
+        y1="84"
+        x2="354"
+        y2="84"
+        marker-end="url(#vitest-shrink-span-arrow)"
+      />
+      <g class="result">
+        <rect x="364" y="52" width="192" height="64" rx="7" />
+        <text class="result-val" x="460" y="76" text-anchor="middle">{ name: 'Alice', age: 35 }</text>
+        <text class="result-val" x="460" y="99" text-anchor="middle">{ name: 'Carol', age: 51 }</text>
+      </g>
+
+      <rect class="panel accent" x="10" y="146" width="560" height="136" rx="10" />
+      <text class="panel-title" x="24" y="170">random.span('user', ...)</text>
+      <g class="badge accent">
+        <rect x="442" y="155" width="114" height="22" rx="11" />
+        <text x="499" y="170" text-anchor="middle">per-user blocks</text>
+      </g>
+      <rect class="group-box" x="20" y="188" width="144" height="80" rx="9" />
+      <text class="group-label" x="30" y="203">span('user')</text>
+      <g class="cell">
+        <rect x="28" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="58" y="227" text-anchor="middle">name</text>
+        <text class="cell-val" x="58" y="248" text-anchor="middle">Alice</text>
+      </g>
+      <g class="cell">
+        <rect x="96" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="126" y="227" text-anchor="middle">age</text>
+        <text class="cell-val" x="126" y="248" text-anchor="middle">35</text>
+      </g>
+      <rect class="group-box" x="172" y="188" width="144" height="80" rx="9" />
+      <text class="group-label" x="182" y="203">span('user')</text>
+      <g class="cell">
+        <rect x="180" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="210" y="227" text-anchor="middle">name</text>
+        <text class="cell-val" x="210" y="248" text-anchor="middle">Carol</text>
+      </g>
+      <g class="cell">
+        <rect x="248" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="278" y="227" text-anchor="middle">age</text>
+        <text class="cell-val" x="278" y="248" text-anchor="middle">51</text>
+      </g>
+      <line
+        class="arrow"
+        x1="326"
+        y1="228"
+        x2="354"
+        y2="228"
+        marker-end="url(#vitest-shrink-span-arrow)"
+      />
+      <g class="result">
+        <rect x="364" y="196" width="192" height="64" rx="7" />
+        <text class="result-val" x="460" y="220" text-anchor="middle">{ name: 'Alice', age: 35 }</text>
+        <text class="result-val" x="460" y="243" text-anchor="middle">{ name: 'Carol', age: 51 }</text>
+      </g>
+    </g>
+
+    <!-- Step 2: Try removing -->
+    <g class="stage s2">
+      <rect class="panel" x="10" y="10" width="560" height="122" rx="10" />
+      <text class="panel-title" x="24" y="34">No span (createUser)</text>
+      <g class="badge warn">
+        <rect x="434" y="19" width="122" height="22" rx="11" />
+        <text x="495" y="34" text-anchor="middle">values shift</text>
+      </g>
+      <g class="cell dropped">
+        <rect x="24" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="58" y="75" text-anchor="middle">removed</text>
+        <text class="cell-val" x="58" y="98" text-anchor="middle">Alice</text>
+      </g>
+      <g class="cell warn">
+        <rect x="98" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="132" y="75" text-anchor="middle">→ name 1</text>
+        <text class="cell-val" x="132" y="98" text-anchor="middle">35?</text>
+      </g>
+      <g class="cell warn">
+        <rect x="172" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="206" y="75" text-anchor="middle">→ age 1</text>
+        <text class="cell-val" x="206" y="98" text-anchor="middle">Carol?</text>
+      </g>
+      <g class="cell warn">
+        <rect x="246" y="56" width="68" height="56" rx="7" />
+        <text class="cell-sub" x="280" y="75" text-anchor="middle">→ name 2</text>
+        <text class="cell-val" x="280" y="98" text-anchor="middle">51?</text>
+      </g>
+      <line
+        class="arrow"
+        x1="326"
+        y1="84"
+        x2="354"
+        y2="84"
+        marker-end="url(#vitest-shrink-span-arrow)"
+      />
+      <g class="result warn">
+        <rect x="364" y="52" width="192" height="64" rx="7" />
+        <text class="result-sub" x="460" y="74" text-anchor="middle">age value read as name</text>
+        <text class="result-val" x="460" y="98" text-anchor="middle">values rewritten</text>
+      </g>
+
+      <rect class="panel accent" x="10" y="146" width="560" height="136" rx="10" />
+      <text class="panel-title" x="24" y="170">random.span('user', ...)</text>
+      <g class="badge accent">
+        <rect x="424" y="155" width="132" height="22" rx="11" />
+        <text x="490" y="170" text-anchor="middle">removes 1 user</text>
+      </g>
+      <rect class="group-box dropped" x="20" y="188" width="144" height="80" rx="9" />
+      <text class="group-label" x="30" y="203">span('user') removed</text>
+      <g class="cell dropped">
+        <rect x="28" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="58" y="227" text-anchor="middle">name</text>
+        <text class="cell-val" x="58" y="248" text-anchor="middle">Alice</text>
+      </g>
+      <g class="cell dropped">
+        <rect x="96" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="126" y="227" text-anchor="middle">age</text>
+        <text class="cell-val" x="126" y="248" text-anchor="middle">35</text>
+      </g>
+      <rect class="group-box accent" x="172" y="188" width="144" height="80" rx="9" />
+      <text class="group-label accent" x="182" y="203">span('user')</text>
+      <g class="cell accent">
+        <rect x="180" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="210" y="227" text-anchor="middle">name</text>
+        <text class="cell-val" x="210" y="248" text-anchor="middle">Carol</text>
+      </g>
+      <g class="cell accent">
+        <rect x="248" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="278" y="227" text-anchor="middle">age</text>
+        <text class="cell-val" x="278" y="248" text-anchor="middle">51</text>
+      </g>
+      <line
+        class="arrow"
+        x1="326"
+        y1="228"
+        x2="354"
+        y2="228"
+        marker-end="url(#vitest-shrink-span-arrow)"
+      />
+      <g class="result accent">
+        <rect x="364" y="196" width="192" height="64" rx="7" />
+        <text class="result-sub" x="460" y="218" text-anchor="middle">later values stay intact</text>
+        <text class="result-val" x="460" y="242" text-anchor="middle">{ name: 'Carol', age: 51 }</text>
+      </g>
+    </g>
+
+    <!-- Step 3: Final Keep output -->
+    <g class="stage s3">
+      <rect class="panel" x="10" y="10" width="560" height="122" rx="10" />
+      <text class="panel-title" x="24" y="34">No span (createUser)</text>
+      <g class="badge warn">
+        <rect x="444" y="19" width="112" height="22" rx="11" />
+        <text x="500" y="34" text-anchor="middle">no labels</text>
+      </g>
+      <g class="cell">
+        <rect x="24" y="56" width="290" height="56" rx="7" />
+        <text class="cell-sub" x="169" y="75" text-anchor="middle">hard to shrink, no labels</text>
+        <text class="cell-val" x="169" y="98" text-anchor="middle">Keep: seeds: ['46f0...:AQEA...']</text>
+      </g>
+      <line
+        class="arrow"
+        x1="326"
+        y1="84"
+        x2="354"
+        y2="84"
+        marker-end="url(#vitest-shrink-span-arrow)"
+      />
+      <g class="result warn">
+        <rect x="364" y="52" width="192" height="64" rx="7" />
+        <text class="result-sub" x="460" y="74" text-anchor="middle">unreadable tape format</text>
+        <text class="result-val" x="460" y="98" text-anchor="middle">pinned with seeds</text>
+      </g>
+
+      <rect class="panel accent" x="10" y="146" width="560" height="136" rx="10" />
+      <text class="panel-title" x="24" y="170">random.span('user', ...)</text>
+      <g class="badge accent">
+        <rect x="434" y="155" width="122" height="22" rx="11" />
+        <text x="495" y="170" text-anchor="middle">examples output</text>
+      </g>
+      <rect class="group-box dropped" x="20" y="188" width="144" height="80" rx="9" />
+      <text class="group-label" x="30" y="203">removed</text>
+      <g class="cell dropped">
+        <rect x="28" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="58" y="227" text-anchor="middle">name</text>
+        <text class="cell-val" x="58" y="248" text-anchor="middle">Alice</text>
+      </g>
+      <g class="cell dropped">
+        <rect x="96" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="126" y="227" text-anchor="middle">age</text>
+        <text class="cell-val" x="126" y="248" text-anchor="middle">35</text>
+      </g>
+      <rect class="group-box accent" x="172" y="188" width="144" height="80" rx="9" />
+      <text class="group-label accent" x="182" y="203">span('user')</text>
+      <g class="cell accent">
+        <rect x="180" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="210" y="227" text-anchor="middle">first</text>
+        <text class="cell-val" x="210" y="248" text-anchor="middle">Alice</text>
+      </g>
+      <g class="cell accent">
+        <rect x="248" y="210" width="60" height="50" rx="6" />
+        <text class="cell-sub" x="278" y="227" text-anchor="middle">min</text>
+        <text class="cell-val" x="278" y="248" text-anchor="middle">51</text>
+      </g>
+      <line
+        class="arrow"
+        x1="326"
+        y1="228"
+        x2="354"
+        y2="228"
+        marker-end="url(#vitest-shrink-span-arrow)"
+      />
+      <g class="result accent">
+        <rect x="364" y="196" width="192" height="64" rx="7" />
+        <text class="result-sub" x="460" y="218" text-anchor="middle">Keep: examples</text>
+        <text class="result-val" x="460" y="242" text-anchor="middle">{ name: 'Alice', age: 51 }</text>
+      </g>
+    </g>
+  </svg>
+  <p class="vitest-shrink-span-desc d1">
+    The test failed after calling <code>createUser</code> twice. In the top, the 4 random values sit in a
+    single row, while in the bottom <code>span('user')</code> records two groups.
+  </p>
+  <p class="vitest-shrink-span-desc d2">
+    In the top, removing just the first value shifts every later value one position left, so the value
+    meant for <code>age</code> is read as <code>name</code> and even the following user is rewritten.
+    The bottom removes one user's block as a whole, so the second user's values stay the same.
+  </p>
+  <p class="vitest-shrink-span-desc d3">
+    The bottom further simplifies the remaining <code>name</code> to the first candidate,
+    <code>'Alice'</code>, and can print it on the <code>Keep</code> line in the human-readable
+    <code>examples</code> format.
+  </p>
+  <figcaption>
+    How shrinking and the Keep output differ with and without span (switch steps to compare)
+  </figcaption>
+</figure>
