@@ -1,6 +1,23 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { createHtmlReport } from "axe-html-reporter";
+
+/**
+ * フェードインなどのアニメーションの途中でチェックすると、
+ * 半透明の文字を低コントラストと判定してしまうため、
+ * 終わりのあるアニメーションが終わるまで待つ。
+ */
+const waitForAnimations = async (page: Page) => {
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
+};
 
 const testPaths = [
   {
@@ -16,7 +33,7 @@ const testPaths = [
     disableRules: ["label", "link-in-text-block"],
   },
   {
-    path: "/blog/shorts/1UDPiygMqSrFihISpf4Mln/",
+    path: "/blog/shorts/1UDPiygMqSrFihISpf4Mln",
     disableRules: [],
   },
   {
@@ -35,7 +52,9 @@ const testPaths = [
 
 for (const { path, disableRules } of testPaths) {
   test(`a11y: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`http://localhost:3000${path}`);
+    await waitForAnimations(page);
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -55,8 +74,9 @@ for (const { path, disableRules } of testPaths) {
   });
 
   test(`a11y: ${path} (dark)`, async ({ page }) => {
-    page.emulateMedia({ colorScheme: "dark" });
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
     await page.goto(`http://localhost:3000${path}`);
+    await waitForAnimations(page);
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

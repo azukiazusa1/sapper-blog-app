@@ -3,6 +3,7 @@
   import author from "../../assets/images/azukiazusa.jpeg";
   import TwitterIcon from "../../components/Icons/Twitter.svelte";
   import { fly, fade } from "svelte/transition";
+  import { prefersReducedMotion } from "svelte/motion";
   import { onMount } from "svelte";
   import { tick } from "svelte";
   import GitHub from "../../components/Icons/GitHub.svelte";
@@ -116,7 +117,10 @@
   {#if visible}
     <div
       class="grid lg:grid-cols-12 gap-8 lg:gap-12"
-      in:fade={{ delay: 100, duration: 600 }}
+      in:fade={{
+        delay: prefersReducedMotion.current ? 0 : 100,
+        duration: prefersReducedMotion.current ? 0 : 600,
+      }}
     >
       <!-- Profile sidebar -->
       <div class="lg:col-span-4">
@@ -158,26 +162,26 @@
             class="mb-6 space-y-3 font-mono text-sm text-stone-600 dark:text-stone-400"
           >
             <div class="flex items-center gap-2">
-              <span class="text-stone-400 dark:text-stone-500">frontend</span>
+              <span class="text-stone-500 dark:text-stone-400">frontend</span>
               <span class="ml-auto text-stone-800 dark:text-stone-200"
                 >expert</span
               >
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-stone-400 dark:text-stone-500">blogging</span>
+              <span class="text-stone-500 dark:text-stone-400">blogging</span>
               <span class="ml-auto text-stone-800 dark:text-stone-200"
                 >weekly</span
               >
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-stone-400 dark:text-stone-500">mahjong</span>
+              <span class="text-stone-500 dark:text-stone-400">mahjong</span>
               <span
                 class="ml-auto font-medium text-stone-900 dark:text-stone-100"
                 >enabled</span
               >
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-stone-400 dark:text-stone-500">poker</span>
+              <span class="text-stone-500 dark:text-stone-400">poker</span>
               <span
                 class="ml-auto font-medium text-stone-900 dark:text-stone-100"
                 >active</span
@@ -234,7 +238,7 @@
                 class="h-3 w-3 rounded-full bg-stone-200 dark:bg-stone-700"
               ></div>
             </div>
-            <span class="font-mono text-xs text-stone-400 dark:text-stone-500">
+            <span class="font-mono text-xs text-stone-500 dark:text-stone-400">
               azukiazusa1 — interview
             </span>
           </div>
@@ -249,7 +253,10 @@
                 {#if message.type === "question"}
                   <div
                     class="flex justify-end"
-                    in:fly={{ y: 10, duration: 300 }}
+                    in:fly={{
+                      y: 10,
+                      duration: prefersReducedMotion.current ? 0 : 300,
+                    }}
                   >
                     <div class="max-w-[80%]">
                       <div
@@ -258,7 +265,7 @@
                         {message.text}
                       </div>
                       <div
-                        class="mt-1 text-right font-mono text-xs text-stone-400 dark:text-stone-500"
+                        class="mt-1 text-right font-mono text-xs text-stone-500 dark:text-stone-400"
                       >
                         you
                       </div>
@@ -267,7 +274,10 @@
                 {:else}
                   <div
                     class="flex items-start gap-3"
-                    in:fly={{ y: 10, duration: 300 }}
+                    in:fly={{
+                      y: 10,
+                      duration: prefersReducedMotion.current ? 0 : 300,
+                    }}
                   >
                     <img
                       src={author}
@@ -283,7 +293,7 @@
                         {message.text}
                       </div>
                       <div
-                        class="mt-1 font-mono text-xs text-stone-400 dark:text-stone-500"
+                        class="mt-1 font-mono text-xs text-stone-500 dark:text-stone-400"
                       >
                         azukiazusa1
                       </div>
@@ -294,7 +304,10 @@
                 {#if message.type === "question"}
                   <div
                     class="flex justify-end"
-                    in:fly={{ y: 10, duration: 300 }}
+                    in:fly={{
+                      y: 10,
+                      duration: prefersReducedMotion.current ? 0 : 300,
+                    }}
                   >
                     <div class="max-w-[80%]">
                       <div
@@ -303,7 +316,7 @@
                         {displayedTexts[i]}<span class="typing-cursor"></span>
                       </div>
                       <div
-                        class="mt-1 text-right font-mono text-xs text-stone-400 dark:text-stone-500"
+                        class="mt-1 text-right font-mono text-xs text-stone-500 dark:text-stone-400"
                       >
                         you
                       </div>
@@ -312,7 +325,10 @@
                 {:else}
                   <div
                     class="flex items-start gap-3"
-                    in:fly={{ y: 10, duration: 300 }}
+                    in:fly={{
+                      y: 10,
+                      duration: prefersReducedMotion.current ? 0 : 300,
+                    }}
                   >
                     <img
                       src={author}
@@ -328,7 +344,7 @@
                         {displayedTexts[i]}<span class="typing-cursor"></span>
                       </div>
                       <div
-                        class="mt-1 font-mono text-xs text-stone-400 dark:text-stone-500"
+                        class="mt-1 font-mono text-xs text-stone-500 dark:text-stone-400"
                       >
                         azukiazusa1
                       </div>
@@ -344,7 +360,7 @@
                 <div class="typing-dot" style="animation-delay: 150ms"></div>
                 <div class="typing-dot" style="animation-delay: 300ms"></div>
                 <span
-                  class="ml-2 font-mono text-xs text-stone-400 dark:text-stone-500"
+                  class="ml-2 font-mono text-xs text-stone-500 dark:text-stone-400"
                 >
                   {m.aboutProcessingData()}
                 </span>
@@ -356,7 +372,10 @@
         <!-- CTA -->
         <div
           class="rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 px-8 py-6"
-          in:fade={{ delay: 800, duration: 600 }}
+          in:fade={{
+            delay: prefersReducedMotion.current ? 0 : 800,
+            duration: prefersReducedMotion.current ? 0 : 600,
+          }}
         >
           <h2
             class="mb-4 border-b border-stone-200 pb-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-stone-500 dark:border-stone-700 dark:text-stone-400"
