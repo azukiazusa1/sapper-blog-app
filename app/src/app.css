@@ -72,6 +72,7 @@
   }
 
   :where(:root) {
+    color-scheme: light dark;
     /* 汎用的な文章の折り返し指定 */
     overflow-wrap: anywhere;
     line-break: strict;
@@ -79,6 +80,14 @@
     text-autospace: normal;
     /* 約物スペースの自動除去 */
     text-spacing-trim: trim-start;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light only;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   :where(
