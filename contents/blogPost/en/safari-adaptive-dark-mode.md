@@ -5,7 +5,7 @@ slug: "safari-adaptive-dark-mode"
 about: "Safari 27.3 introduced Adaptive Dark Mode, which automatically renders light websites that lack dark mode support in a dark color scheme. This article explains how it works, tests it in Safari 27.4, and outlines how websites should respond."
 createdAt: "2026-12-16T19:30+09:00"
 updatedAt: "2026-12-16T19:30+09:00"
-tags: ["CSS", "", "Safari"]
+tags: ["CSS", "Safari"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/b4IMkjEn87HMu0RTDkMSb/d2c6cac037981e77598316c453e58f0f/satellite_jinkoueisei_6110-768x574.png"
   title: "人工衛星のイラスト"
