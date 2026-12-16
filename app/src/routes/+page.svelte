@@ -67,59 +67,63 @@
 
         <div class="hidden gap-6 lg:grid lg:grid-cols-2">
           {#if featuredLatest}
+            <!-- カード全体をクリックできるように、タイトルのリンクを ::after でカードいっぱいに広げる。
+                 タグも <a> なので、カード全体を <a> で囲むとリンクが入れ子になる。
+                 サムネイルは view-transition-name で重なり順を持つので、::after に z-10 を付けてその上に出す -->
             <article
-              class="group col-span-2 flex min-w-0 overflow-hidden rounded-lg border border-stone-200 bg-stone-50 dark:border-stone-700 dark:bg-stone-950"
+              class="group relative col-span-2 flex min-w-0 overflow-hidden rounded-lg border border-stone-200 bg-stone-50 dark:border-stone-700 dark:bg-stone-950"
             >
-              <a
-                href={localizeHref(`/blog/${featuredLatest.slug}`)}
-                class="flex w-full min-w-0"
-              >
-                <div class="min-w-0 flex-1 p-6">
-                  <div class="mb-4 flex items-center gap-3">
-                    <div
-                      class="inline-flex items-center gap-1 font-mono text-xs font-medium text-stone-400 dark:text-stone-500"
-                    >
-                      <Time date={featuredLatest.createdAt} />
-                    </div>
-                    <span
-                      class="font-mono text-xs font-medium tracking-[0.2em] uppercase text-stone-500 dark:text-stone-400"
-                    >
-                      Feature
-                    </span>
-                  </div>
-
-                  <h3
-                    class="mb-4 text-2xl leading-tight font-bold transition-colors dark:text-white"
-                    style="font-family: var(--font-display)"
+              <div class="min-w-0 flex-1 p-6">
+                <div class="mb-4 flex items-center gap-3">
+                  <div
+                    class="inline-flex items-center gap-1 font-mono text-xs font-medium text-stone-400 dark:text-stone-500"
                   >
-                    {featuredLatest.title}
-                  </h3>
-
-                  <p
-                    class="mb-6 line-clamp-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400"
-                  >
-                    {featuredLatest.about}
-                  </p>
-
-                  <div class="flex flex-wrap gap-2">
-                    {#each featuredLatest.tagsCollection ? featuredLatest.tagsCollection.items : [] as tag (tag.slug)}
-                      <Tag name={tag.name} slug={tag.slug} />
-                    {/each}
+                    <Time date={featuredLatest.createdAt} />
                   </div>
+                  <span
+                    class="font-mono text-xs font-medium tracking-[0.2em] uppercase text-stone-500 dark:text-stone-400"
+                  >
+                    Feature
+                  </span>
                 </div>
 
-                <div class="w-[44%] shrink-0 self-stretch overflow-hidden">
-                  <Image
-                    slug={featuredLatest.slug}
-                    alt={featuredLatest.thumbnail.title}
-                    src={featuredLatest.thumbnail.url}
-                    width={600}
-                    height={450}
-                    lazy={false}
-                    class="h-full w-full object-cover"
-                  />
+                <h3
+                  class="mb-4 text-2xl leading-tight font-bold transition-colors dark:text-white"
+                  style="font-family: var(--font-display)"
+                >
+                  <a
+                    href={localizeHref(`/blog/${featuredLatest.slug}`)}
+                    class="after:absolute after:inset-0 after:z-10 after:rounded-lg"
+                    >{featuredLatest.title}</a
+                  >
+                </h3>
+
+                <p
+                  class="mb-6 line-clamp-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400"
+                >
+                  {featuredLatest.about}
+                </p>
+
+                <div
+                  class="pointer-events-none relative z-20 flex flex-wrap gap-2 [&>a]:pointer-events-auto"
+                >
+                  {#each featuredLatest.tagsCollection ? featuredLatest.tagsCollection.items : [] as tag (tag.slug)}
+                    <Tag name={tag.name} slug={tag.slug} />
+                  {/each}
                 </div>
-              </a>
+              </div>
+
+              <div class="w-[44%] shrink-0 self-stretch overflow-hidden">
+                <Image
+                  slug={featuredLatest.slug}
+                  alt={featuredLatest.thumbnail.title}
+                  src={featuredLatest.thumbnail.url}
+                  width={600}
+                  height={450}
+                  lazy={false}
+                  class="h-full w-full object-cover"
+                />
+              </div>
             </article>
           {/if}
 
