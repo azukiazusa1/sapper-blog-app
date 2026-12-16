@@ -59,11 +59,11 @@ Adaptive Dark Mode は、ダークモードに対応していない明るいペ�
 
 バナー右側の「適応型ダークモードを試す…」をクリックすると、案内のダイアログが表示されます。
 
-![Safari 27.4 で明るいページを開き、「適応型ダークモードを試す…」を選んだときに表示される案内ダイアログ](safari-adaptive-dark-mode-prompt.jpg)
+![Safari 27.4 で明るいページを開き、「適応型ダークモードを試す…」を選んだときに表示される案内ダイアログ](https://images.ctfassets.net/in6v9lxmm5c8/56nIekSdEEWyoza3W0Ckyb/529c7cd18f4e233a75f03715e8348f9f/safari-adaptive-dark-mode-1.jpg)
 
 ダイアログで「試してみる」を選ぶとプレビューが適用され、バナーの「オンのままにする」を選ぶことで Adaptive Dark Mode が有効になります。有効・無効やサイトごとの設定は、macOS では「Safari」>「設定」>「ウェブサイト」>「適応型ダークモード」から、iOS や iPadOS ではページメニューや設定アプリの Safari 項目から切り替えられます。
 
-![macOS 版 Safari の「設定」>「ウェブサイト」>「適応型ダークモード」の設定画面](safari-adaptive-dark-mode-macos-settings.png)
+![macOS 版 Safari の「設定」>「ウェブサイト」>「適応型ダークモード」の設定画面](https://images.ctfassets.net/in6v9lxmm5c8/1GEPpsoCoK9UAJqwdZOLHk/9814fec169ec12d560173f26bb64373e/safari-adaptive-dark-mode-2.png)
 
 macOS の設定画面では、現在開いている Web サイトごとにオン・オフを切り替えられるほか、画面下部の「これ以外のウェブサイトでのデフォルト設定」で全体の動作を指定できます。
 
@@ -119,7 +119,7 @@ Adaptive Dark Mode はすべてのページを一律に変換するわけでは�
 
 まずは `color-scheme` を宣言していない一般的な明るいサイトで、どの要素がどのように変化するかを確認します。元のライト表示（左）と Adaptive Dark Mode 適用後（右）を並べて比較したのが次の画像です。
 
-![明るいサイトの上部。左が元のライト表示、右が Adaptive Dark Mode 適用後](safari-adaptive-dark-mode-light-top.png)
+![明るいサイトの上部。左が元のライト表示、右が Adaptive Dark Mode 適用後](https://images.ctfassets.net/in6v9lxmm5c8/69ycEUqzEZZrXnhtn8m9D4/0e6ad83e31bd3c6c0d2450ef24131b2a/safari-adaptive-dark-mode-3.png)
 
 要素ごとに次のような違いが観測できました。
 
@@ -133,7 +133,7 @@ Adaptive Dark Mode はすべてのページを一律に変換するわけでは�
 
 続いて、ページ中段に配置したタイル背景画像、SVG アイコン、白背景付きのロゴ、カラー見本の変化を、元のライト表示（左）と適用後（右）で比較します。
 
-![タイル背景、SVG アイコン、白背景付きのロゴと mix-blend-mode、カラー見本の比較。左が元のライト表示、右が Adaptive Dark Mode 適用後](safari-adaptive-dark-mode-elements.png)
+![タイル背景、SVG アイコン、白背景付きのロゴと mix-blend-mode、カラー見本の比較。左が元のライト表示、右が Adaptive Dark Mode 適用後](https://images.ctfassets.net/in6v9lxmm5c8/1DEC869SGJcFQGLMmtCKIC/0cf67f71f3a566efe0ccd5d9aee22635/safari-adaptive-dark-mode-4.png)
 
 ここでも見落とせない挙動がいくつも確認できました。
 
@@ -144,7 +144,7 @@ Adaptive Dark Mode はすべてのページを一律に変換するわけでは�
 
 最後に、ページ下部の `<canvas>` 要素で描いた棒グラフとネイティブフォームコントロールを確認します。
 
-![Adaptive Dark Mode 適用後の canvas 要素とネイティブフォームコントロール](safari-adaptive-dark-mode-canvas-form.png)
+![Adaptive Dark Mode 適用後の canvas 要素とネイティブフォームコントロール](https://images.ctfassets.net/in6v9lxmm5c8/0zwprDtfDpSma0R0C9Ekg/ee79de187d838a72159db54c04e91ddb/safari-adaptive-dark-mode-5.png)
 
 `<canvas>` の棒グラフは一切変換されず、白い背景と黒いラベルのまま表示されました。一方で下部のニュースレター欄にある `<input type="email">`、`<select>`、`<input type="checkbox">` といったネイティブフォームコントロールは暗い外観に自動で揃っています。
 
@@ -152,7 +152,7 @@ Adaptive Dark Mode はすべてのページを一律に変換するわけでは�
 
 `color-scheme` を宣言せず、背景に `#0f172a`、文字に `#e2e8f0` を使った元々暗いデザインのページを表示してみましょう。
 
-![元々暗いデザインのページを Adaptive Dark Mode 有効の Safari 27.4 で表示した結果](safari-adaptive-dark-mode-dark.png)
+![元々暗いデザインのページを Adaptive Dark Mode 有効の Safari 27.4 で表示した結果](https://images.ctfassets.net/in6v9lxmm5c8/6WUTMf0hnA5b8UPKZTFxPd/28e4e8c708474b23bf3db6f30beb924f/safari-adaptive-dark-mode-6.png)
 
 配色は一切変更されず、意図したネイビー系のダークデザインと白いロゴがそのまま維持されました。ページの色解析によって「すでに暗いページ」と判定されたためです。
 
@@ -160,13 +160,13 @@ Adaptive Dark Mode はすべてのページを一律に変換するわけでは�
 
 ページ全体で自動変換を防ぎたい場合は、HTML で `<meta name="color-scheme" content="light only">` を指定するか、CSS で `:root { color-scheme: light only; }` を宣言します。
 
-![color-scheme: light only を宣言した明るいページを Adaptive Dark Mode 有効の Safari 27.4 で表示した結果。元のライト表示がそのまま維持されている](safari-adaptive-dark-mode-light-only.png)
+![color-scheme: light only を宣言した明るいページを Adaptive Dark Mode 有効の Safari 27.4 で表示した結果。元のライト表示がそのまま維持されている](https://images.ctfassets.net/in6v9lxmm5c8/4CoTLEFisj61DQlk74Q5Uo/7b6f4401edab5f674519c2853f98257b/safari-adaptive-dark-mode-7.png)
 
 HTML と CSS のどちらで宣言しても Adaptive Dark Mode による変換は一切行われず、元のライト表示がそのまま維持されました。なお、`only` を付けずに `light` 単体で宣言した場合は自動変換を防げず暗く変換されます。
 
 一方、「`color-scheme: light dark` を書けば自動変換を止められる」と考えてダーク用のスタイルを用意せずに `<meta name="color-scheme" content="light dark">` だけを宣言した場合は、次のような表示崩れが起こりえます。
 
-![ダーク用スタイルがないまま color-scheme: light dark を宣言した結果。UA デフォルトの暗い背景に暗い文字が同化している](safari-adaptive-dark-mode-declared-broken.png)
+![ダーク用スタイルがないまま color-scheme: light dark を宣言した結果。UA デフォルトの暗い背景に暗い文字が同化している](https://images.ctfassets.net/in6v9lxmm5c8/1XJZM1zCbPuBT7BdiNTVqn/3736ce3c84248254c6e4872eacebe298/safari-adaptive-dark-mode-8.png)
 
 Adaptive Dark Mode は発動しませんが、代わりにブラウザがページデフォルトの背景色（`Canvas`）を黒系に切り替えます。その結果、背景色を明示していない領域では黒い背景に暗い見出し文字（「本日のおすすめ」）が同化してほとんど読めなくなりました。一方でヒーローやカードのように背景色を固定指定している部分は白いままで、黒と白がちぐはぐに混ざっています。ダーク用スタイルを用意していないサイトに、オプトアウト目的で `light dark` を指定してはいけません。
 
@@ -185,7 +185,7 @@ CSS の `color-scheme` はページ全体だけでなく、特定の要素単位
 }
 ```
 
-![要素単位で color-scheme を指定した結果。会員ページは自前のダーク配色、トートバッグのカラー見本は元のベージュが維持されている](safari-adaptive-dark-mode-partial.png)
+![要素単位で color-scheme を指定した結果。会員ページは自前のダーク配色、トートバッグのカラー見本は元のベージュが維持されている](https://images.ctfassets.net/in6v9lxmm5c8/43C6HRntFyzodDaowbfWP1/5a87c861b6195df84af19601d442084c/safari-adaptive-dark-mode-9.png)
 
 ページ全体が Adaptive Dark Mode で暗く変換されている中でも、`color-scheme: light only` を付けた「トートバッグのカラー」見本は指定なしの「エコバッグのカラー」と違って元のベージュ（`#f5f5dc`）がそのまま保たれていることがわかります。
 

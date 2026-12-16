@@ -59,11 +59,11 @@ Adaptive Dark Mode is a feature that makes Safari automatically render light pag
 
 Clicking "Try Adaptive Dark Mode…" on the right side of the banner opens an introductory dialog.
 
-![The introductory dialog shown after opening a light page in Safari 27.4 and choosing "Try Adaptive Dark Mode…"](safari-adaptive-dark-mode-prompt.jpg)
+![The introductory dialog shown after opening a light page in Safari 27.4 and choosing "Try Adaptive Dark Mode…"](https://images.ctfassets.net/in6v9lxmm5c8/56nIekSdEEWyoza3W0Ckyb/529c7cd18f4e233a75f03715e8348f9f/safari-adaptive-dark-mode-1.jpg)
 
 Choosing "Try" in the dialog applies a preview, and choosing "Keep On" in the banner enables Adaptive Dark Mode. You can toggle it and configure per-site settings under "Safari" > "Settings" > "Websites" > "Adaptive Dark Mode" on macOS, and from the page menu or the Safari section of the Settings app on iOS and iPadOS.
 
-![The "Settings" > "Websites" > "Adaptive Dark Mode" settings screen in Safari for macOS](safari-adaptive-dark-mode-macos-settings.png)
+![The "Settings" > "Websites" > "Adaptive Dark Mode" settings screen in Safari for macOS](https://images.ctfassets.net/in6v9lxmm5c8/1GEPpsoCoK9UAJqwdZOLHk/9814fec169ec12d560173f26bb64373e/safari-adaptive-dark-mode-2.png)
 
 On macOS, the settings screen lets you turn it on or off for each currently open website, and you can set the overall behavior with "When visiting other websites" at the bottom of the screen.
 
@@ -119,7 +119,7 @@ From here on, I prepared test pages based on a fictional bakery site with varyin
 
 First, let's see how each element changes on a typical light site that doesn't declare `color-scheme`. The following image compares the original light rendering (left) with the result after Adaptive Dark Mode is applied (right).
 
-![The top of the light site. Left: the original light rendering. Right: after Adaptive Dark Mode is applied](safari-adaptive-dark-mode-light-top.png)
+![The top of the light site. Left: the original light rendering. Right: after Adaptive Dark Mode is applied](https://images.ctfassets.net/in6v9lxmm5c8/69ycEUqzEZZrXnhtn8m9D4/0e6ad83e31bd3c6c0d2450ef24131b2a/safari-adaptive-dark-mode-3.png)
 
 I observed the following differences for each element:
 
@@ -133,7 +133,7 @@ Sites that use a black transparent PNG logo as is risk having the logo blend int
 
 Next, let's compare the tiled background image, SVG icons, logos with white backgrounds, and color swatches placed in the middle of the page, with the original light rendering (left) and the result after it is applied (right).
 
-![Comparison of a tiled background, SVG icons, logos with white backgrounds and mix-blend-mode, and color swatches. Left: the original light rendering. Right: after Adaptive Dark Mode is applied](safari-adaptive-dark-mode-elements.png)
+![Comparison of a tiled background, SVG icons, logos with white backgrounds and mix-blend-mode, and color swatches. Left: the original light rendering. Right: after Adaptive Dark Mode is applied](https://images.ctfassets.net/in6v9lxmm5c8/1DEC869SGJcFQGLMmtCKIC/0cf67f71f3a566efe0ccd5d9aee22635/safari-adaptive-dark-mode-4.png)
 
 Here, too, I found several behaviors worth noting:
 
@@ -144,7 +144,7 @@ Here, too, I found several behaviors worth noting:
 
 Finally, let's check a bar chart drawn with a `<canvas>` element and native form controls at the bottom of the page.
 
-![The canvas element and native form controls after Adaptive Dark Mode is applied](safari-adaptive-dark-mode-canvas-form.png)
+![The canvas element and native form controls after Adaptive Dark Mode is applied](https://images.ctfassets.net/in6v9lxmm5c8/0zwprDtfDpSma0R0C9Ekg/ee79de187d838a72159db54c04e91ddb/safari-adaptive-dark-mode-5.png)
 
 The `<canvas>` bar chart was not transformed at all and kept its white background and black labels. Meanwhile, native form controls in the newsletter section at the bottom, such as `<input type="email">`, `<select>`, and `<input type="checkbox">`, automatically switched to a dark appearance.
 
@@ -152,7 +152,7 @@ The `<canvas>` bar chart was not transformed at all and kept its white backgroun
 
 Let's display a page that is dark by design, uses `#0f172a` for the background and `#e2e8f0` for text, and doesn't declare `color-scheme`.
 
-![A page that is dark by design, displayed in Safari 27.4 with Adaptive Dark Mode enabled](safari-adaptive-dark-mode-dark.png)
+![A page that is dark by design, displayed in Safari 27.4 with Adaptive Dark Mode enabled](https://images.ctfassets.net/in6v9lxmm5c8/6WUTMf0hnA5b8UPKZTFxPd/28e4e8c708474b23bf3db6f30beb924f/safari-adaptive-dark-mode-6.png)
 
 The colors were not changed at all, and the intended navy dark design and white logo were preserved as is. This is because the page's color analysis judged it to be "already dark."
 
@@ -160,13 +160,13 @@ The colors were not changed at all, and the intended navy dark design and white 
 
 If you want to prevent the automatic transformation for the whole page, specify `<meta name="color-scheme" content="light only">` in HTML or declare `:root { color-scheme: light only; }` in CSS.
 
-![A light page that declares color-scheme: light only, displayed in Safari 27.4 with Adaptive Dark Mode enabled. The original light rendering is preserved](safari-adaptive-dark-mode-light-only.png)
+![A light page that declares color-scheme: light only, displayed in Safari 27.4 with Adaptive Dark Mode enabled. The original light rendering is preserved](https://images.ctfassets.net/in6v9lxmm5c8/4CoTLEFisj61DQlk74Q5Uo/7b6f4401edab5f674519c2853f98257b/safari-adaptive-dark-mode-7.png)
 
 Whether declared in HTML or CSS, Adaptive Dark Mode did not transform anything, and the original light rendering was preserved. Note that declaring `light` alone without `only` does not prevent the automatic transformation, and the page is darkened.
 
 On the other hand, if you assume that "writing `color-scheme: light dark` will stop the automatic transformation" and declare only `<meta name="color-scheme" content="light dark">` without providing dark styles, the layout can break like this:
 
-![The result of declaring color-scheme: light dark without dark styles. Dark text blends into the UA's default dark background](safari-adaptive-dark-mode-declared-broken.png)
+![The result of declaring color-scheme: light dark without dark styles. Dark text blends into the UA's default dark background](https://images.ctfassets.net/in6v9lxmm5c8/1XJZM1zCbPuBT7BdiNTVqn/3736ce3c84248254c6e4872eacebe298/safari-adaptive-dark-mode-8.png)
 
 Adaptive Dark Mode does not kick in, but instead the browser switches the page's default background color (`Canvas`) to a near-black color. As a result, in areas without an explicit background color, the dark heading text ("Today's picks") blended into the black background and became almost unreadable. Meanwhile, parts with a fixed background color, such as the hero and cards, stayed white, producing an awkward mix of black and white. Don't specify `light dark` as an opt-out on a site that doesn't provide dark styles.
 
@@ -185,7 +185,7 @@ CSS `color-scheme` works not only for the whole page but also on individual elem
 }
 ```
 
-![The result of specifying color-scheme per element. The member page uses its own dark colors, and the tote bag color swatches keep their original beige](safari-adaptive-dark-mode-partial.png)
+![The result of specifying color-scheme per element. The member page uses its own dark colors, and the tote bag color swatches keep their original beige](https://images.ctfassets.net/in6v9lxmm5c8/43C6HRntFyzodDaowbfWP1/5a87c861b6195df84af19601d442084c/safari-adaptive-dark-mode-9.png)
 
 Even though the whole page is darkened by Adaptive Dark Mode, you can see that the "Tote bag colors" swatches with `color-scheme: light only` keep their original beige (`#f5f5dc`), unlike the "Eco bag colors" without it.
 
