@@ -55,13 +55,18 @@
 <svelte:head>
   <script>
     if (!("theme" in localStorage) || localStorage.theme === "system") {
+      document.documentElement.dataset.theme = "system";
       if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
       }
       localStorage.setItem("theme", "system");
     } else if (localStorage.theme === "dark") {
+      document.documentElement.dataset.theme = "dark";
       document.documentElement.classList.add("dark");
     } else {
+      document.documentElement.dataset.theme = "light";
       document.documentElement.classList.remove("dark");
     }
 
