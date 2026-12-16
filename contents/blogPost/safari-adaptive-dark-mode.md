@@ -42,7 +42,6 @@ selfAssessment:
           explanation: "記事の検証どおり、カラー見本の明るいベージュは暗く変換されますが、対象要素に `color-scheme: light only` を指定すると元のベージュをそのまま保てます。"
 published: true
 ---
-
 b> color-scheme
 
 OS の外観をダークモードに設定していても、Web サイトがダークモードで表示されるかどうかはそのサイトがダークモードに対応しているかどうかに左右されます。ダークモードを愛用している人ならば、ネットサーフィン中に突然明るいサイトが現れて眩しさを感じた経験があるのではないでしょうか？Chrome の利用統計によると、ページの読み込みのうち約 [40%](https://chromestatus.com/metrics/feature/timeline/popularity/3580) はダークモードのユーザーによるものですが、ダークモードに対応しているページは約 [10%](https://chromestatus.com/metrics/feature/timeline/popularity/3707) にとどまっています。

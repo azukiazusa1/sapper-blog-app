@@ -42,7 +42,6 @@ selfAssessment:
           explanation: "As the tests showed, the light beige swatch is darkened, but setting `color-scheme: light only` on the element preserves the original beige."
 published: true
 ---
-
 b> color-scheme
 
 Even if your OS appearance is set to dark mode, whether a website appears in dark mode depends on whether that site supports it. If you're a dark mode fan, you've probably been dazzled by a bright site that suddenly popped up while browsing the web. According to Chrome's usage statistics, about [40%](https://chromestatus.com/metrics/feature/timeline/popularity/3580) of page loads come from users in dark mode, yet only about [10%](https://chromestatus.com/metrics/feature/timeline/popularity/3707) of pages support dark mode.
