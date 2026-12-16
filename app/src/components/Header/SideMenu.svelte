@@ -2,13 +2,9 @@
   import { self } from "svelte/legacy";
 
   import { isMatchPath } from "#lib/utils.js";
-  import {
-    deLocalizeHref,
-    getLocale,
-    locales,
-    localStorageKey,
-  } from "$paraglide/runtime";
+  import { deLocalizeHref, getLocale, locales } from "$paraglide/runtime";
   import { localizeHref } from "#lib/localizeHref.js";
+  import { rememberLocale } from "#lib/rememberLocale.js";
   import { createEventDispatcher } from "svelte";
   import Title from "./Title.svelte";
   import ToggleDarkMode from "./ToggleDarkMode.svelte";
@@ -96,7 +92,7 @@
             href={localizeHref(baseHref, { locale })}
             data-sveltekit-reload
             onclick={() => {
-              localStorage.setItem(localStorageKey, locale);
+              rememberLocale(locale);
               close();
             }}
             class={`flex-1 rounded px-4 py-2 text-center text-sm font-mono font-medium uppercase transition-colors ${

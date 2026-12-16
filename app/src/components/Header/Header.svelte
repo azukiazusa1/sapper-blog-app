@@ -13,13 +13,9 @@
   import SearchDialog from "../SearchDialog/SearchDialog.svelte";
   import SearchBar from "../SearchDialog/SearchBar.svelte";
   import { isRecap2026Announced } from "#lib/recapAnnouncement.js";
-  import {
-    deLocalizeHref,
-    getLocale,
-    locales,
-    localStorageKey,
-  } from "$paraglide/runtime";
+  import { deLocalizeHref, getLocale, locales } from "$paraglide/runtime";
   import { localizeHref } from "#lib/localizeHref.js";
+  import { rememberLocale } from "#lib/rememberLocale.js";
 
   let routes = ["/blog", "/about", "/talks", "/recap"];
   // 2026 Recap の公開中は /recap に NEW を付ける（判定はブラウザで行う）
@@ -113,7 +109,7 @@
               <a
                 href={localizeHref(baseHref, { locale })}
                 data-sveltekit-reload
-                onclick={() => localStorage.setItem(localStorageKey, locale)}
+                onclick={() => rememberLocale(locale)}
                 class={`px-2 py-1 text-xs font-mono font-medium uppercase transition-colors ${
                   currentLocale === locale
                     ? "bg-stone-800 text-white dark:bg-stone-100 dark:text-stone-900"
