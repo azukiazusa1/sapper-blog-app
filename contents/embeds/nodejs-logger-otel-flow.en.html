@@ -1,0 +1,218 @@
+<figure class="nodejs-logger-otel-flow">
+  <style>
+    .nodejs-logger-otel-flow {
+      --nlof-fg: #171717;
+      --nlof-muted: #525252;
+      --nlof-card-bg: #fafafa;
+      --nlof-card-border: #e5e5e5;
+      --nlof-node-bg: #f5f5f5;
+      --nlof-node-border: #d4d4d4;
+      --nlof-node-strong-bg: #ffffff;
+      --nlof-node-strong-border: #737373;
+      --nlof-edge: #737373;
+      --nlof-tag-bg: #ffffff;
+      --nlof-tag-border: #d4d4d4;
+      margin: 1.5rem 0;
+      color: var(--nlof-fg);
+      container-type: inline-size;
+    }
+    html.dark .nodejs-logger-otel-flow {
+      --nlof-fg: #f5f5f5;
+      --nlof-muted: #a3a3a3;
+      --nlof-card-bg: #171717;
+      --nlof-card-border: #262626;
+      --nlof-node-bg: #262626;
+      --nlof-node-border: #404040;
+      --nlof-node-strong-bg: #202020;
+      --nlof-node-strong-border: #737373;
+      --nlof-edge: #a3a3a3;
+      --nlof-tag-bg: #171717;
+      --nlof-tag-border: #404040;
+    }
+    .nodejs-logger-otel-flow svg {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .nodejs-logger-otel-flow .card {
+      fill: var(--nlof-card-bg);
+      stroke: var(--nlof-card-border);
+      stroke-width: 1;
+    }
+    .nodejs-logger-otel-flow .node rect {
+      fill: var(--nlof-node-bg);
+      stroke: var(--nlof-node-border);
+      stroke-width: 1.2;
+    }
+    .nodejs-logger-otel-flow .node.strong rect {
+      fill: var(--nlof-node-strong-bg);
+      stroke: var(--nlof-node-strong-border);
+      stroke-width: 1.5;
+    }
+    .nodejs-logger-otel-flow .label {
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: var(--nlof-fg);
+    }
+    .nodejs-logger-otel-flow .sub {
+      font-size: 11.5px;
+      fill: var(--nlof-muted);
+    }
+    .nodejs-logger-otel-flow .edge {
+      fill: none;
+      stroke: var(--nlof-edge);
+      stroke-width: 1.4;
+    }
+    .nodejs-logger-otel-flow .tag rect {
+      fill: var(--nlof-tag-bg);
+      stroke: var(--nlof-tag-border);
+      stroke-width: 1;
+    }
+    .nodejs-logger-otel-flow .tag text {
+      font-size: 11px;
+      fill: var(--nlof-muted);
+    }
+    .nodejs-logger-otel-flow figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--nlof-muted);
+    }
+  </style>
+  <svg
+    viewBox="0 0 540 460"
+    role="img"
+    aria-labelledby="nodejs-logger-otel-flow-title"
+  >
+    <title id="nodejs-logger-otel-flow-title">
+      Data flow delivering logs from node:logger to standard output and OpenTelemetry. Logs from order-repository.mjs and app.mjs are gathered by AggregateProvider and written to stdout via ConsoleProvider, while also being sent through OpenTelemetryProvider and OTLPLogExporter to the OpenTelemetry Collector and then to Loki and Grafana
+    </title>
+    <defs>
+      <marker
+        id="nodejs-logger-otel-flow-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+      </marker>
+    </defs>
+
+    <rect class="card" x="4" y="4" width="532" height="452" rx="8" />
+
+    <!-- Row 1: log sources -->
+    <g class="node">
+      <rect x="24" y="24" width="226" height="52" rx="6" />
+      <text class="label" x="137" y="46" text-anchor="middle">order-repository.mjs</text>
+      <text class="sub" x="137" y="64" text-anchor="middle">Library</text>
+    </g>
+    <g class="node">
+      <rect x="290" y="24" width="226" height="52" rx="6" />
+      <text class="label" x="403" y="46" text-anchor="middle">app.mjs</text>
+      <text class="sub" x="403" y="64" text-anchor="middle">Application</text>
+    </g>
+
+    <!-- Merge edges -->
+    <path class="edge" d="M137 76 V96 H403 V76" />
+    <line
+      class="edge"
+      x1="270"
+      y1="96"
+      x2="270"
+      y2="114"
+      marker-end="url(#nodejs-logger-otel-flow-arrow)"
+    />
+
+    <!-- Row 2: facade -->
+    <g class="node strong">
+      <rect x="112" y="118" width="316" height="52" rx="6" />
+      <text class="label" x="270" y="140" text-anchor="middle">node:logger (AggregateProvider)</text>
+      <text class="sub" x="270" y="158" text-anchor="middle">Default provider</text>
+    </g>
+
+    <!-- Branch edges -->
+    <line class="edge" x1="270" y1="170" x2="270" y2="190" />
+    <path
+      class="edge"
+      d="M270 190 H137 V208"
+      marker-end="url(#nodejs-logger-otel-flow-arrow)"
+    />
+    <path
+      class="edge"
+      d="M270 190 H403 V208"
+      marker-end="url(#nodejs-logger-otel-flow-arrow)"
+    />
+
+    <!-- Row 3: providers -->
+    <g class="node">
+      <rect x="24" y="212" width="226" height="52" rx="6" />
+      <text class="label" x="137" y="234" text-anchor="middle">ConsoleProvider</text>
+      <text class="sub" x="137" y="252" text-anchor="middle">Serializes to JSON</text>
+    </g>
+    <g class="node">
+      <rect x="290" y="212" width="226" height="52" rx="6" />
+      <text class="label" x="403" y="234" text-anchor="middle">OpenTelemetryProvider</text>
+      <text class="sub" x="403" y="252" text-anchor="middle">Via OTLPLogExporter</text>
+    </g>
+
+    <!-- Row 3 -> Row 4 edges -->
+    <line
+      class="edge"
+      x1="137"
+      y1="264"
+      x2="137"
+      y2="300"
+      marker-end="url(#nodejs-logger-otel-flow-arrow)"
+    />
+    <line
+      class="edge"
+      x1="403"
+      y1="264"
+      x2="403"
+      y2="300"
+      marker-end="url(#nodejs-logger-otel-flow-arrow)"
+    />
+    <g class="tag">
+      <rect x="415" y="272" width="76" height="22" rx="4" />
+      <text x="453" y="287" text-anchor="middle">OTLP/HTTP</text>
+    </g>
+
+    <!-- Row 4: destination / Collector -->
+    <g class="node">
+      <rect x="24" y="304" width="226" height="52" rx="6" />
+      <text class="label" x="137" y="326" text-anchor="middle">stdout</text>
+      <text class="sub" x="137" y="344" text-anchor="middle">Newline-delimited JSON</text>
+    </g>
+    <g class="node">
+      <rect x="290" y="304" width="226" height="52" rx="6" />
+      <text class="label" x="403" y="326" text-anchor="middle">OpenTelemetry Collector</text>
+      <text class="sub" x="403" y="344" text-anchor="middle">grafana/otel-lgtm</text>
+    </g>
+
+    <!-- Row 4 -> Row 5 edge -->
+    <line
+      class="edge"
+      x1="403"
+      y1="356"
+      x2="403"
+      y2="384"
+      marker-end="url(#nodejs-logger-otel-flow-arrow)"
+    />
+
+    <!-- Row 5: observability backend -->
+    <g class="node">
+      <rect x="290" y="388" width="226" height="52" rx="6" />
+      <text class="label" x="403" y="410" text-anchor="middle">Loki / Grafana</text>
+      <text class="sub" x="403" y="428" text-anchor="middle">Log storage and viewing</text>
+    </g>
+  </svg>
+  <figcaption>
+    Data flow using AggregateProvider to write to standard output and send to OpenTelemetry at the same time
+  </figcaption>
+</figure>
