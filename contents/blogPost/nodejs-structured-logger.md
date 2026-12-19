@@ -40,10 +40,8 @@ selfAssessment:
         - text: "`AggregateProvider` を使用するときは Node.js 起動時のプリロードが必須仕様であるため"
           correct: false
           explanation: "`AggregateProvider` 自体は通常のコードから生成できます。`--import` が必要なのは `setDefaultProvider()` の適用タイミングを揃えるためです。"
-
 published: true
 ---
-
 !> 2026 年 12 月現在、`node:logger` モジュールは Node.js v28 nightly に追加された実験的機能（Stability: 1.0 - Early development）です。利用するには `--experimental-logger` フラグと `node:` プレフィックス付きのインポートが必要です。API は今後変更される可能性があるため、最新の状況は公式ドキュメントを確認してください。
 
 Node.js の標準 API にはこれまで、本番環境で扱いやすい構造化ログを出力する仕組みがありませんでした。`console.log()` は簡単なデバッグのためのプレーンテキスト出力を前提としており、ログレベルによる絞り込みや、JSON 形式でのフィールド構造化には向いていません。

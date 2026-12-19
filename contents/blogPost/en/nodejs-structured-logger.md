@@ -8,7 +8,7 @@ updatedAt: "2026-12-19T11:13+09:00"
 tags: ["Node.js", "OpenTelemetry"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/5aYJUSlj6DnTCpDikcTACu/bc0d3161e9a9e8fefcb221c2e0e355d7/sauce-katsudon_15409-768x660.png"
-  title: "Illustration of sauce katsudon"
+  title: "ソースカツ丼のイラスト"
 audio: null
 selfAssessment:
   quizzes:
@@ -40,10 +40,8 @@ selfAssessment:
         - text: "Because preloading at Node.js startup is a required part of the spec when using `AggregateProvider`"
           correct: false
           explanation: "`AggregateProvider` itself can be created from regular code. `--import` is needed to get the timing of `setDefaultProvider()` right."
-
 published: true
 ---
-
 !> As of December 2026, the `node:logger` module is an experimental feature (Stability: 1.0 - Early development) added in Node.js v28 nightly. Using it requires the `--experimental-logger` flag and an import with the `node:` prefix. The API may change, so check the official documentation for the latest status.
 
 Until now, Node.js's standard APIs have offered no way to emit structured logs that are easy to work with in production. `console.log()` is designed for plain-text output for simple debugging and is not well suited for filtering by log level or structuring fields as JSON.
