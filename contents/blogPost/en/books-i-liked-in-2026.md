@@ -5,7 +5,7 @@ slug: "books-i-liked-in-2026"
 about: "22 books that left a lasting impression on me in 2026, from software engineering, design, and the human side of AI to gardens, fungi, Umwelt, cosmology, philosophy, novels, and manga that pushed me beyond my usual perspective."
 createdAt: "2026-12-20T11:04+09:00"
 updatedAt: "2026-12-20T11:04+09:00"
-tags: ["book-review"]
+tags: ["書評"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/5zGVvwEuog7O0RjcU3fpSk/6f6b532e3b6116dcc20f89b4b92b561f/book_shiori_illust_2408-768x546.png"
   title: "開いた本と栞のイラスト"
