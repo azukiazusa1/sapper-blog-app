@@ -5,6 +5,7 @@ const FAVICON_SIZE = 16;
 type HastNode = {
   type: string;
   tagName?: string;
+  value?: string;
   properties?: Record<string, unknown>;
   children?: HastNode[];
 };
@@ -28,9 +29,28 @@ const getClassNames = (node: HastNode) => {
 const hasClassName = (node: HastNode, className: string) =>
   getClassNames(node).includes(className);
 
+const isWhitespaceText = (node: HastNode) =>
+  node.type === "text" &&
+  typeof node.value === "string" &&
+  node.value.trim() === "";
+
+const isImageElement = (node: HastNode) =>
+  node.type === "element" &&
+  (node.tagName === "img" || node.tagName === "picture");
+
+const isImageLink = (node: HastNode) => {
+  const meaningfulChildren = (node.children ?? []).filter(
+    (child) => !isWhitespaceText(child),
+  );
+
+  return (
+    meaningfulChildren.length > 0 && meaningfulChildren.every(isImageElement)
+  );
+};
+
 const addFavicon = (node: HastNode) => {
   if (node.type === "element" && node.tagName === "a") {
-    if (hasClassName(node, "link-card")) {
+    if (hasClassName(node, "link-card") || isImageLink(node)) {
       return;
     }
 
