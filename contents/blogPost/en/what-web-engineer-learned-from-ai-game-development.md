@@ -5,7 +5,7 @@ slug: "what-web-engineer-learned-from-ai-game-development"
 about: "I'm a web application engineer with almost no game development experience, and I built a poker game, REAL POKER, with AI. Here is what it taught me about technology choices, vocabulary, and domain knowledge, and how that applies to web development."
 createdAt: "2026-12-24T20:56+09:00"
 updatedAt: "2026-12-24T20:56+09:00"
-tags: ["AI", "game-development"]
+tags: ["AI", "ゲーム開発"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/54suCSIJtpaM8bnYykNwkA/272e6c909d8b7a2f4172cf38a47b20cb/hitsumabushi_24196-768x571.png"
   title: "ひつまぶしのイラスト"
@@ -28,7 +28,6 @@ selfAssessment:
           explanation: "The article says you need a map of the options, showing which technology suits which scale and style of expression, not a memorized specification."
 published: true
 ---
-
 I work as a web application engineer. I had almost no game development experience, but lately I kept hearing about people building games and 3D animations with GPT-6.3 Astra and Claude Opus 5.6, and I wanted to try making a game with AI myself.
 
 One of the things I built is [REAL POKER](https://real-poker.azukiazusa.workers.dev/), a browser-based poker game where you turn over cards with your own hand and toss chips onto the table. I aimed to recreate the feel of handling cards and chips at a real table, while mixing in some ridiculous gimmicks to make it fun to play. I am also working on a prototype 3D remake of REAL POKER that loads models made in Blender to achieve a more realistic look.
