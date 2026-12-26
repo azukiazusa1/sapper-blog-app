@@ -77,7 +77,7 @@ npm run dev
 
 Once the development server is running, open the URL shown in the terminal (usually `http://localhost:5173/`). With the initial template unchanged, you will see "Hello, Waypoint!" as shown below.
 
-![The initial screen at http://localhost:5173/ after starting the development server (Hello, Waypoint!)](try-redux-waypoint-hello.png)
+![The initial screen at http://localhost:5173/ after starting the development server (Hello, Waypoint!)](https://images.ctfassets.net/in6v9lxmm5c8/1n7ZtgV1ObztyAxyz3CPoz/b8443f852c388cfe8ef239cdabd61109/try-redux-waypoint-1.png)
 
 The minimal template already includes `@reduxjs/toolkit` and `react-redux`, so you do not need to install any additional packages for the Redux store integration covered later.
 
@@ -332,7 +332,7 @@ Trying it out, you can confirm the following behavior.
 3. Clicking "Mark as read" for `The Hobbit` changes the row to `[Read]`, and the parent layout automatically updates to `Unread: 1` at the same time
 4. Adding `Foundation` makes it appear in the list, and the header goes back to `Unread: 2`
 
-!v(try-redux-waypoint-actions.mp4)
+!v(https://videos.ctfassets.net/in6v9lxmm5c8/4xaJ3HtAlmvtMjmS4jhrxK/de4a0ffaad8ba43ba4a744d867e5cb55/try-redux-waypoint-2.mp4 760x600)
 
 Looking through `dist/client/` after a build, I also confirmed that none of the server data or functions in `books.server.ts` were included in the browser bundle.
 
@@ -383,7 +383,7 @@ If you do not export `Pending`, no Suspense boundary is created for that route. 
 
 The following video shows what happens when you click the `Recommendations` link in the header to go to `/recommendations`. The header stays in place while the `Pending` view appears first, and then the list replaces it when the data arrives.
 
-!v(try-redux-waypoint-streaming.mp4)
+!v(https://videos.ctfassets.net/in6v9lxmm5c8/DFRpPQwXTtzmlQp4vh2xt/aade43090e61530b8cadd1a4e59ef831/try-redux-waypoint-3.mp4 760x232)
 
 After about 800 ms, "Loading recommendations..." was replaced by two recommended books. Even if you add `async` / `await` to the `loader` so that it waits before returning, the type and value of `data.recommendations` stay the same, so the component does not need to care how the `loader` fetches its data.
 

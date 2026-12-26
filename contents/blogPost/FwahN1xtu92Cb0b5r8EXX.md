@@ -77,7 +77,7 @@ npm run dev
 
 開発サーバーを起動した後、ターミナルに表示された URL（通常は `http://localhost:5173/`）を開きます。初期テンプレートのまま起動すると、次のように「Hello, Waypoint!」と表示されます。
 
-![開発サーバーを起動して http://localhost:5173/ を開いた初期画面（Hello, Waypoint!）](try-redux-waypoint-hello.png)
+![開発サーバーを起動して http://localhost:5173/ を開いた初期画面（Hello, Waypoint!）](https://images.ctfassets.net/in6v9lxmm5c8/1n7ZtgV1ObztyAxyz3CPoz/b8443f852c388cfe8ef239cdabd61109/try-redux-waypoint-1.png)
 
 最小テンプレートには `@reduxjs/toolkit` と `react-redux` も最初から含まれているため、後述する Redux ストア連携のために追加パッケージをインストールする必要はありません。
 
@@ -332,7 +332,7 @@ export default function Home({ data, actions }: Route.Props) {
 3. `The Hobbit` の「既読にする」を押すと行表示が `[既読]` になると同時に親レイアウトの `Unread: 1` も自動で更新される
 4. 新たに `Foundation` を追加すると一覧へ反映され、ヘッダーも `Unread: 2` へ戻る
 
-!v(try-redux-waypoint-actions.mp4)
+!v(https://videos.ctfassets.net/in6v9lxmm5c8/4xaJ3HtAlmvtMjmS4jhrxK/de4a0ffaad8ba43ba4a744d867e5cb55/try-redux-waypoint-2.mp4 760x600)
 
 ビルド後の `dist/client/` 配下を見ても、`books.server.ts` に書いたサーバーデータや関数はブラウザバンドルへ一切含まれていないことを確認できました。
 
@@ -383,7 +383,7 @@ export default function Recommendations({ data }: Route.Props) {
 
 ヘッダーの `Recommendations` リンクをクリックして `/recommendations` へ遷移したときの様子が次の動画です。ヘッダーを保ったまま `Pending` の待機表示が先に現れ、データ到着後に一覧へ切り替わる流れを確認できます。
 
-!v(try-redux-waypoint-streaming.mp4)
+!v(https://videos.ctfassets.net/in6v9lxmm5c8/DFRpPQwXTtzmlQp4vh2xt/aade43090e61530b8cadd1a4e59ef831/try-redux-waypoint-3.mp4 760x232)
 
 約 800ms 後に「おすすめ書籍を読み込み中...」から 2 冊のおすすめ書籍へ差し替わりました。`loader` に `async` / `await` を付けて完了を待ってから返す方式へ切り替えても、`data.recommendations` の型と値は変わらないため、コンポーネント側は `loader` の取得方式を気にする必要がないのが特徴です。
 
