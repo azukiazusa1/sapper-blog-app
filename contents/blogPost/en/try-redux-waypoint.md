@@ -40,7 +40,6 @@ selfAssessment:
         - text: "To switch to waiting for the data before returning, you also have to rewrite the component's type annotations and JSX"
           correct: false
           explanation: "Even if you add `async` and `await` to the `loader` so that it waits before returning, the type and value of `data` stay the same. The component does not need to care how the data is fetched."
-
 published: true
 ---
 !> As of December 2026, Redux Waypoint is still in development ahead of its `v1.0` release (`v0.10.0`). The API and type generation may change in future releases, so check the [official documentation](https://waypoint.reduxjs.org/) for the latest information. It also requires Node.js 24.x (24.20.0 or later) or 26.0.0 or later (25.x is not supported).
