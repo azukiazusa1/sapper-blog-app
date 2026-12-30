@@ -8,7 +8,7 @@ updatedAt: "2026-12-30T15:16+09:00"
 tags: ["WebMCP", "Web API"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/7s4dSqXmdYiOLRE5hF2wwh/3b367b3505741172627649690e4125e7/roast-chicken_16160-768x591.png"
-  title: "ローストチキンのイラスト"
+  title: "roast-chicken 16160-768x591"
 audio: null
 selfAssessment:
   quizzes:
