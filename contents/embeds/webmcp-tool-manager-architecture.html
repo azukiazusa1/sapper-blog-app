@@ -1,0 +1,176 @@
+<figure class="webmcp-tool-manager-architecture">
+  <style>
+    .webmcp-tool-manager-architecture {
+      --wtm-fg: #171717;
+      --wtm-muted: #525252;
+      --wtm-card-bg: #fafafa;
+      --wtm-card-border: #e5e5e5;
+      --wtm-group-bg: #ffffff;
+      --wtm-group-border: #d4d4d4;
+      --wtm-node-bg: #f5f5f5;
+      --wtm-node-border: #a3a3a3;
+      --wtm-edge: #525252;
+      --wtm-tag-bg: #fafafa;
+      --wtm-tag-border: #d4d4d4;
+      margin: 1.5rem 0;
+      color: var(--wtm-fg);
+      container-type: inline-size;
+    }
+    html.dark .webmcp-tool-manager-architecture {
+      --wtm-fg: #f5f5f5;
+      --wtm-muted: #a3a3a3;
+      --wtm-card-bg: #171717;
+      --wtm-card-border: #262626;
+      --wtm-group-bg: #1c1c1c;
+      --wtm-group-border: #404040;
+      --wtm-node-bg: #262626;
+      --wtm-node-border: #525252;
+      --wtm-edge: #a3a3a3;
+      --wtm-tag-bg: #171717;
+      --wtm-tag-border: #404040;
+    }
+    .webmcp-tool-manager-architecture svg {
+      display: block;
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+    .webmcp-tool-manager-architecture .card {
+      fill: var(--wtm-card-bg);
+      stroke: var(--wtm-card-border);
+      stroke-width: 1;
+    }
+    .webmcp-tool-manager-architecture .group {
+      fill: var(--wtm-group-bg);
+      stroke: var(--wtm-group-border);
+      stroke-width: 1;
+      stroke-dasharray: 4 3;
+    }
+    .webmcp-tool-manager-architecture .group-label {
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--wtm-muted);
+    }
+    .webmcp-tool-manager-architecture .node rect {
+      fill: var(--wtm-node-bg);
+      stroke: var(--wtm-node-border);
+      stroke-width: 1;
+    }
+    .webmcp-tool-manager-architecture .node-title {
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--wtm-fg);
+    }
+    .webmcp-tool-manager-architecture .node-sub {
+      font-size: 10.5px;
+      fill: var(--wtm-muted);
+    }
+    .webmcp-tool-manager-architecture .edge {
+      fill: none;
+      stroke: var(--wtm-edge);
+      stroke-width: 1.2;
+    }
+    .webmcp-tool-manager-architecture .edge.dashed {
+      stroke-dasharray: 4 3;
+    }
+    .webmcp-tool-manager-architecture .tag rect {
+      fill: var(--wtm-tag-bg);
+      stroke: var(--wtm-tag-border);
+      stroke-width: 1;
+    }
+    .webmcp-tool-manager-architecture .tag text {
+      font-size: 10.5px;
+      fill: var(--wtm-muted);
+    }
+    .webmcp-tool-manager-architecture figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--wtm-muted);
+    }
+  </style>
+  <svg
+    viewBox="0 0 680 230"
+    role="img"
+    aria-labelledby="webmcp-tool-manager-architecture-title"
+  >
+    <title id="webmcp-tool-manager-architecture-title">
+      WebMCP の 3 つのインターフェースの責務分離。提供側の window.toolManager で登録したツールを、別ページやページ内エージェントが ToolSource で一覧取得・監視し、Tool ハンドルの execute() で呼び出す構成
+    </title>
+    <defs>
+      <marker
+        id="webmcp-tool-manager-architecture-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+      </marker>
+    </defs>
+
+    <rect class="card" x="4" y="4" width="672" height="222" rx="8" />
+
+    <!-- Left: Provider side -->
+    <rect class="group" x="20" y="20" width="236" height="190" rx="6" />
+    <text class="group-label" x="34" y="40">ツール提供側（ページ）</text>
+
+    <g class="node">
+      <rect x="34" y="56" width="208" height="58" rx="4" />
+      <text class="node-title" x="138" y="80" text-anchor="middle">window.toolManager</text>
+      <text class="node-sub" x="138" y="99" text-anchor="middle">registerTool() / waitForToolsUntil()</text>
+    </g>
+
+    <g class="node">
+      <rect x="34" y="138" width="208" height="54" rx="4" />
+      <text class="node-title" x="138" y="161" text-anchor="middle">execute() コールバック</text>
+      <text class="node-sub" x="138" y="180" text-anchor="middle">アプリの状態更新・戻り値返却</text>
+    </g>
+
+    <!-- Right: Consumer side -->
+    <rect class="group" x="380" y="20" width="280" height="190" rx="6" />
+    <text class="group-label" x="394" y="40">呼び出し側（別ページ・ページ内エージェント）</text>
+
+    <g class="node">
+      <rect x="394" y="56" width="252" height="58" rx="4" />
+      <text class="node-title" x="520" y="80" text-anchor="middle">new ToolSource(windowProxy)</text>
+      <text class="node-sub" x="520" y="99" text-anchor="middle">.tools の取得と change イベント監視</text>
+    </g>
+
+    <g class="node">
+      <rect x="394" y="138" width="252" height="54" rx="4" />
+      <text class="node-title" x="520" y="161" text-anchor="middle">Tool ハンドル</text>
+      <text class="node-sub" x="520" y="180" text-anchor="middle">tool.execute() で実行</text>
+    </g>
+
+    <!-- Edges -->
+    <!-- ToolManager -> ToolSource: 登録・変更通知 -->
+    <line class="edge" x1="242" y1="85" x2="390" y2="85" marker-end="url(#webmcp-tool-manager-architecture-arrow)" />
+    <g class="tag">
+      <rect x="276" y="73" width="84" height="24" rx="2" />
+      <text x="318" y="89" text-anchor="middle">一覧の公開</text>
+    </g>
+
+    <!-- ToolSource -> Tool handle -->
+    <line class="edge" x1="520" y1="114" x2="520" y2="134" marker-end="url(#webmcp-tool-manager-architecture-arrow)" />
+
+    <!-- Tool handle -> execute() callback -->
+    <line class="edge" x1="394" y1="156" x2="246" y2="156" marker-end="url(#webmcp-tool-manager-architecture-arrow)" />
+    <g class="tag">
+      <rect x="282" y="144" width="72" height="24" rx="2" />
+      <text x="318" y="160" text-anchor="middle">実行要求</text>
+    </g>
+
+    <!-- execute() callback -> Tool handle: 結果 / エラー -->
+    <line class="edge dashed" x1="242" y1="184" x2="390" y2="184" marker-end="url(#webmcp-tool-manager-architecture-arrow)" />
+    <g class="tag">
+      <rect x="276" y="172" width="84" height="24" rx="2" />
+      <text x="318" y="188" text-anchor="middle">結果・エラー</text>
+    </g>
+  </svg>
+  <figcaption>window.toolManager・ToolSource・Tool の 3 つに分離された WebMCP の構成</figcaption>
+</figure>
