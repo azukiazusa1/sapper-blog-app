@@ -40,7 +40,6 @@ selfAssessment:
         - text: "`<menulist>` 内にラジオグループが 1 つしかない場合でも、必ず `<fieldset>` で囲まないと排他選択が機能しない"
           correct: false
           explanation: "1 つの `<menulist>` 内にラジオグループが 1 つだけなら `<fieldset>` は省略できます。`<fieldset>` は複数グループを分けたい場合や `<legend>` で見出しを付けたい場合に使います。"
-
 published: true
 ---
 !> 2027 年 1 月 2 日現在、HTML Menu Elements は WHATWG HTML で提案が Stage 3 に進み、[PR #12011](https://github.com/whatwg/html/pull/12011) で詳細レビュー中の機能です。Chrome 162 でのリリースが予定されており、この記事では Chrome Canary 162.0.8253.0 で動作を確認しました。Chrome Canary 162 ではフラグを有効にしなくても動作します。Firefox と Safari では未実装であり、仕様や細かな挙動は今後変更される可能性があります。

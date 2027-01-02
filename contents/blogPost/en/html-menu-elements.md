@@ -5,7 +5,7 @@ slug: "html-menu-elements"
 about: "HTML Menu Elements is a proposal for building application menus declaratively with six new elements. This article explains how they differ from the existing `<menu>` and the removed legacy `<menuitem>`, then covers their basic structure."
 createdAt: "2027-01-02T11:37+09:00"
 updatedAt: "2027-01-02T11:37+09:00"
-tags: ["HTML", "accessibility"]
+tags: ["HTML", "アクセシビリティ"]
 thumbnail:
   url: "https://images.ctfassets.net/in6v9lxmm5c8/35BtIiyg4f0Kt1RSx2FB4o/844fd76a236db4b24059678ecd550fd0/ozouni_shouyu_15837-768x768.png"
   title: "御雑煮のイラスト"
@@ -40,7 +40,6 @@ selfAssessment:
         - text: "Even when a `<menulist>` contains only one radio group, exclusive selection does not work unless the group is wrapped in a `<fieldset>`"
           correct: false
           explanation: "You can omit `<fieldset>` when a `<menulist>` contains only one radio group. Use `<fieldset>` when you want to separate multiple groups or add a heading with `<legend>`."
-
 published: true
 ---
 !> As of January 2, 2027, the HTML Menu Elements proposal has reached Stage 3 in WHATWG HTML and is under detailed review in [PR #12011](https://github.com/whatwg/html/pull/12011). It is scheduled to ship in Chrome 162, and I tested the behavior in this article with Chrome Canary 162.0.8253.0. In Chrome Canary 162, it works without enabling any flags. It is not implemented in Firefox or Safari, and the specification and finer details of its behavior may change in the future.
